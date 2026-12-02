@@ -38,6 +38,12 @@ ru: {
   a_home: "На главную", a_nav: "Разделы сайта", a_lang: "Язык", a_theme: "Тема оформления", a_th_auto: "Как в системе", a_th_light: "Светлая тема", a_th_dark: "Тёмная тема",
   a_cur: "Валюта", a_rate: "Курс: сколько сумов стоит 1 доллар", a_chart: "График накоплений по годам. Стрелки влево и вправо — выбор года", a_search: "Поиск по глоссарию", a_down: "Листать вниз", a_top: "Наверх", a_close: "Закрыть",
   home_eyebrow: "Финансовая грамотность для молодых",
+  home_big: "Капитал<br>без <em>суеты</em>", cta_calc: "Посчитать свой капитал", scene_link: "История дерева", scroll: "Листайте",
+  chip1_t: "+300 000 сум", chip1_s: "отложено в день стипендии", chip2_t: "+25,5 млн", chip2_s: "вырастил процент за 10 лет", chip3_t: "Подушка: 3 месяца", chip3_s: "цель достигнута",
+  stat1: "капитал через 10 лет", stat1_u: " млн", stat2: "коротких уроков", stat3: "терминов простыми словами",
+  fin_eb: "Начните сегодня", fin_t: "Капитал растёт,<br>когда <em>не торопишься</em>", fin_s: "Посчитайте, сколько вырастет ваш капитал, если откладывать понемногу, но каждый месяц.",
+  fin_sec: "Разделы", fin_proj: "Проект", fin_lang: "Язык", fin_huge: "Без суеты", a_fin: "Карта сайта",
+  gl_cats: ["Основы", "Накопления и рост", "Кредиты и траты", "Безопасность"],
   home_title: "Опора под ногами —<br>без жёсткой экономии и тревоги",
   home_lead: "Платформа для студентов и молодых специалистов: простые расчёты, короткие уроки и честный разговор о деньгах. Не нужно отказываться от радостей жизни — достаточно иметь запас на непредвиденный случай.",
   home_btn1: "Открыть калькуляторы", home_btn2: "Начать с урока", home_tree: "Дерево капитала · 3D", c1_tree: "Посмотреть, как растёт капитал, — 3D-дерево",
@@ -167,6 +173,12 @@ en: {
   a_home: "Back to top", a_nav: "Site sections", a_lang: "Language", a_theme: "Theme", a_th_auto: "Match system", a_th_light: "Light theme", a_th_dark: "Dark theme",
   a_cur: "Currency", a_rate: "Exchange rate: UZS per 1 US dollar", a_chart: "Savings chart by year. Use left and right arrows to pick a year", a_search: "Search the glossary", a_down: "Scroll down", a_top: "Back to top", a_close: "Close",
   home_eyebrow: "Financial literacy for young adults",
+  home_big: "Calm<br><em>capital</em>", cta_calc: "Calculate your capital", scene_link: "The tree story", scroll: "Scroll",
+  chip1_t: "+300,000 UZS", chip1_s: "saved on payday", chip2_t: "+25.5M", chip2_s: "earned by interest in 10 years", chip3_t: "Cushion: 3 months", chip3_s: "goal reached",
+  stat1: "capital after 10 years", stat1_u: "M", stat2: "short lessons", stat3: "terms in plain words",
+  fin_eb: "Start today", fin_t: "Capital grows<br>when you <em>don’t rush</em>", fin_s: "See how much your capital grows if you save a little, but every month.",
+  fin_sec: "Sections", fin_proj: "Project", fin_lang: "Language", fin_huge: "No rush", a_fin: "Site map",
+  gl_cats: ["Basics", "Saving and growth", "Credit and spending", "Safety"],
   home_title: "Solid footing —<br>without extreme saving or stress",
   home_lead: "A platform for students and young professionals: simple calculators, short lessons and an honest talk about money. You don't have to give up the fun things in life — you just need a safety cushion for the unexpected.",
   home_btn1: "Open calculators", home_btn2: "Start with a lesson", home_tree: "Capital tree · 3D", c1_tree: "See how capital grows — 3D tree",
@@ -296,6 +308,12 @@ uz: {
   a_home: "Bosh sahifa", a_nav: "Sayt bo‘limlari", a_lang: "Til", a_theme: "Mavzu", a_th_auto: "Tizimdagidek", a_th_light: "Yorug‘ mavzu", a_th_dark: "Qorong‘i mavzu",
   a_cur: "Valyuta", a_rate: "Kurs: 1 dollar necha so‘m", a_chart: "Yillar bo‘yicha jamg‘arma grafigi. Yilni tanlash uchun chap va o‘ng tugmalar", a_search: "Lug‘atdan qidirish", a_down: "Pastga", a_top: "Yuqoriga", a_close: "Yopish",
   home_eyebrow: "Yoshlar uchun moliyaviy savodxonlik",
+  home_big: "Shoshmasdan<br><em>kapital</em>", cta_calc: "Kapitalingizni hisoblang", scene_link: "Daraxt tarixi", scroll: "Pastga suring",
+  chip1_t: "+300 000 so‘m", chip1_s: "stipendiya kuni chetga qo‘yildi", chip2_t: "+25,5 mln", chip2_s: "10 yilda foiz o‘stirdi", chip3_t: "Yostiqcha: 3 oy", chip3_s: "maqsadga erishildi",
+  stat1: "10 yildan keyin kapital", stat1_u: " mln", stat2: "ta qisqa dars", stat3: "ta atama oddiy tilda",
+  fin_eb: "Bugun boshlang", fin_t: "Shoshilmasangiz,<br><em>kapital o‘sadi</em>", fin_s: "Oz-ozdan, lekin har oy jamg‘arsangiz, kapitalingiz qancha o‘sishini hisoblang.",
+  fin_sec: "Bo‘limlar", fin_proj: "Loyiha", fin_lang: "Til", fin_huge: "Shoshmasdan", a_fin: "Sayt xaritasi",
+  gl_cats: ["Asoslar", "Jamg‘arma va o‘sish", "Kredit va xarajatlar", "Xavfsizlik"],
   home_title: "Mustahkam tayanch —<br>qattiq tejamkorlik va xavotirsiz",
   home_lead: "Talabalar va yosh mutaxassislar uchun platforma: oddiy hisob-kitoblar, qisqa darslar va pul haqida ochiq suhbat. Hayot quvonchlaridan voz kechish shart emas — kutilmagan holatlar uchun zaxira bo‘lsa kifoya.",
   home_btn1: "Kalkulyatorlarni ochish", home_btn2: "Darsdan boshlash", home_tree: "Kapital daraxti · 3D", c1_tree: "Kapital qanday o‘sishini ko‘ring — 3D daraxt",
@@ -485,6 +503,8 @@ function withVT(cls, fn, origin) {
     const x = origin.x, y = origin.y, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 700, easing: "cubic-bezier(.65,0,.25,1)", pseudoElement: "::view-transition-new(root)" });
   }).catch(() => {});
+  else vt.ready.catch(() => {});
+  if (vt.updateCallbackDone) vt.updateCallbackDone.catch(() => {});
   vt.finished.then(rem, rem);
 }
 function evOrigin(e, el) {
@@ -528,18 +548,39 @@ function applyLang() {
   $$("#lang button").forEach(b => { const on = b.dataset.l === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
 }
 const NAMES = { lead: ["Хусаинова Сафина", "Khusainova Safina"], dev: ["Кари-Якубов Амир", "Kari-Yakubov Amir"], des: ["Ирисбекова Самина", "Irisbekova Samina"], ana: ["Максудов Умар", "Maksudov Umar"] };
-function splitHero() {
-  const h = $("homeTitle"); h.textContent = "";
+// Слова выезжают из-под «маски» по одному: <span class="m"><span class="w">слово</span></span>
+function maskWords(el, html) {
+  const tmp = document.createElement("div"); tmp.innerHTML = html;
+  el.textContent = "";
   let i = 0;
-  tr("home_title").split("<br>").forEach((line, li) => {
-    if (li) h.appendChild(document.createElement("br"));
-    // тире «приклеиваем» к предыдущему слову, чтобы оно не уезжало на отдельную строку
-    const words = []; line.split(" ").forEach(w => { if (!w) return; if (/^[—–-]$/.test(w) && words.length) words[words.length - 1] += "\u00A0" + w; else words.push(w); });
-    words.forEach((w, wi) => {
-      const s = document.createElement("span"); s.className = "w"; s.style.setProperty("--i", i++);
-      s.textContent = w; h.appendChild(s);
-      if (wi < words.length - 1) h.appendChild(document.createTextNode(" "));
-    });
+  const add = (text, em) => text.split(/\s+/).forEach(w => {
+    if (!w) return;
+    if (el.lastChild && el.lastChild.nodeType === 1 && el.lastChild.className === "m") el.appendChild(document.createTextNode(" "));
+    const m = document.createElement("span"); m.className = "m";
+    const s = document.createElement("span"); s.className = em ? "w em" : "w"; s.style.setProperty("--i", i++); s.textContent = w;
+    m.appendChild(s); el.appendChild(m);
+  });
+  tmp.childNodes.forEach(n => {
+    if (n.nodeType === 3) add(n.textContent, false);
+    else if (n.nodeName === "BR") el.appendChild(document.createElement("br"));
+    else add(n.textContent, n.nodeName === "EM");
+  });
+}
+function splitHero() {
+  maskWords($("homeTitle"), tr("home_big"));
+  $("heroSub").textContent = tr("home_title").replace(/<br>/g, " ");
+  $$(".sec-head h2 .t").forEach(t => maskWords(t, esc(t.textContent)));
+  $$("[data-split]").forEach(el => maskWords(el, tr(el.dataset.split)));
+  renderStats(false);
+}
+function renderStats(anim) {
+  $$("#heroStats [data-count]").forEach(el => {
+    const to = +el.dataset.count, dec = +(el.dataset.dec || 0), suf = el.dataset.suf ? tr(el.dataset.suf) : "";
+    const f = v => nf(v, dec) + suf;
+    if (!anim || RM) { el.textContent = f(to); return; }
+    const t0 = performance.now(), D = 1400;
+    const step = t => { const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 4); el.textContent = f(dec ? Math.round(to * e * 10) / 10 : Math.round(to * e)); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
   });
 }
 $$("#lang button").forEach(b => b.addEventListener("click", () => {
@@ -1163,15 +1204,29 @@ function hl(text, q) {
   while ((j = lo.indexOf(q, i)) >= 0) { out += esc(text.slice(i, j)) + "<mark>" + esc(text.slice(j, j + q.length)) + "</mark>"; i = j + q.length; }
   return out + esc(text.slice(i));
 }
-let glList = [], openGl = -1;
+let glList = [], openGl = -1, glOpen = -1;
+// Рубрики глоссария (номера терминов из GLOSS_DATA)
+const GL_CATS = [[0, 6, 9, 2, 15], [1, 10, 7, 11, 3], [5, 12, 13, 14, 8, 4], [16, 17]];
 function gloss() {
-  const q = $("gs").value.trim().toLowerCase(), list = GLOSS_DATA[lang];
-  const items = list.map((g, i) => ({ i, t: g[0], d: moneyPlain(g[1]), n: i >= GLOSS_NEW_FROM }));
-  const f = items.filter(g => (g.t + " " + g.d).toLowerCase().includes(q));
-  glList = f.map(g => g.i);
-  $("gl").innerHTML = f.length ? f.map(g => `<button type="button" class="card gl-card" data-i="${g.i}"><h3>${hl(g.t, q)}${g.n ? `<span class="new">${esc(tr("gloss_new"))}</span>` : ""}</h3>${q && !g.t.toLowerCase().includes(q) ? `<span class="gl-match">${esc(tr("gloss_in_def"))}</span>` : ""}<span class="gl-hint">${esc(tr("gloss_tap"))}<svg class="ic"><use href="#i-up"/></svg></span></button>`).join("") : `<p class="hint">${esc(tr("gloss_empty"))}</p>`;
-  $$("#gl .gl-card").forEach(b => b.addEventListener("click", () => openGloss(+b.dataset.i)));
-  $("gCount").textContent = tr("gloss_count")(f.length, list.length);
+  const q = $("gs").value.trim().toLowerCase(), list = GLOSS_DATA[lang], cats = tr("gl_cats");
+  const match = i => (list[i][0] + " " + moneyPlain(list[i][1])).toLowerCase().includes(q);
+  glList = [];
+  const html = GL_CATS.map((ids, ci) => {
+    const f = ids.filter(i => list[i] && match(i)); if (!f.length) return "";
+    glList.push(...f);
+    return `<div class="gl-row"><h3 class="gl-cat">${esc(cats[ci])}<span>${f.length}</span></h3><div class="gl-items">${f.map(i => {
+      const g = list[i], open = i === glOpen;
+      return `<div class="gl-it${open ? " open" : ""}" data-i="${i}"><button type="button" class="gl-q" id="glq${i}" aria-expanded="${open}" aria-controls="gla${i}"><span class="gl-term">${hl(g[0], q)}${i >= GLOSS_NEW_FROM ? `<span class="new">${esc(tr("gloss_new"))}</span>` : ""}${q && !g[0].toLowerCase().includes(q) ? `<span class="gl-match">${esc(tr("gloss_in_def"))}</span>` : ""}</span><i class="gl-pm" aria-hidden="true"></i></button><div class="gl-a" id="gla${i}" role="region" aria-labelledby="glq${i}"><div><p>${money(hl(g[1], q))}</p></div></div></div>`;
+    }).join("")}</div></div>`;
+  }).join("");
+  $("gl").innerHTML = glList.length ? html : `<p class="hint">${esc(tr("gloss_empty"))}</p>`;
+  $$("#gl .gl-q").forEach(btn => btn.addEventListener("click", () => {
+    const it = btn.parentNode, i = +it.dataset.i, open = !it.classList.contains("open");
+    $$("#gl .gl-it.open").forEach(o => { if (o !== it) { o.classList.remove("open"); o.querySelector(".gl-q").setAttribute("aria-expanded", "false"); } });
+    it.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false");
+    glOpen = open ? i : -1;
+  }));
+  $("gCount").textContent = tr("gloss_count")(glList.length, list.length);
 }
 function openGloss(i, swap) {
   const g = GLOSS_DATA[lang][i]; if (!g) return;
@@ -1320,8 +1375,45 @@ function moveInd() {
 }
 const decs = $$(".dec");
 let scRaf = 0;
+/* ===== Эффекты прокрутки в духе «сцены»: шапка, кнопка-капсула, шторки разделов ===== */
+const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const stageEl = $("stage"), restEl = document.querySelector(".home-rest"), finEl = $("finale"), ctaRow = document.querySelector(".stage .row");
+const FX_VIEWS = ["calc", "learn", "quiz", "gloss", "team", "reviews"].map(id => $(id));
+const FX_HEADS = $$(".sec-head");
+let treePaused = false;
+function fx() {
+  const H = innerHeight, h0 = hh(), rt = restEl.getBoundingClientRect().top;
+  root.classList.toggle("hdr-stage", rt > h0 + 4);
+  // плавающая кнопка-капсула: появляется, когда главная кнопка ушла за экран; прячется там, где она не нужна
+  const cr = $("calc").getBoundingClientRect(), ft = finEl.getBoundingClientRect().top;
+  const past = ctaRow.getBoundingClientRect().bottom < h0 + 6 || rt < H * .5;
+  const off = (cr.top < H * .6 && cr.bottom > H * .4) || ft < H * .9;
+  // показываем, когда человек листает вверх или остановился — при чтении вниз кнопка не мешает
+  const y = window.pageYOffset, dir = y - (fx.y || 0); fx.y = y;
+  if (dir > 2) { fx.down = true; clearTimeout(fx.t); fx.t = setTimeout(() => { fx.down = false; fx(); }, 1600); } else if (dir < -2) fx.down = false;
+  const show = past && !off && !fx.down;
+  if (show !== root.classList.contains("cta-on")) { root.classList.toggle("cta-on", show); $("floatCta").tabIndex = show ? 0 : -1; }
+  if (ft < H * .8) finEl.classList.add("in");
+  // первый экран уходит «вглубь», пока его накрывает следующий блок
+  const cover = clamp01(1 - (rt - h0) / Math.max(1, H - h0));
+  if (!RM) stageEl.style.setProperty("--cover", cover.toFixed(3));
+  const pause = rt <= h0 + 1;
+  if (pause !== treePaused) { treePaused = pause; window.treePause = pause; if (!pause && window.tree3dKick) window.tree3dKick(); }
+  if (RM) return;
+  // раздел, который накрывает следующий, чуть темнеет и уменьшается
+  for (let i = 0; i < FX_VIEWS.length; i++) {
+    const nx = FX_VIEWS[i + 1] || finEl, d = clamp01(1 - nx.getBoundingClientRect().top / H);
+    const el = FX_VIEWS[i], v = d.toFixed(3);
+    if (el._dim !== v) { el._dim = v; el.style.setProperty("--dim", v); }
+  }
+  // линия под заголовком раздела прорисовывается вслед за прокруткой
+  FX_HEADS.forEach(hd => { const v = clamp01((H - hd.getBoundingClientRect().top) / (H * .6)).toFixed(3); if (hd._r !== v) { hd._r = v; hd.style.setProperty("--rule", v); } });
+  // огромная надпись в финале проявляется снизу вверх
+  finEl.style.setProperty("--fin", clamp01((H - finEl.getBoundingClientRect().top) / (H * 1.1)).toFixed(3));
+}
 function onScroll() {
   scRaf = 0;
+  fx();
   const y = window.pageYOffset, dh = document.documentElement.scrollHeight - innerHeight;
   $("prog").style.transform = `scaleX(${dh > 0 ? Math.min(1, y / dh) : 0})`;
   $("hdr").classList.toggle("scrolled", y > 8);
@@ -1603,6 +1695,13 @@ function printPlan() {
   setTimeout(() => { try { window.print(); } catch (e) {} setTimeout(done, 1500); }, 60);
 }
 $("planBtn").addEventListener("click", openPlan);
+$("finPlan").addEventListener("click", openPlan);
+$("finSrc").addEventListener("click", openSources);
+$("finShare").addEventListener("click", () => $("shareBtn").click());
+$$("[data-fl]").forEach(b => b.addEventListener("click", () => { const x = document.querySelector(`#lang button[data-l="${b.dataset.fl}"]`); if (x) x.click(); }));
+// первый экран «оживает»: карточки у дерева и счётчики — после заставки или сразу
+function heroLive() { root.classList.add("hero-live"); renderStats(true); }
+if (root.classList.contains("intro")) window.addEventListener("kbs:intro-done", heroLive, { once: true }); else setTimeout(heroLive, 700);
 dlg.addEventListener("close", () => dlg.classList.remove("wide-dlg"));
 
 /* ===== Общая перерисовка ===== */
