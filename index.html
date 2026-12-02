@@ -56,7 +56,7 @@ document.documentElement.classList.replace('no-js','js');
 html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--hh)}
 body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.65 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;
-  overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:background-color .4s,color .4s}
+  background-attachment:fixed;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:background-color .4s,color .4s}
 h1,h2,h3{margin:0;letter-spacing:-.025em;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
@@ -132,8 +132,22 @@ header{position:fixed;inset:0 0 auto;z-index:30;height:var(--hh);background:var(
 .steps i{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
 .steps i::after{content:"";position:absolute;inset:0;background:var(--em);transform-origin:0 50%;transform:scaleX(var(--f,0))}
 
-.scene{position:relative;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
-.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.stage{background-color:var(--bg);background-image:radial-gradient(640px circle at 88% 8%,var(--glow),transparent 70%),radial-gradient(560px circle at 6% 100%,var(--glow2),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px;background-attachment:scroll,scroll,fixed,fixed}
+.scene{position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 2vw 0}
+.frame{position:relative;width:300px;height:300px;flex:none}
+.frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:multiply}
+.load{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);font-size:12.5px;color:var(--mut);white-space:nowrap;transition:opacity .6s,transform .6s var(--ease);z-index:3}
+.load .lb{width:90px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.load .lb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em),var(--am));transition:width .3s}
+.load.done{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+.spark{display:block;width:100%;height:58px;margin-top:12px;overflow:visible}
+.spark .sa{fill:var(--area)}.spark .sv{fill:none;stroke:var(--inv);stroke-width:1.3;stroke-dasharray:3 4}
+.spark .sc{fill:none;stroke:var(--em);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.spark .sd{fill:var(--card);stroke:var(--em);stroke-width:2}
+.spark .bl{stroke:var(--line2);stroke-width:1}
+:root[data-theme=dark] .frame{border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh2);margin-bottom:auto;margin-top:auto}
+:root[data-theme=dark] .frame canvas{mix-blend-mode:normal}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .frame{border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh2);margin-bottom:auto;margin-top:auto}:root:not([data-theme=light]) .frame canvas{mix-blend-mode:normal}}
 .note{position:absolute;right:max(4vw,16px);bottom:12px;max-width:46ch;text-align:right;font-size:12px;color:var(--mut);z-index:3}
 
 /* svg */
@@ -260,8 +274,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .steps{margin-bottom:8px}
   .lg{display:none}
   .split{margin-top:10px}
-  .scene{-webkit-mask-image:none;mask-image:none}
-  .scene svg{top:0;bottom:118px;height:auto}
+  .scene{padding:6px 12px 150px}
+  .load{bottom:auto;top:12px}
+  .spark{height:40px;margin-top:8px}
   .note{left:16px;right:16px;bottom:10px;text-align:left;font-size:11px;max-width:none}
   .grid3,.cmp,.calc,.cta{grid-template-columns:minmax(0,1fr)}
   .cta svg{justify-self:start;max-width:200px}
@@ -280,6 +295,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><radialGradient id="coinG" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#fbe3b2"/><stop offset=".45" stop-color="#e4b273"/><stop offset=".8" stop-color="#B87D3B"/><stop offset="1" stop-color="#7d5223"/></radialGradient><path id="lf" d="M0 0C5-6.5 13-7.5 20 0C13 7.5 5 6.5 0 0Z"/></defs>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
@@ -339,46 +355,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
           <div class="tile"><span data-i18n="mIn">Вложено</span><b id="mIn">0</b></div>
           <div class="tile hl"><span data-i18n="mCap">Капитал</span><b id="mCap">0</b></div>
         </div>
+        <svg class="spark" id="spark" aria-hidden="true"><line class="bl" id="spB"/><path class="sa" id="spA"/><path class="sv" id="spI"/><path class="sc" id="spC"/><circle class="sd" id="spD" r="4"/></svg>
         <div class="split" aria-hidden="true"><i class="si" id="sI" style="width:100%"></i><i class="sp" id="sP" style="width:0"></i></div>
         <div class="lg"><span><i style="background:var(--inv)"></i><span data-i18n="lgIn">Ваши взносы</span></span><span><i style="background:var(--am)"></i><span data-i18n="lgPct">Доход от процентов</span></span></div>
       </div>
     </div>
 
     <div class="scene" id="sceneBox">
-      <svg id="scene" viewBox="0 0 900 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <defs>
-          <radialGradient id="coinG" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#fbe3b2"/><stop offset=".45" stop-color="#e4b273"/><stop offset=".8" stop-color="#B87D3B"/><stop offset="1" stop-color="#7d5223"/></radialGradient>
-          <radialGradient id="haloG"><stop offset="0" stop-color="#e4b273" stop-opacity=".55"/><stop offset="1" stop-color="#e4b273" stop-opacity="0"/></radialGradient>
-          <radialGradient id="crownG"><stop offset="0" stop-color="#e4b273" stop-opacity=".42"/><stop offset=".6" stop-color="#e4b273" stop-opacity=".1"/><stop offset="1" stop-color="#e4b273" stop-opacity="0"/></radialGradient>
-          <path id="lf" d="M0 0C5-6.5 13-7.5 20 0C13 7.5 5 6.5 0 0Z"/>
-        </defs>
-        <text class="big" id="big" x="860" y="250" text-anchor="end">00</text>
-        <g id="chart"><path class="ar" id="ar"/><path class="iv" id="iv"/><path class="cv" id="cv"/></g>
-        <circle id="crown" cx="450" cy="420" r="330" fill="url(#crownG)" opacity="0"/>
-        <rect class="soil" x="-600" y="690" width="2100" height="1400"/>
-        <g id="strata"></g>
-        <line class="gl" x1="-600" y1="690" x2="1500" y2="690"/>
-        <g id="ticks"></g>
-        <g id="tufts"></g>
-        <ellipse id="shadow" class="shadow" cx="450" cy="692" rx="0" ry="7"/>
-        <g id="roots"></g>
-        <ellipse id="ripple" class="ripple" cx="450" cy="690" rx="0" ry="0" opacity="0"/>
-        <g id="tree"></g>
-        <g id="leaves"></g>
-        <g id="fruits"></g>
-        <g id="coin" transform="translate(450 330)">
-          <g class="bob">
-            <circle id="halo" r="90" fill="url(#haloG)"/>
-            <circle id="orbit" class="orbit" r="48"/>
-            <circle r="26" fill="url(#coinG)"/>
-            <circle r="26" fill="none" stroke="#7d5223" stroke-opacity=".5" stroke-width="1.2"/>
-            <circle r="19" fill="none" stroke="#8a5a20" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="1.5 2.5"/>
-            <path d="M0 9V-2M0 1C-1-6-6-8-10-7C-9-2-5 1 0 1M0-2C1-8 6-10 10-9C9-4 5-2 0-2" fill="none" stroke="#7d5223" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
-            <ellipse cx="-9" cy="-11" rx="7" ry="3.5" fill="#fff" opacity=".45" transform="rotate(-35 -9 -11)"/>
-          </g>
-        </g>
-        <g id="mark" opacity="0"><circle class="mkh" r="12"/><circle class="mk" r="5.5"/><g class="tag" id="tag" transform="translate(0 -28)"><rect x="-44" y="-13" width="88" height="26" rx="13"/><text id="tagT" y="4.5">0</text></g></g>
-      </svg>
+      <div class="frame" id="frame"><canvas id="cnv"></canvas></div>
+      <div class="load" id="load" aria-live="polite"><span data-i18n="loading">Дерево загружается</span><span class="lb"><i id="loadBar"></i></span><span id="loadT">0%</span></div>
     </div>
     <p class="note" data-i18n="note"></p>
   </div>
@@ -478,7 +463,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 {
 /* ================= i18n ================= */
 const T={
-ru:{brand:"Капитал Без Суеты",hdrLink:"Основной сайт",
+ru:{loading:"Дерево загружается",brand:"Капитал Без Суеты",hdrLink:"Основной сайт",
 heroEb:"Сложный процент — наглядно",heroT:"Десять лет за одну прокрутку",heroS:"Листайте — и смотрите, как 300 000 сум в месяц превращаются в капитал, если не торопиться.",cue:"Листайте вниз",
 c1e:"01 · Старт",c1t:"Всё начинается с одной монеты",c1s:"300 000 сум в месяц. Не героизм, а привычка: отложить в день стипендии или зарплаты.",
 c2e:"02 · Корни",c2t:"Первые годы рост почти не виден",c2s:"Зато крепнут корни: подушка, дисциплина, понимание. Большинство бросает именно здесь.",
@@ -504,7 +489,7 @@ q4:"Это инвестиционный совет?",a4:"Нет. Это учеб
 ctT:"Посадите первую монету сегодня",ctS:"Калькуляторы, уроки и квиз о деньгах — на основном сайте «Капитал Без Суеты».",ctB:"Перейти на сайт",
 foot:"Материалы созданы для обучения и не являются инвестиционной рекомендацией.",
 cur:"сум",yrs:"лет",M:"млн",loc:"ru-RU",title:"Капитал Без Суеты — дерево капитала"},
-uz:{brand:"Shoshmasdan Kapital",hdrLink:"Asosiy sayt",
+uz:{loading:"Daraxt yuklanmoqda",brand:"Shoshmasdan Kapital",hdrLink:"Asosiy sayt",
 heroEb:"Murakkab foiz — ko‘rgazmali",heroT:"O‘n yil — bitta aylantirishda",heroS:"Aylantiring va oyiga 300 000 so‘m shoshilmasdan qanday kapitalga aylanishini ko‘ring.",cue:"Pastga aylantiring",
 c1e:"01 · Boshlanish",c1t:"Hammasi bitta tangadan boshlanadi",c1s:"Oyiga 300 000 so‘m. Qahramonlik emas, odat: stipendiya yoki maosh kunida chetga qo‘yish.",
 c2e:"02 · Ildizlar",c2t:"Dastlabki yillarda o‘sish deyarli sezilmaydi",c2s:"Lekin ildizlar mustahkamlanadi: zaxira, intizom, tushunish. Ko‘pchilik aynan shu yerda to‘xtaydi.",
@@ -530,7 +515,7 @@ q4:"Bu investitsiya maslahatimi?",a4:"Yo‘q. Bu murakkab foiz haqidagi o‘quv 
 ctT:"Birinchi tangani bugun eking",ctS:"Pul haqida kalkulyatorlar, darslar va kviz — «Shoshmasdan Kapital» asosiy saytida.",ctB:"Saytga o‘tish",
 foot:"Materiallar o‘quv maqsadida yaratilgan va investitsiya tavsiyasi emas.",
 cur:"so‘m",yrs:"yil",M:"mln",loc:"uz-UZ",title:"Shoshmasdan Kapital — kapital daraxti"},
-en:{brand:"Calm Capital",hdrLink:"Main site",
+en:{loading:"Loading the tree",brand:"Calm Capital",hdrLink:"Main site",
 heroEb:"Compound interest, visualised",heroT:"Ten years in a single scroll",heroS:"Scroll and watch 300,000 UZS a month grow into capital when you don’t rush it.",cue:"Scroll down",
 c1e:"01 · Start",c1t:"It all starts with a single coin",c1s:"300,000 UZS a month. Not heroics, a habit: set it aside on payday.",
 c2e:"02 · Roots",c2t:"In the first years growth is barely visible",c2s:"But the roots get stronger: a safety net, discipline, understanding. Most people quit right here.",
@@ -581,7 +566,7 @@ function setTheme(t){
   if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;
   document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
   try{localStorage.setItem('kbs-theme',t)}catch(e){}
-  drawChart();
+  drawChart();if(typeof layout==='function'){layout();kick()}
 }
 document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.t)));
 document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===(document.documentElement.dataset.theme||'auto')));
@@ -589,141 +574,104 @@ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b
 /* ================= деньги ================= */
 const fv=(S,P,annual,months)=>{const r=annual/12,g=(1+r)**months;return S*g+(r===0?P*months:P*(g-1)/r)};
 const mln=v=>{const d=T[lang];return (v/1e6).toLocaleString(d.loc,{minimumFractionDigits:1,maximumFractionDigits:1})+' '+d.M};
+const f1=n=>n.toFixed(1);
 const full=v=>Math.round(v).toLocaleString(T[lang].loc)+' '+T[lang].cur;
 
-/* ================= сцена ================= */
-const NS='http://www.w3.org/2000/svg';
-let seed=7341;
-const R=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
-const f1=n=>n.toFixed(1);
-const GY=690,TX=450;
-const MAXD=7,br=[],tips=[];
-function grow(x,y,ang,len,w,d,t0){
-  const x2=x+Math.cos(ang)*len,y2=y+Math.sin(ang)*len,b=(R()-.5)*len*.32;
-  const mx=(x+x2)/2+Math.cos(ang+Math.PI/2)*b,my=(y+y2)/2+Math.sin(ang+Math.PI/2)*b;
-  br.push({d:`M${f1(x)} ${f1(y)}Q${f1(mx)} ${f1(my)} ${f1(x2)} ${f1(y2)}`,w,t0,c:d<3?0:1});
-  if(d>=MAXD){tips.push({x:x2,y:y2,a:ang});return}
-  const n=d<1?2:(R()<.34?3:2);
-  for(let i=0;i<n;i++){
-    const sp=.3+R()*.3;
-    let a=ang+(n===2?(i?sp:-sp):(i-1)*sp*1.1)+(R()-.5)*.24;
-    a=a*.8+(-Math.PI/2)*.2;
-    grow(x2,y2,a,len*(.74+R()*.1),w*.66,d+1,t0+1);
+/* ================= кадры дерева =================
+   Кадры лежат в frames/d (1080px) и frames/m (640px): f_001.webp … f_096.webp.
+   Если кадров станет другое количество — поменяйте FRAMES. */
+const FRAMES=96;
+const SET=Math.min(screen.width,screen.height)*(devicePixelRatio||1)>=900&&innerWidth>700?'d':'m';
+const src=i=>`frames/${SET}/f_${String(i+1).padStart(3,'0')}.webp`;
+const imgs=new Array(FRAMES).fill(null);
+let loaded=0;
+// порядок загрузки: сначала опорные кадры, потом промежуточные — листать можно почти сразу
+const order=[],seen=new Set();
+const add=i=>{if(i>=0&&i<FRAMES&&!seen.has(i)){seen.add(i);order.push(i)}};
+add(0);add(FRAMES-1);
+for(let st=32;st>=1;st=st>>1)for(let i=0;i<FRAMES;i+=st)add(i);
+let qi=0;
+function loadNext(){
+  if(qi>=order.length)return;
+  const i=order[qi++],im=new Image();
+  im.decoding='async';
+  im.onload=()=>{imgs[i]=im;fin()};
+  im.onerror=()=>fin();
+  im.src=src(i);
+}
+function fin(){
+  loaded++;
+  const pc=Math.round(loaded/FRAMES*100);
+  $('loadBar').style.width=pc+'%';$('loadT').textContent=pc+'%';
+  if(loaded>=FRAMES)$('load').classList.add('done');
+  drawn=-1;drawFrame(curFrame);
+  loadNext();
+}
+for(let k=0;k<6;k++)loadNext();
+
+const cnv=$('cnv'),ctx=cnv.getContext('2d'),frameEl=$('frame'),sceneBox=$('sceneBox');
+let curFrame=0,drawn=-1;
+function nearest(i){for(let d=0;d<FRAMES;d++){if(imgs[i-d])return i-d;if(imgs[i+d])return i+d}return -1}
+function drawFrame(f){
+  curFrame=f;
+  const n=nearest(Math.round(f));if(n<0||n===drawn)return;
+  const im=imgs[n],W=cnv.width,H=cnv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+  // мягкие края: белое под multiply становится невидимым, рамка кадра растворяется в странице
+  if(getComputedStyle(cnv).mixBlendMode==='multiply'){
+    const e=Math.round(W*.09);
+    [[0,0,e,0,0,0,e,H],[W,0,W-e,0,W-e,0,e,H],[0,0,0,e,0,0,W,e],[0,H,0,H-e,0,H-e,W,e]].forEach(([x0,y0,x1,y1,rx,ry,rw,rh])=>{
+      const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(rx,ry,rw,rh)});
   }
+  drawn=n;
 }
-grow(TX,GY,-Math.PI/2+.02,104,23,0,0);
-const TT=MAXD+1;
-
-// ветви
-const gTree=$('tree');
-gTree.innerHTML=br.map(b=>`<path class="br${b.c}" d="${b.d}" pathLength="1" stroke-width="${b.w.toFixed(2)}" stroke-dasharray="1 2" stroke-dashoffset="1" visibility="hidden"/>`).join('');
-const bEl=[...gTree.children];
-// листья
-const LC=['l1','l2','l2','l3','l3','l4'];
-$('leaves').innerHTML=tips.map(t=>{let h='';const n=5+Math.floor(R()*3);
-  for(let i=0;i<n;i++){const a=(t.a*180/Math.PI)+(R()-.5)*200,s=.8+R()*.75,ox=(R()-.5)*16,oy=(R()-.5)*14;
-    h+=`<use href="#lf" class="${LC[Math.floor(R()*LC.length)]}" transform="translate(${f1(ox)} ${f1(oy)}) rotate(${a.toFixed(0)}) scale(${s.toFixed(2)})" opacity="${(.78+R()*.22).toFixed(2)}"/>`}
-  return `<g transform="translate(${f1(t.x)} ${f1(t.y)}) scale(0)">${h}</g>`}).join('');
-const lEl=[...$('leaves').children].map((g,i)=>({g,x:tips[i].x,y:tips[i].y,dl:R()}));
-// плоды-монеты
-const fr=tips.filter(()=>R()<.2).map(t=>({x:t.x+(R()-.5)*12,y:t.y+8+R()*6,dl:R()}));
-$('fruits').innerHTML=fr.map(f=>`<g transform="translate(${f1(f.x)} ${f1(f.y)}) scale(0)"><line y1="-11" y2="-6" stroke="var(--bark2)" stroke-width="1.2"/><circle r="7.5" fill="url(#coinG)"/><circle r="5" fill="none" stroke="#8a5a20" stroke-opacity=".5" stroke-width=".9"/><circle cx="-2.4" cy="-2.6" r="1.7" fill="#fff" opacity=".55"/></g>`).join('');
-const fEl=[...$('fruits').children];
-fr.forEach((f,i)=>f.g=fEl[i]);
-// корни из монеты
-const roots=[];
-function root(x,y,ang,len,w,d,t0){
-  const x2=x+Math.cos(ang)*len,y2=y+Math.sin(ang)*len,b=(R()-.5)*len*.5;
-  const mx=(x+x2)/2+Math.cos(ang+Math.PI/2)*b,my=(y+y2)/2+Math.sin(ang+Math.PI/2)*b;
-  roots.push({d:`M${f1(x)} ${f1(y)}Q${f1(mx)} ${f1(my)} ${f1(x2)} ${f1(y2)}`,w,t0});
-  if(d>=4)return;
-  const n=R()<.5?2:3;
-  for(let i=0;i<n;i++){let a=ang+(i-(n-1)/2)*(.55+R()*.3);a=a*.8+(Math.PI/2)*.2;root(x2,y2,a,len*(.7+R()*.15),w*.65,d+1,t0+1)}
-}
-[[.35],[Math.PI/2],[Math.PI-.35]].forEach(([a])=>root(TX,740,a,34,3.4,0,0));
-$('roots').innerHTML=roots.map(r=>`<path class="root" d="${r.d}" pathLength="1" stroke-width="${r.w.toFixed(2)}" stroke-dasharray="1 2" stroke-dashoffset="1" visibility="hidden"/>`).join('');
-const rEl=[...$('roots').children];
-// пласты почвы, камешки, травинки
-let sh='';for(let k=0;k<4;k++){const y=740+k*42;sh+=`<path class="strata" d="M-600 ${y}C-200 ${y-8} 200 ${y+10} 600 ${y-4}S1300 ${y+6} 1500 ${y}"/>`}
-for(let k=0;k<26;k++)sh+=`<ellipse class="peb" cx="${f1(R()*1300-200)}" cy="${f1(715+R()*170)}" rx="${f1(2+R()*5)}" ry="${f1(1.5+R()*2.5)}"/>`;
-$('strata').innerHTML=sh;
-let tf='';for(let k=0;k<46;k++){const x=R()*1500-300;if(Math.abs(x-TX)<40)continue;const h=5+R()*9;tf+=`<path class="tuft" d="M${f1(x)} ${GY}q-2 ${f1(-h*.6)} -4 ${f1(-h)}M${f1(x)} ${GY}q1 ${f1(-h*.7)} 2 ${f1(-h*1.2)}M${f1(x)} ${GY}q3 ${f1(-h*.5)} 6 ${f1(-h*.8)}"/>`}
-$('tufts').innerHTML=tf;
-
-/* видимая область svg → график подстраивается под экран */
-const svg=$('scene');
-let X0=120,X1=800;
 function layout(){
-  const r=svg.getBoundingClientRect();if(!r.width)return;
-  const s=Math.max(r.width/900,r.height/900),vw=r.width/s,left=450-vw/2;
-  const desk=innerWidth>900;
-  X0=Math.max(-200,left+vw*(desk?.2:.08));X1=Math.min(1100,left+vw-(desk?60:56));
-  $('big').setAttribute('x',f1(left+vw-24));
-  let tk='';for(let y=0;y<=10;y++){const x=X(y);tk+=`<line class="tk" x1="${f1(x)}" y1="${GY}" x2="${f1(x)}" y2="${GY+5}"/><text class="yt" x="${f1(x)}" y="${GY+19}">${y}</text>`}
-  $('ticks').innerHTML=tk;ytEl=[...$('ticks').querySelectorAll('text')];
+  const r=sceneBox.getBoundingClientRect(),cs=getComputedStyle(sceneBox);
+  const aw=r.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=r.height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const dark=getComputedStyle(frameEl).borderRadius!=='0px';
+  const side=Math.max(120,Math.floor(Math.min(aw,ah)*(dark?.9:1)));
+  frameEl.style.width=frameEl.style.height=side+'px';
+  const dpr=Math.min(2,devicePixelRatio||1),px=Math.round(side*dpr);
+  if(cnv.width!==px){cnv.width=cnv.height=px;drawn=-1}
+  drawFrame(curFrame);
+  const sp=$('spark'),b=sp.getBoundingClientRect();
+  if(b.width){sp.setAttribute('viewBox',`0 0 ${b.width.toFixed(0)} ${b.height.toFixed(0)}`);spW=b.width;spH=b.height}
   last=-1;
 }
-const X=y=>X0+(X1-X0)*y/10;
-const VMAX=66e6;
-const Y=v=>GY-v/VMAX*440;
-let ytEl=[];
+let spW=300,spH=58;
 
 /* ================= покадровое обновление ================= */
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
 const seg=(p,a,b)=>clamp((p-a)/(b-a));
-const eio=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
-const ein=t=>t*t*t;
-const eout=t=>1-(1-t)**3;
 const caps=[...document.querySelectorAll('.cap')],steps=[...document.querySelectorAll('.steps i')];
-const meter=$('meter'),story=$('story'),coin=$('coin'),rip=$('ripple'),shadow=$('shadow'),crown=$('crown'),mark=$('mark');
+const meter=$('meter'),story=$('story');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let target=0,cur=0,last=-1,running=false,lastYi=-1;
+let target=0,cur=0,last=-1,running=false;
+const VMAX=66e6;
 
 function render(p){
-  // монета: парит → падает → в почве
-  const fall=ein(seg(p,.075,.16)),sink=eout(seg(p,.16,.2));
-  const cy=330+fall*(GY-330)+sink*50,sc=(1.35-.35*seg(p,.06,.16))*(1-.35*sink);
-  coin.setAttribute('transform',`translate(${TX} ${f1(cy)}) scale(${sc.toFixed(3)})`);
-  const hz=1-seg(p,.06,.14);$('halo').setAttribute('opacity',hz.toFixed(2));$('orbit').setAttribute('opacity',(hz*.7).toFixed(2));
-  const rp=seg(p,.155,.24);rip.setAttribute('rx',f1(eout(rp)*120));rip.setAttribute('ry',f1(eout(rp)*14));rip.setAttribute('opacity',(rp>0&&rp<1?(1-rp)*.8:0).toFixed(2));
-  // корни
-  const rt=seg(p,.18,.36)*5;
-  for(let i=0;i<roots.length;i++){const v=1-clamp(rt-roots[i].t0),e=rEl[i];e.setAttribute('stroke-dashoffset',v.toFixed(3));e.setAttribute('visibility',v>.999?'hidden':'visible')}
-  // ствол и ветви
-  const tp=seg(p,.27,.74)*TT;
-  for(let i=0;i<br.length;i++){const v=1-clamp(tp-br[i].t0),e=bEl[i];e.setAttribute('stroke-dashoffset',v.toFixed(3));e.setAttribute('visibility',v>.999?'hidden':'visible')}
-  shadow.setAttribute('rx',f1(eout(seg(p,.27,.8))*230));
-  // листья и плоды
-  const lp=seg(p,.5,.8);
-  for(const l of lEl){const s=eout(seg(lp,l.dl*.6,l.dl*.6+.4));l.g.setAttribute('transform',`translate(${f1(l.x)} ${f1(l.y)}) scale(${s.toFixed(3)})`)}
-  const fp=seg(p,.78,.93);
-  for(const f of fr){const t=seg(fp,f.dl*.6,f.dl*.6+.4),s=t<.7?eout(t/.7)*1.12:1.12-.12*eout((t-.7)/.3);f.g.setAttribute('transform',`translate(${f1(f.x)} ${f1(f.y)}) scale(${s.toFixed(3)})`)}
-  crown.setAttribute('opacity',(eio(seg(p,.76,1))).toFixed(3));
-  // время и деньги
-  const yrs=seg(p,.14,.92)*10,m=yrs*12,inv=300000*m,cap=fv(0,300000,.1,m);
+  drawFrame(seg(p,.06,.95)*(FRAMES-1));
+  const yrs=seg(p,.08,.92)*10,m=yrs*12,inv=300000*m,cap=fv(0,300000,.1,m);
   $('mY').textContent=yrs.toLocaleString(T[lang].loc,{minimumFractionDigits:1,maximumFractionDigits:1});
   $('mIn').textContent=mln(inv);$('mCap').textContent=mln(cap);
-  const sharePct=cap>0?(cap-inv)/cap*100:0;$('sI').style.width=(100-sharePct).toFixed(1)+'%';$('sP').style.width=sharePct.toFixed(1)+'%';
-  $('big').textContent=String(Math.floor(yrs)).padStart(2,'0');
-  const yi=Math.floor(yrs+1e-6);if(yi!==lastYi){ytEl.forEach((t,i)=>t.classList.toggle('on',i===yi&&p>.14));lastYi=yi}
-  // график
+  const share=cap>0?(cap-inv)/cap*100:0;$('sI').style.width=(100-share).toFixed(1)+'%';$('sP').style.width=share.toFixed(1)+'%';
+  // мини-график
+  const X=y=>4+(spW-8)*y/10,Y=v=>spH-3-(spH-8)*v/VMAX;
   let c='',iv='',back='';const N=Math.max(1,Math.ceil(m));
-  for(let k=0;k<=N;k++){const mm=Math.min(k,m),yy=mm/12,x=f1(X(yy)),v=fv(0,300000,.1,mm),w=300000*mm;
-    c+=(k?'L':'M')+x+' '+f1(Y(v));iv+=(k?'L':'M')+x+' '+f1(Y(w));back='L'+x+' '+f1(Y(w))+back}
-  const show=m>0.01;
-  $('cv').setAttribute('d',show?c:'');$('iv').setAttribute('d',show?iv:'');
-  $('ar').setAttribute('d',show?c+back.replace(/^L/,'L')+'Z':'');
-  const mx=X(yrs),my=Y(cap);
-  mark.setAttribute('transform',`translate(${f1(mx)} ${f1(my)})`);mark.setAttribute('opacity',show?'1':'0');
-  $('tagT').textContent=mln(cap);
-  // подписи и шаги
+  for(let k=0;k<=N;k++){const mm=Math.min(k,m),x=X(mm/12).toFixed(1),yv=Y(fv(0,300000,.1,mm)).toFixed(1),yi=Y(300000*mm).toFixed(1);
+    c+=(k?'L':'M')+x+' '+yv;iv+=(k?'L':'M')+x+' '+yi;back='L'+x+' '+yi+back}
+  const sh=m>.01;
+  $('spC').setAttribute('d',sh?c:'');$('spI').setAttribute('d',sh?iv:'');$('spA').setAttribute('d',sh?c+back+'Z':'');
+  const bl=$('spB');bl.setAttribute('x1',4);bl.setAttribute('x2',spW-4);bl.setAttribute('y1',spH-3);bl.setAttribute('y2',spH-3);
+  const d=$('spD');d.setAttribute('cx',X(yrs).toFixed(1));d.setAttribute('cy',Y(cap).toFixed(1));d.setAttribute('opacity',sh?1:0);
   for(const el of caps)el.classList.toggle('on',p>=+el.dataset.from&&p<+el.dataset.to);
   meter.classList.toggle('off',p<.06);
   steps.forEach((s,i)=>s.style.setProperty('--f',seg(p,[.075,.2,.38,.56,.78][i],[.2,.38,.56,.78,.97][i]).toFixed(3)));
 }
 function measure(){const r=story.getBoundingClientRect();target=clamp(-r.top/Math.max(1,r.height-innerHeight))}
 function tick(){
-  cur=reduce?target:cur+(target-cur)*.12;
+  cur=reduce?target:cur+(target-cur)*.14;
   if(Math.abs(target-cur)<.0003)cur=target;
   if(cur!==last){render(cur);last=cur}
   if(cur!==target)requestAnimationFrame(tick);else running=false;
@@ -732,7 +680,7 @@ function kick(){measure();if(!running){running=true;requestAnimationFrame(tick)}
 const prog=$('prog');
 function onScroll(){kick();const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?(scrollY/h).toFixed(4):0})`}
 addEventListener('scroll',onScroll,{passive:true});
-const ro=new ResizeObserver(()=>{layout();kick();drawChart()});ro.observe(svg);
+const ro=new ResizeObserver(()=>{layout();kick();drawChart()});ro.observe(sceneBox);
 
 /* ================= «цена ожидания» ================= */
 function buildCmp(){
