@@ -8,7 +8,7 @@ import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/addons/environments/RoomEnvironment.js';
 
 const box = document.getElementById('sceneBox');
-const canvas = document.getElementById('gl3d') || document.getElementById('gl');
+const canvas = document.getElementById('gl');
 const loadEl = document.getElementById('load');
 if (!box || !canvas) throw new Error('tree3d: no scene');
 
@@ -556,14 +556,14 @@ function pointsMat(rise, star) {
       }`,
   });
 }
-function makePoints(list, mat, parent = scene) {
+function makePoints(list, mat) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(list.flatMap(o => o.p), 3));
   g.setAttribute('aPh', new THREE.Float32BufferAttribute(list.map(() => R() * 6.28), 1));
   g.setAttribute('aSp', new THREE.Float32BufferAttribute(list.map(() => 0.6 + R() * 0.8), 1));
   const pts = new THREE.Points(g, mat);
   pts.frustumCulled = false;
-  parent.add(pts);
+  scene.add(pts);
   return pts;
 }
 const dustMat = pointsMat(1, 0), sparkMat = pointsMat(0, 1);
@@ -574,7 +574,7 @@ makePoints(dustList, dustMat);
 const sparkList = [];
 for (const f of fruits) for (let k = 0; k < 2; k++) sparkList.push({ p: [f.hang.x + (R() - 0.5) * 0.14, f.hang.y - 0.09 + (R() - 0.5) * 0.12, f.hang.z + (R() - 0.5) * 0.14] });
 for (let i = 0; i < (MOBILE ? 16 : 30); i++) { const t = tips[(R() * tips.length) | 0]; sparkList.push({ p: [t.p.x * 1.05, t.p.y + 0.05, t.p.z * 1.05] }); }
-makePoints(sparkList, sparkMat, treeGroup);
+makePoints(sparkList, sparkMat);
 
 /* ---------- падающие листья в финале ---------- */
 const FL = MOBILE ? 6 : 12;
@@ -587,7 +587,7 @@ for (let i = 0; i < FL; i++) {
 const flMesh = new THREE.InstancedMesh(lGeo, leafMat, FL);
 flMesh.frustumCulled = false; flMesh.castShadow = true;
 { const c = new THREE.Color(); for (let i = 0; i < FL; i++) flMesh.setColorAt(i, c.set(R() < 0.5 ? '#c3a23f' : '#7fae4d')); }
-treeGroup.add(flMesh);
+scene.add(flMesh);
 
 /* ---------- обновление сцены по прогрессу ---------- */
 const M = new THREE.Matrix4(), S = new THREE.Vector3(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), E = new THREE.Euler();
@@ -696,12 +696,6 @@ function updateTree(p, time) {
 /* ---------- камера ---------- */
 const v = { halfW: 1.3, halfH: 0.8, cy: 0.62, az: -0.5, el: 0.24 };
 const vEnd = { halfW: Math.max(crownR, GR), halfH: topY / 2 + 0.06, cy: topY / 2 - 0.06, az: 0.42, el: 0.16 };
-// разворачиваем дерево так, чтобы в финальном кадре крона стояла ровно, а не «заваливалась» вбок
-{
-  let cx = 0, cz = 0, n = 0;
-  for (const l of leaves) if (l.tD === Infinity) { cx += l.p.x; cz += l.p.z; n++; }
-  if (n && Math.hypot(cx / n, cz / n) > 0.02) treeGroup.rotation.y = vEnd.az + Math.PI - Math.atan2(cx, cz);   // крона чуть «за» стволом — ствол виден
-}
 const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; }, { passive: true });
 
@@ -759,7 +753,6 @@ let visible = true, dirty = true, lastP = -1, raf = 0;
 const clock = new THREE.Clock();
 function frame() {
   raf = 0;
-  if (window.treePause) return;                            // первый экран накрыт следующим блоком — не рисуем
   const p = typeof window.treeProgress === 'number' ? window.treeProgress : 0;
   const time = REDUCE ? 0 : clock.getElapsedTime();
   if (!REDUCE || p !== lastP || dirty) {
@@ -789,7 +782,6 @@ box.classList.add('ready');
 if (loadEl) loadEl.classList.add('done');
 window.tree3dReady = true;
 // остановить и освободить видеопамять (заставка на главной закрывается)
-window.tree3dKick = () => { dirty = true; loop(); };
 window.tree3dStop = () => {
   stopped = true; visible = false;
   if (raf) cancelAnimationFrame(raf);

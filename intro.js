@@ -1,86 +1,51 @@
 /* =========================================================
-   Капитал Без Суеты — 3D-дерево на первом экране.
-   С заставкой (init.js добавил класс .intro): дерево растёт на весь экран,
-   потом плавно «садится» на своё место в первом экране и остаётся там.
-   Без заставки (ссылка на раздел, уменьшение движения): готовое дерево
-   подгружается, когда первый экран виден.
+   Заставка «Капитал Без Суеты»: 3D-дерево вырастает при открытии сайта.
+   Показывается при каждой загрузке главной (решает init.js, добавляя класс .intro).
+   Пропустить можно кнопкой, клавишей Esc/Enter/пробел или прокруткой.
+   Вернуться к дереву — кнопка «Дерево капитала · 3D» на главной (tree.html).
    ========================================================= */
 const root = document.documentElement;
-const ui = document.getElementById('intro');
-const stage = document.getElementById('stage');
-const scene = document.getElementById('sceneBox');
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const stacked = () => matchMedia('(max-width: 760px)').matches;
-const heroFrame = () => (stacked() ? 1.2 : 1.38);   // насколько далеко камера в первом экране
+const box = document.getElementById('intro');
 
-const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
-const seg = (p, a, b) => clamp((p - a) / (b - a));
-const eio = t => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+if (root.classList.contains('intro') && box) run();
+else if (box) box.remove();
 
-let loading = null;
-function load3D() {
-  if (!loading) loading = import('./tree3d.js?v=8').then(() => new Promise(res => {
-    const wait = () => (window.tree3dReady ? res() : setTimeout(wait, 40));
-    wait();
-  }));
-  return loading;
-}
-
-if (scene && root.classList.contains('intro') && ui) intro();
-else hero();
-
-/* ---------- без заставки: готовое дерево ---------- */
-function hero() {
-  ui?.remove();
-  if (!scene) return;
-  window.treeProgress = 1;
-  window.treeFrame = heroFrame();
-  const go = () => load3D().catch(() => scene.classList.add('nogl'));
-  if (!('IntersectionObserver' in window)) return go();
-  const io = new IntersectionObserver(es => {
-    if (!es[0].isIntersecting) return;
-    io.disconnect();
-    if (document.readyState === 'complete') setTimeout(go, 120);
-    else addEventListener('load', () => setTimeout(go, 120), { once: true });
-  });
-  io.observe(scene);
-}
-
-/* ---------- заставка ---------- */
-function intro() {
-  try { history.scrollRestoration = 'manual'; } catch (e) {}
-  scrollTo(0, 0);
-  scene.classList.add('fs');
-
+function run() {
   const TXT = {
     ru: { brand: 'Капитал Без Суеты', skip: 'Пропустить', yr: 'Год', cap: 'Капитал', M: 'млн сум', loc: 'ru-RU',
-      caps: ['Всё начинается с одной монеты', 'Первые годы рост почти не виден', 'Процент начинает работать на процент', 'Самый быстрый рост — в последние годы', 'Капитал растёт, когда не торопишься'] },
+      caps: ['Всё начинается с одной монеты', 'Первые годы рост почти не виден', 'Процент начинает работать на процент', 'Самый быстрый рост — в последние годы'],
+      t: 'Капитал растёт, когда не торопишься', s: '300 000 сум в месяц за 10 лет превращаются в 61,5 млн. Посмотрите, как это работает.',
+      go: 'Перейти на сайт', tree: 'История дерева' },
     en: { brand: 'Calm Capital', skip: 'Skip', yr: 'Year', cap: 'Capital', M: 'M UZS', loc: 'en-US',
-      caps: ['It all starts with one coin', 'Early on, growth is barely visible', 'Interest starts earning interest', 'The fastest growth comes last', 'Capital grows when you don’t rush'] },
+      caps: ['It all starts with one coin', 'Early on, growth is barely visible', 'Interest starts earning interest', 'The fastest growth comes last'],
+      t: 'Capital grows when you don’t rush', s: '300,000 UZS a month for 10 years turns into 61.5M. See how it works.',
+      go: 'Go to the site', tree: 'The tree story' },
     uz: { brand: 'Shoshmasdan Kapital', skip: 'O‘tkazib yuborish', yr: 'Yil', cap: 'Kapital', M: 'mln so‘m', loc: 'uz-UZ',
-      caps: ['Hammasi bitta tangadan boshlanadi', 'Dastlabki yillarda o‘sish deyarli sezilmaydi', 'Foiz foizga ishlay boshlaydi', 'Eng tez o‘sish — oxirgi yillarda', 'Shoshilmasangiz, kapital o‘sadi'] },
+      caps: ['Hammasi bitta tangadan boshlanadi', 'Dastlabki yillarda o‘sish deyarli sezilmaydi', 'Foiz foizga ishlay boshlaydi', 'Eng tez o‘sish — oxirgi yillarda'],
+      t: 'Shoshilmasangiz, kapital o‘sadi', s: 'Oyiga 300 000 so‘m 10 yilda 61,5 mln ga aylanadi. Qanday ishlashini ko‘ring.',
+      go: 'Saytga o‘tish', tree: 'Daraxt tarixi' },
   };
-  const L = TXT[TXT[root.lang] ? root.lang : 'ru'];
-  ui.querySelectorAll('[data-ii]').forEach(el => { const v = L[el.dataset.ii]; if (typeof v === 'string') el.textContent = v; });
-  ui.setAttribute('aria-label', L.brand);
+  const lang = TXT[root.lang] ? root.lang : 'ru';
+  const L = TXT[lang];
+  box.querySelectorAll('[data-ii]').forEach(el => { const v = L[el.dataset.ii]; if (typeof v === 'string') el.textContent = v; });
 
   const $ = id => document.getElementById(id);
   const cap = $('introCap'), yEl = $('inY'), cEl = $('inC'), bar = $('introBar');
+  const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
   const fv = (P, annual, months) => { const r = annual / 12; return P * ((1 + r) ** months - 1) / r; };
   const num = (v, d = 1) => v.toLocaleString(L.loc, { minimumFractionDigits: d, maximumFractionDigits: d });
 
-  // сайт под заставкой недоступен для фокуса
-  const behind = ['hdr', 'main', 'finale', 'floatCta'].map(id => document.getElementById(id)).filter(Boolean);
+  // основной сайт недоступен для фокуса, пока идёт заставка
+  const behind = ['hdr', 'main'].map(id => document.getElementById(id)).filter(Boolean);
   behind.forEach(el => el.setAttribute('inert', ''));
   document.querySelector('a.skip')?.setAttribute('tabindex', '-1');
   $('introSkip').focus({ preventScroll: true });
 
-  const introFrame = innerWidth > innerHeight ? 1.1 : 1.28;
-  window.treeFrame = introFrame;
+  const DUR = 10500;                 // длительность роста, мс
+  let t = 0, last = 0, started = false, closed = false, endTimer = 0, capIdx = -1;
   window.treeProgress = 0;
-
-  const DUR = 10500;
-  let t = 0, last = 0, started = false, done = false, capIdx = -1, holdT = 0;
+  window.treeFrame = innerWidth > innerHeight ? 1.1 : 1.28;   // камера чуть дальше: дереву нужен «воздух»
 
   function setCap(i) {
     if (i === capIdx) return;
@@ -90,75 +55,68 @@ function intro() {
   }
 
   function step(now) {
-    if (done) return;
-    const dt = last ? Math.min(250, now - last) : 16;
+    if (closed) return;
+    const dt = last ? Math.min(250, now - last) : 16;   // идём по реальному времени, даже если кадров мало
     last = now;
     if (!document.hidden) t += dt;
-    const k = clamp(t / DUR), p = 1 - (1 - k) ** 1.3;
+    const k = clamp(t / DUR);
+    // почти ровный темп с мягким финишем
+    const p = 1 - (1 - k) ** 1.3;
     window.treeProgress = p;
-    const yrs = seg(p, 0.08, 0.92) * 10;
+    const yrs = seg(p, 0.08, 0.92) * 10, m = yrs * 12;
     yEl.textContent = num(yrs);
-    cEl.textContent = num(fv(300000, 0.1, yrs * 12) / 1e6) + ' ' + L.M;
+    cEl.textContent = num(fv(300000, 0.1, m) / 1e6) + ' ' + L.M;
     bar.style.transform = `scaleX(${k.toFixed(4)})`;
-    setCap(p < 0.2 ? 0 : p < 0.4 ? 1 : p < 0.6 ? 2 : p < 0.88 ? 3 : 4);
-    if (k >= 1 && !holdT) holdT = setTimeout(() => handoff(false), 1500);
+    setCap(p < 0.2 ? 0 : p < 0.4 ? 1 : p < 0.6 ? 2 : p < 0.86 ? 3 : -1);
+    if (k >= 1 && !box.classList.contains('end')) {
+      box.classList.add('end');
+      $('introGo').focus({ preventScroll: true });
+      endTimer = setTimeout(close, 4200);
+    }
     requestAnimationFrame(step);
   }
+
   function start() {
-    if (started || done) return;
+    if (started || closed) return;
     started = true;
-    ui.classList.add('go');
+    box.classList.add('go');
     requestAnimationFrame(step);
   }
 
-  /* дерево «садится» с полноэкранной сцены на своё место в первом экране */
-  function handoff(fast) {
-    if (done) return;
-    done = true;
-    clearTimeout(holdT); clearTimeout(fail);
-    removeEventListener('wheel', onWheel); removeEventListener('keydown', onKey);
-    root.classList.add('handoff');
-    const p0 = window.treeProgress || 0;
-
-    // откуда (полный экран) и куда (место в первом экране) — замер без перерисовки, в координатах сцены
-    const rel = r => { const s = stage.getBoundingClientRect(); return { left: r.left - s.left, top: r.top - s.top, width: r.width, height: r.height }; };
-    const from = rel(scene.getBoundingClientRect());
-    scene.classList.remove('fs');
-    const to = rel(scene.getBoundingClientRect());
-    const pin = r => Object.assign(scene.style, { position: 'absolute', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', right: 'auto', bottom: 'auto' });
-    pin(from);
-
-    const D = fast ? 900 : 1300, f0 = window.treeFrame, f1 = heroFrame(), t0 = performance.now();
-    const lerp = (a, b, k) => a + (b - a) * k;
-    const tick = now => {
-      const k = clamp((now - t0) / D), e = eio(k);
-      pin({ left: lerp(from.left, to.left, e), top: lerp(from.top, to.top, e), width: lerp(from.width, to.width, e), height: lerp(from.height, to.height, e) });
-      window.treeFrame = lerp(f0, f1, e);
-      if (p0 < 1) window.treeProgress = lerp(p0, 1, clamp(k * 1.25));   // при пропуске дерево «дорастает» по пути
-      if (k < 1) return requestAnimationFrame(tick);
-      scene.removeAttribute('style');
-      window.treeProgress = 1; window.treeFrame = f1;
-      root.classList.remove('intro', 'handoff');
-      behind.forEach(el => el.removeAttribute('inert'));
-      document.querySelector('a.skip')?.removeAttribute('tabindex');
-      ui.remove();
+  function close() {
+    if (closed) return;
+    closed = true;
+    clearTimeout(endTimer);
+    box.classList.add('out');
+    behind.forEach(el => el.removeAttribute('inert'));
+    document.querySelector('a.skip')?.removeAttribute('tabindex');
+    setTimeout(() => {
+      root.classList.remove('intro');
       window.dispatchEvent(new Event('kbs:intro-done'));
-      addEventListener('resize', () => { window.treeFrame = heroFrame(); }, { passive: true });
-    };
-    requestAnimationFrame(tick);
+      try { window.tree3dStop?.(); } catch (e) {}
+      box.remove();
+      window.treeProgress = 0;
+    }, 750);
+    removeEventListener('wheel', onWheel);
+    removeEventListener('keydown', onKey);
   }
 
-  const onWheel = e => { if (Math.abs(e.deltaY) > 4) handoff(true); };
-  const onKey = e => { if (e.key === 'Escape' || ((e.key === 'Enter' || e.key === ' ') && e.target === document.body)) { e.preventDefault(); handoff(true); } };
+  const onWheel = e => { if (Math.abs(e.deltaY) > 4) close(); };
+  const onKey = e => { if (e.key === 'Escape' || ((e.key === 'Enter' || e.key === ' ') && e.target === document.body)) { e.preventDefault(); close(); } };
   let ty = null;
-  ui.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
-  ui.addEventListener('touchmove', e => { if (ty !== null && ty - e.touches[0].clientY > 50) { ty = null; handoff(true); } }, { passive: true });
+  box.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+  box.addEventListener('touchmove', e => { if (ty !== null && ty - e.touches[0].clientY > 50) { ty = null; close(); } }, { passive: true });
   addEventListener('wheel', onWheel, { passive: true });
   addEventListener('keydown', onKey);
-  $('introSkip').addEventListener('click', () => handoff(true));
+  $('introSkip').addEventListener('click', close);
+  $('introGo').addEventListener('click', close);
 
-  setCap(0);
-  // если 3D не успело за 9 секунд — открываем сайт; дерево догрузится и появится само
-  const fail = setTimeout(() => handoff(true), 9000);
-  load3D().then(() => { clearTimeout(fail); start(); }).catch(() => { scene.classList.add('nogl'); handoff(true); });
+  setCap(0);                         // первая подпись видна сразу, пока догружается 3D
+
+  // 3D грузим только для заставки; если не вышло за 7 секунд — просто открываем сайт
+  const fail = setTimeout(close, 9000);
+  import('./tree3d.js?v=7').then(() => {
+    const wait = () => { if (window.tree3dReady) { clearTimeout(fail); start(); } else if (!closed) setTimeout(wait, 50); };
+    wait();
+  }).catch(() => { clearTimeout(fail); close(); });
 }
