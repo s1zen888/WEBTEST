@@ -30,14 +30,15 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%231F5E4B'/%3E%3Cpath d='M9 11v12h14' fill='none' stroke='%23F7F6F2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13 19l4-4 3 3 4-5' fill='none' stroke='%23d6a363' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=8">
-<script src="init.js?v=8"></script>
-<script src="script.js?v=8" defer></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script src="init.js?v=7"></script>
+<script src="script.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#calc" data-i18n="a_skip">Перейти к содержанию</a>
-<!-- ===== Заставка: 3D-дерево вырастает на весь экран, потом «садится» на первый экран ===== -->
-<div id="intro" role="dialog" aria-modal="true" aria-label="Капитал Без Суеты">
+<!-- ===== Заставка: 3D-дерево при открытии сайта ===== -->
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introT">
+  <div class="in-scene" id="sceneBox"><canvas id="gl" aria-hidden="true"></canvas><div class="in-load" id="load" aria-hidden="true"><span class="in-coin"><i></i></span><span class="in-shadow"></span></div></div>
   <div class="in-top">
     <span class="in-brand"><svg class="logo-ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7"/><path class="lg1" d="M9 11v12h14"/><path class="lg2" d="M13 19l4-4 3 3 4-5"/></svg><b data-ii="brand">Капитал Без Суеты</b></span>
     <button type="button" class="in-skip" id="introSkip"><span data-ii="skip">Пропустить</span><svg class="ic"><use href="#i-x"/></svg></button>
@@ -45,9 +46,16 @@
   <div class="in-bottom">
     <p class="in-cap" id="introCap"></p>
     <div class="in-meter" id="introMeter"><span><small data-ii="yr">Год</small><b id="inY">0,0</b></span><span><small data-ii="cap">Капитал</small><b id="inC">0</b></span></div>
+    <div class="in-end" id="introEnd">
+      <h2 id="introT" data-ii="t">Капитал растёт, когда не торопишься</h2>
+      <p data-ii="s">300 000 сум в месяц за 10 лет превращаются в 61,5 млн. Посмотрите, как это работает.</p>
+      <div class="in-btns"><button type="button" class="btn" id="introGo"><span data-ii="go">Перейти на сайт</span><svg class="ic"><use href="#i-arrow"/></svg></button><a class="btn ghost" href="tree.html"><svg class="ic"><use href="#i-tree"/></svg><span data-ii="tree">История дерева</span></a></div>
+    </div>
   </div>
   <div class="in-bar"><i id="introBar"></i></div>
 </div>
+<!-- async: заставка стартует сразу, не дожидаясь основного script.js -->
+<script type="module" async src="intro.js?v=7"></script>
 <!-- ===== Набор иконок ===== -->
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><circle cx="9" cy="11" r=".6"/><circle cx="12" cy="11" r=".6"/><circle cx="15" cy="11" r=".6"/><circle cx="9" cy="14.5" r=".6"/><circle cx="12" cy="14.5" r=".6"/><circle cx="15" cy="14.5" r=".6"/><circle cx="9" cy="18" r=".6"/><path d="M12 18h3"/></symbol>
@@ -135,44 +143,20 @@
 </div>
 <div class="prog-bar" aria-hidden="true"><span id="prog"></span></div>
 </header>
-<button type="button" class="pill float-cta" id="floatCta" data-go="calc" tabindex="-1"><span data-i18n="cta_calc">Посчитать свой капитал</span><svg class="ic"><use href="#i-arrow"/></svg></button>
 
 <main class="wrap" id="main">
 <!-- ===== Главная ===== -->
 <section class="view hero" id="home">
-<div class="stage" id="stage">
-  <div class="stage-glow" aria-hidden="true"></div>
-  <div class="hero-scene" id="sceneBox">
-    <canvas id="gl3d" aria-hidden="true"></canvas>
-    <div class="in-load" id="load" aria-hidden="true"><span class="in-coin"><i></i></span><span class="in-shadow"></span></div>
-    <div class="hchips" aria-hidden="true">
-      <div class="hchip c1"><span class="ci">✓</span><div><b data-i18n="chip1_t">+300 000 сум</b><small data-i18n="chip1_s">отложено в день стипендии</small></div></div>
-      <div class="hchip c2"><span class="ci g">%</span><div><b data-i18n="chip2_t">+25,5 млн</b><small data-i18n="chip2_s">вырастил процент за 10 лет</small></div></div>
-      <div class="hchip c3"><span class="ci">◷</span><div><b data-i18n="chip3_t">Подушка: 3 месяца</b><small data-i18n="chip3_s">цель достигнута</small></div></div>
-    </div>
-    <a class="scene-link" href="tree.html"><svg class="ic"><use href="#i-tree"/></svg><span data-i18n="scene_link">История дерева</span></a>
+  <div class="eyebrow hero-in"><span class="dot"></span><span data-i18n="home_eyebrow">Финансовая грамотность для молодых</span></div>
+  <h1 id="homeTitle" class="hero-t">Опора под ногами —<br>без жёсткой экономии и тревоги</h1>
+  <p class="lead hero-in" data-i18n="home_lead">Платформа для студентов и молодых специалистов: простые расчёты, короткие уроки и честный разговор о деньгах.</p>
+  <div class="row hero-in">
+    <button type="button" class="btn" data-go="calc"><svg class="ic"><use href="#i-calc"/></svg><span data-i18n="home_btn1">Открыть калькуляторы</span></button>
+    <a class="btn ghost tree-btn" href="tree.html"><svg class="ic"><use href="#i-tree"/></svg><span data-i18n="home_tree">Дерево капитала · 3D</span></a>
+    <button type="button" class="btn ghost" data-go="learn"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="home_btn2">Начать с урока</span></button>
+    <button type="button" class="btn install-btn" id="installBtn" hidden><svg class="ic"><use href="#i-install"/></svg><span data-i18n="install">Установить приложение</span></button>
   </div>
-  <div class="stage-in">
-    <div class="eyebrow hero-in"><span class="dot"></span><span data-i18n="home_eyebrow">Финансовая грамотность для молодых</span></div>
-    <h1 id="homeTitle" class="hero-t">Капитал без суеты</h1>
-    <p class="hero-sub hero-in" id="heroSub"></p>
-    <p class="lead hero-in" data-i18n="home_lead"></p>
-    <div class="row hero-in">
-      <button type="button" class="pill" data-go="calc"><span data-i18n="cta_calc">Посчитать свой капитал</span><svg class="ic"><use href="#i-arrow"/></svg></button>
-      <a class="pill gh" href="tree.html"><svg class="ic"><use href="#i-tree"/></svg><span data-i18n="home_tree">Дерево капитала · 3D</span></a>
-      <button type="button" class="btn install-btn" id="installBtn" hidden><svg class="ic"><use href="#i-install"/></svg><span data-i18n="install">Установить приложение</span></button>
-    </div>
-    <div class="ios-hint" id="iosHint" hidden><svg class="ic" id="iosHintIc"><use href="#i-install"/></svg><span id="iosHintT"></span></div>
-    <div class="stats hero-in" id="heroStats">
-      <div><b data-count="61.5" data-dec="1" data-suf="stat1_u">61,5</b><span data-i18n="stat1">капитал через 10 лет</span></div>
-      <div><b data-count="8">8</b><span data-i18n="stat2">коротких уроков</span></div>
-      <div><b data-count="18">18</b><span data-i18n="stat3">терминов простыми словами</span></div>
-    </div>
-  </div>
-  <button type="button" class="scroll-cue" data-go="calc" data-i18n-title="a_down"><span class="sc-line"></span><span data-i18n="scroll">Листайте</span></button>
-  <div class="stage-shade" aria-hidden="true"></div>
-</div>
-<div class="home-rest">
+  <div class="ios-hint" id="iosHint" hidden><svg class="ic" id="iosHintIc"><use href="#i-install"/></svg><span id="iosHintT"></span></div>
   <h2 class="sr" data-i18n="p_title">Четыре принципа</h2>
   <div class="home-grid">
   <div class="grid p-grid rv-g">
@@ -197,7 +181,7 @@
     <div class="st-res" id="stRes" aria-live="polite" hidden></div>
   </div>
   </div>
-</div>
+  <button type="button" class="scroll-cue" data-go="calc" data-i18n-title="a_down"><span class="mouse"><i></i></span><svg class="ic"><use href="#i-down"/></svg></button>
 </section>
 
 <!-- ===== Калькуляторы ===== -->
@@ -346,8 +330,7 @@
     <p class="lead" data-i18n="gloss_lead"></p>
   </div>
   <div class="search-wrap rv"><svg class="ic"><use href="#i-search"/></svg><input class="search" id="gs" type="search" autocomplete="off" data-i18n-ph="gloss_ph" data-i18n-aria="a_search"><span class="hint" id="gCount"></span></div>
-  <p class="gl-tip rv"><svg class="ic"><use href="#i-up"/></svg><span data-i18n="gloss_tap">Нажмите, чтобы увидеть значение</span></p>
-  <div class="gl-ed rv" id="gl"></div>
+  <div class="grid gl-grid rv-g" id="gl"></div>
 </section>
 
 <!-- ===== Создатели ===== -->
@@ -473,35 +456,12 @@
   </div>
 </section>
 </main>
-<section class="finale" id="finale" aria-labelledby="finT">
-  <div class="fin-in">
-    <div class="fin-main">
-      <div class="eyebrow"><span class="dot"></span><span data-i18n="fin_eb">Начните сегодня</span></div>
-      <h2 id="finT" class="fin-t" data-split="fin_t">Капитал растёт, когда не торопишься</h2>
-      <p class="lead" data-i18n="fin_s">Посчитайте, сколько вырастет ваш капитал, если откладывать без героизма.</p>
-      <button type="button" class="pill" data-go="calc"><span data-i18n="cta_calc">Посчитать свой капитал</span><svg class="ic"><use href="#i-arrow"/></svg></button>
-    </div>
-    <div class="fin-cols" role="navigation" data-i18n-aria="a_fin">
-      <div><h3 data-i18n="fin_sec">Разделы</h3>
-        <button type="button" data-go="calc" data-i18n="nav_calc">Калькуляторы</button><button type="button" data-go="learn" data-i18n="nav_learn">Уроки</button><button type="button" data-go="quiz" data-i18n="nav_quiz">Квиз</button><button type="button" data-go="gloss" data-i18n="nav_gloss">Глоссарий</button></div>
-      <div><h3 data-i18n="fin_proj">Проект</h3>
-        <a href="tree.html" data-i18n="home_tree">Дерево капитала · 3D</a><button type="button" id="finSrc" data-i18n="src_title">Источники и методика</button><button type="button" id="finPlan" data-i18n="plan_btn">Мой финансовый план</button><button type="button" data-go="reviews" data-i18n="nav_reviews">Отзывы</button></div>
-      <div><h3 data-i18n="nav_team">Создатели</h3>
-        <button type="button" data-go="team" data-n="lead">Хусаинова Сафина</button><button type="button" data-go="team" data-n="dev">Кари-Якубов Амир</button><button type="button" data-go="team" data-n="des">Ирисбекова Самина</button><button type="button" data-go="team" data-n="ana">Максудов Умар</button></div>
-      <div><h3 data-i18n="fin_lang">Язык</h3>
-        <button type="button" data-fl="ru">Русский</button><button type="button" data-fl="uz">O‘zbekcha</button><button type="button" data-fl="en">English</button></div>
-    </div>
-  </div>
-  <div class="fin-huge" aria-hidden="true"><span data-i18n="fin_huge">Без суеты</span></div>
-  <footer>
+<footer>
   <details class="src" id="sources">
     <summary><svg class="ic"><use href="#i-doc"/></svg><span data-i18n="src_title">Источники и методика</span><span class="src-date" data-i18n="src_checked">Проверено: декабрь 2026</span><svg class="ic chev"><use href="#i-down"/></svg></summary>
     <div class="src-body" id="srcBody"></div>
   </details>
-  <p data-i18n="footer">Материалы созданы для обучения и не являются инвестиционной рекомендацией.</p>  <div class="fin-bottom"><span>© <span data-i18n="brand">Капитал Без Суеты</span></span><button type="button" class="fin-chip" id="finShare"><svg class="ic"><use href="#i-share"/></svg><span data-i18n="share">Поделиться расчётом</span></button></div>
-  </footer>
-</section>
-<script type="module" async src="intro.js?v=8"></script>
+  <p data-i18n="footer">Материалы созданы для обучения и не являются инвестиционной рекомендацией.</p></footer>
 
 <button type="button" class="to-top" id="toTop" data-i18n-title="a_top"><svg class="ic"><use href="#i-up"/></svg></button>
 <div id="printArea"></div>

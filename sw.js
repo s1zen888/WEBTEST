@@ -1,8 +1,8 @@
 /* Офлайн-режим «Капитал Без Суеты».
    Файлы сайта берутся из сети, а если интернета нет — из сохранённой копии.
    После крупных изменений сайта можно увеличить номер версии ниже. */
-const CACHE = "kbs-v7";
-const CORE = ["./", "index.html", "style.css?v=8", "script.js?v=8", "init.js?v=8", "intro.js?v=8", "tree.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const CACHE = "kbs-v6";
+const CORE = ["./", "index.html", "style.css?v=7", "script.js?v=7", "init.js?v=7", "intro.js?v=7", "tree.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
