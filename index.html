@@ -27,7 +27,7 @@ document.documentElement.classList.replace('no-js','js');
   /* сцена */
   --soil:#efe9dd;--soil2:#e6dece;--strata:rgba(120,90,50,.10);--root:#9b7b5a;
   --bark:#3b2f27;--bark2:#5a4636;--l1:#1F5E4B;--l2:#2f7a62;--l3:#4f9a7f;--l4:#86bfa6;
-  --ghost:rgba(20,28,36,.09);--curve:#1F5E4B;--area:rgba(184,125,59,.16);--inv:rgba(20,28,36,.35);
+  --halo:rgba(184,125,59,.10);--ghost:rgba(20,28,36,.09);--curve:#1F5E4B;--area:rgba(184,125,59,.16);--inv:rgba(20,28,36,.35);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
@@ -38,7 +38,7 @@ document.documentElement.classList.replace('no-js','js');
   --sh:0 16px 36px -18px rgba(0,0,0,.6);--sh2:0 30px 60px -30px rgba(0,0,0,.7);
   --soil:#141b21;--soil2:#18212833;--strata:rgba(214,163,99,.07);--root:#8a6f55;
   --bark:#8f7862;--bark2:#a48c74;--l1:#2d6b57;--l2:#3f8f74;--l3:#5fb597;--l4:#93d1b8;
-  --ghost:rgba(233,237,240,.08);--curve:#5fb597;--area:rgba(214,163,99,.14);--inv:rgba(233,237,240,.35);
+  --halo:rgba(95,181,151,.16);--ghost:rgba(233,237,240,.08);--curve:#5fb597;--area:rgba(214,163,99,.14);--inv:rgba(233,237,240,.35);
   color-scheme:dark}}
 :root[data-theme=dark]{
   --bg:#10161c;--card:#171f27;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.17);
@@ -48,7 +48,7 @@ document.documentElement.classList.replace('no-js','js');
   --sh:0 16px 36px -18px rgba(0,0,0,.6);--sh2:0 30px 60px -30px rgba(0,0,0,.7);
   --soil:#141b21;--soil2:#18212833;--strata:rgba(214,163,99,.07);--root:#8a6f55;
   --bark:#8f7862;--bark2:#a48c74;--l1:#2d6b57;--l2:#3f8f74;--l3:#5fb597;--l4:#93d1b8;
-  --ghost:rgba(233,237,240,.08);--curve:#5fb597;--area:rgba(214,163,99,.14);--inv:rgba(233,237,240,.35);
+  --halo:rgba(95,181,151,.16);--ghost:rgba(233,237,240,.08);--curve:#5fb597;--area:rgba(214,163,99,.14);--inv:rgba(233,237,240,.35);
   color-scheme:dark}
 
 /* ===== База ===== */
@@ -134,20 +134,20 @@ header{position:fixed;inset:0 0 auto;z-index:30;height:var(--hh);background:var(
 
 .stage{background-color:var(--bg);background-image:radial-gradient(640px circle at 88% 8%,var(--glow),transparent 70%),radial-gradient(560px circle at 6% 100%,var(--glow2),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px;background-attachment:scroll,scroll,fixed,fixed}
 .scene{position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 2vw 0}
-.frame{position:relative;width:300px;height:300px;flex:none}
-.frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:multiply}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s var(--ease)}
+.scene.ready #gl{opacity:1}
+.scene.nogl::after{content:"3D не поддерживается этим браузером";position:absolute;inset:auto 0 45% 0;text-align:center;color:var(--mut);font-size:14px}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--em);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scene::before{content:"";position:absolute;left:50%;bottom:18%;width:min(80%,620px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,var(--halo) 0,transparent 68%);pointer-events:none}
 .load{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);font-size:12.5px;color:var(--mut);white-space:nowrap;transition:opacity .6s,transform .6s var(--ease);z-index:3}
-.load .lb{width:90px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
-.load .lb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em),var(--am));transition:width .3s}
 .load.done{opacity:0;transform:translate(-50%,10px);pointer-events:none}
 .spark{display:block;width:100%;height:58px;margin-top:12px;overflow:visible}
 .spark .sa{fill:var(--area)}.spark .sv{fill:none;stroke:var(--inv);stroke-width:1.3;stroke-dasharray:3 4}
 .spark .sc{fill:none;stroke:var(--em);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .spark .sd{fill:var(--card);stroke:var(--em);stroke-width:2}
 .spark .bl{stroke:var(--line2);stroke-width:1}
-:root[data-theme=dark] .frame{border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh2);margin-bottom:auto;margin-top:auto}
-:root[data-theme=dark] .frame canvas{mix-blend-mode:normal}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .frame{border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh2);margin-bottom:auto;margin-top:auto}:root:not([data-theme=light]) .frame canvas{mix-blend-mode:normal}}
+
 .note{position:absolute;right:max(4vw,16px);bottom:12px;max-width:46ch;text-align:right;font-size:12px;color:var(--mut);z-index:3}
 
 /* svg */
@@ -274,7 +274,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .steps{margin-bottom:8px}
   .lg{display:none}
   .split{margin-top:10px}
-  .scene{padding:6px 12px 150px}
+  .scene{padding:0}
+  #gl{top:0;bottom:auto;height:calc(100% - 172px)}
   .load{bottom:auto;top:12px}
   .spark{height:40px;margin-top:8px}
   .note{left:16px;right:16px;bottom:10px;text-align:left;font-size:11px;max-width:none}
@@ -362,8 +363,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     </div>
 
     <div class="scene" id="sceneBox">
-      <div class="frame" id="frame"><canvas id="cnv"></canvas></div>
-      <div class="load" id="load" aria-live="polite"><span data-i18n="loading">Дерево загружается</span><span class="lb"><i id="loadBar"></i></span><span id="loadT">0%</span></div>
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="load" id="load" aria-live="polite"><span class="spin" aria-hidden="true"></span><span data-i18n="loading">3D-дерево загружается</span></div>
     </div>
     <p class="note" data-i18n="note"></p>
   </div>
@@ -463,7 +464,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 {
 /* ================= i18n ================= */
 const T={
-ru:{loading:"Дерево загружается",brand:"Капитал Без Суеты",hdrLink:"Основной сайт",
+ru:{loading:"3D-дерево загружается",brand:"Капитал Без Суеты",hdrLink:"Основной сайт",
 heroEb:"Сложный процент — наглядно",heroT:"Десять лет за одну прокрутку",heroS:"Листайте — и смотрите, как 300 000 сум в месяц превращаются в капитал, если не торопиться.",cue:"Листайте вниз",
 c1e:"01 · Старт",c1t:"Всё начинается с одной монеты",c1s:"300 000 сум в месяц. Не героизм, а привычка: отложить в день стипендии или зарплаты.",
 c2e:"02 · Корни",c2t:"Первые годы рост почти не виден",c2s:"Зато крепнут корни: подушка, дисциплина, понимание. Большинство бросает именно здесь.",
@@ -489,7 +490,7 @@ q4:"Это инвестиционный совет?",a4:"Нет. Это учеб
 ctT:"Посадите первую монету сегодня",ctS:"Калькуляторы, уроки и квиз о деньгах — на основном сайте «Капитал Без Суеты».",ctB:"Перейти на сайт",
 foot:"Материалы созданы для обучения и не являются инвестиционной рекомендацией.",
 cur:"сум",yrs:"лет",M:"млн",loc:"ru-RU",title:"Капитал Без Суеты — дерево капитала"},
-uz:{loading:"Daraxt yuklanmoqda",brand:"Shoshmasdan Kapital",hdrLink:"Asosiy sayt",
+uz:{loading:"3D daraxt yuklanmoqda",brand:"Shoshmasdan Kapital",hdrLink:"Asosiy sayt",
 heroEb:"Murakkab foiz — ko‘rgazmali",heroT:"O‘n yil — bitta aylantirishda",heroS:"Aylantiring va oyiga 300 000 so‘m shoshilmasdan qanday kapitalga aylanishini ko‘ring.",cue:"Pastga aylantiring",
 c1e:"01 · Boshlanish",c1t:"Hammasi bitta tangadan boshlanadi",c1s:"Oyiga 300 000 so‘m. Qahramonlik emas, odat: stipendiya yoki maosh kunida chetga qo‘yish.",
 c2e:"02 · Ildizlar",c2t:"Dastlabki yillarda o‘sish deyarli sezilmaydi",c2s:"Lekin ildizlar mustahkamlanadi: zaxira, intizom, tushunish. Ko‘pchilik aynan shu yerda to‘xtaydi.",
@@ -515,7 +516,7 @@ q4:"Bu investitsiya maslahatimi?",a4:"Yo‘q. Bu murakkab foiz haqidagi o‘quv 
 ctT:"Birinchi tangani bugun eking",ctS:"Pul haqida kalkulyatorlar, darslar va kviz — «Shoshmasdan Kapital» asosiy saytida.",ctB:"Saytga o‘tish",
 foot:"Materiallar o‘quv maqsadida yaratilgan va investitsiya tavsiyasi emas.",
 cur:"so‘m",yrs:"yil",M:"mln",loc:"uz-UZ",title:"Shoshmasdan Kapital — kapital daraxti"},
-en:{loading:"Loading the tree",brand:"Calm Capital",hdrLink:"Main site",
+en:{loading:"Loading the 3D tree",brand:"Calm Capital",hdrLink:"Main site",
 heroEb:"Compound interest, visualised",heroT:"Ten years in a single scroll",heroS:"Scroll and watch 300,000 UZS a month grow into capital when you don’t rush it.",cue:"Scroll down",
 c1e:"01 · Start",c1t:"It all starts with a single coin",c1s:"300,000 UZS a month. Not heroics, a habit: set it aside on payday.",
 c2e:"02 · Roots",c2t:"In the first years growth is barely visible",c2s:"But the roots get stronger: a safety net, discipline, understanding. Most people quit right here.",
@@ -577,69 +578,14 @@ const mln=v=>{const d=T[lang];return (v/1e6).toLocaleString(d.loc,{minimumFracti
 const f1=n=>n.toFixed(1);
 const full=v=>Math.round(v).toLocaleString(T[lang].loc)+' '+T[lang].cur;
 
-/* ================= кадры дерева =================
-   Кадры лежат в frames/d (1080px) и frames/m (640px): f_001.webp … f_096.webp.
-   Если кадров станет другое количество — поменяйте FRAMES. */
-const FRAMES=96;
-const SET=Math.min(screen.width,screen.height)*(devicePixelRatio||1)>=900&&innerWidth>700?'d':'m';
-const src=i=>`frames/${SET}/f_${String(i+1).padStart(3,'0')}.webp`;
-const imgs=new Array(FRAMES).fill(null);
-let loaded=0;
-// порядок загрузки: сначала опорные кадры, потом промежуточные — листать можно почти сразу
-const order=[],seen=new Set();
-const add=i=>{if(i>=0&&i<FRAMES&&!seen.has(i)){seen.add(i);order.push(i)}};
-add(0);add(FRAMES-1);
-for(let st=32;st>=1;st=st>>1)for(let i=0;i<FRAMES;i+=st)add(i);
-let qi=0;
-function loadNext(){
-  if(qi>=order.length)return;
-  const i=order[qi++],im=new Image();
-  im.decoding='async';
-  im.onload=()=>{imgs[i]=im;fin()};
-  im.onerror=()=>fin();
-  im.src=src(i);
-}
-function fin(){
-  loaded++;
-  const pc=Math.round(loaded/FRAMES*100);
-  $('loadBar').style.width=pc+'%';$('loadT').textContent=pc+'%';
-  if(loaded>=FRAMES)$('load').classList.add('done');
-  drawn=-1;drawFrame(curFrame);
-  loadNext();
-}
-for(let k=0;k<6;k++)loadNext();
-
-const cnv=$('cnv'),ctx=cnv.getContext('2d'),frameEl=$('frame'),sceneBox=$('sceneBox');
-let curFrame=0,drawn=-1;
-function nearest(i){for(let d=0;d<FRAMES;d++){if(imgs[i-d])return i-d;if(imgs[i+d])return i+d}return -1}
-function drawFrame(f){
-  curFrame=f;
-  const n=nearest(Math.round(f));if(n<0||n===drawn)return;
-  const im=imgs[n],W=cnv.width,H=cnv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
-  ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
-  // мягкие края: белое под multiply становится невидимым, рамка кадра растворяется в странице
-  if(getComputedStyle(cnv).mixBlendMode==='multiply'){
-    const e=Math.round(W*.09);
-    [[0,0,e,0,0,0,e,H],[W,0,W-e,0,W-e,0,e,H],[0,0,0,e,0,0,W,e],[0,H,0,H-e,0,H-e,W,e]].forEach(([x0,y0,x1,y1,rx,ry,rw,rh])=>{
-      const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(rx,ry,rw,rh)});
-  }
-  drawn=n;
-}
+/* ================= размеры мини-графика ================= */
+const sceneBox=$('sceneBox');
+let spW=300,spH=58;
 function layout(){
-  const r=sceneBox.getBoundingClientRect(),cs=getComputedStyle(sceneBox);
-  const aw=r.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=r.height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-  const dark=getComputedStyle(frameEl).borderRadius!=='0px';
-  const side=Math.max(120,Math.floor(Math.min(aw,ah)*(dark?.9:1)));
-  frameEl.style.width=frameEl.style.height=side+'px';
-  const dpr=Math.min(2,devicePixelRatio||1),px=Math.round(side*dpr);
-  if(cnv.width!==px){cnv.width=cnv.height=px;drawn=-1}
-  drawFrame(curFrame);
   const sp=$('spark'),b=sp.getBoundingClientRect();
   if(b.width){sp.setAttribute('viewBox',`0 0 ${b.width.toFixed(0)} ${b.height.toFixed(0)}`);spW=b.width;spH=b.height}
   last=-1;
 }
-let spW=300,spH=58;
 
 /* ================= покадровое обновление ================= */
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
@@ -651,7 +597,7 @@ let target=0,cur=0,last=-1,running=false;
 const VMAX=66e6;
 
 function render(p){
-  drawFrame(seg(p,.06,.95)*(FRAMES-1));
+  window.treeProgress=p;
   const yrs=seg(p,.08,.92)*10,m=yrs*12,inv=300000*m,cap=fv(0,300000,.1,m);
   $('mY').textContent=yrs.toLocaleString(T[lang].loc,{minimumFractionDigits:1,maximumFractionDigits:1});
   $('mIn').textContent=mln(inv);$('mCap').textContent=mln(cap);
@@ -680,7 +626,7 @@ function kick(){measure();if(!running){running=true;requestAnimationFrame(tick)}
 const prog=$('prog');
 function onScroll(){kick();const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?(scrollY/h).toFixed(4):0})`}
 addEventListener('scroll',onScroll,{passive:true});
-const ro=new ResizeObserver(()=>{layout();kick();drawChart()});ro.observe(sceneBox);
+const ro=new ResizeObserver(()=>{layout();kick();drawChart()});ro.observe($('meter'));
 
 /* ================= «цена ожидания» ================= */
 function buildCmp(){
@@ -740,5 +686,7 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e
 layout();applyLang(lang);onScroll();
 }
 </script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="./tree3d.js"></script>
 </body>
 </html>
