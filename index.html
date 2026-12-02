@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Капитал без суеты — дерево капитала</title>
+<meta name="description" content="Листай — и смотри, как 300 000 сум в месяц за 10 лет превращаются в капитал. Наглядно о сложном проценте.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный, тёплый, без суеты
+   IDEA: прокрутка = течение времени; монета становится деревом
+   PICTURE: SVG-сцена на весь экран, дерево растёт процедурно
+   COLOUR and TYPE: ночь → рассвет → день → золотой час; золото монет; Unbounded + Manrope
+   LAYOUT: липкая сцена 600vh, затем привычки, калькулятор, FAQ, подвал */
+:root{--bg:#0c1424;--ink:#eef2f7;--mut:#a9b4c6;--gold:#f2b544;--green:#3fae6b;--card:#131e33;--line:#24324d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+a{color:var(--gold)}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);pointer-events:none}
+.logo{font:800 15px/1 Unbounded,sans-serif;color:#fff;text-decoration:none;pointer-events:auto;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.lang{display:flex;gap:4px;pointer-events:auto;background:rgba(12,20,36,.55);backdrop-filter:blur(8px);border-radius:999px;padding:4px}
+.lang button{border:0;background:none;color:#cfd8e6;min-width:44px;height:36px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1a1206}
+
+/* story */
+.story{position:relative;height:600vh}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.caps{position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(440px,90vw);pointer-events:none}
+.cap{position:absolute;inset:auto 0 auto 0;top:0;transform:translateY(calc(-50% + 18px));opacity:0;transition:opacity .5s,transform .5s;background:rgba(10,16,30,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px 24px}
+.cap.on{opacity:1;transform:translateY(-50%)}
+.cap h1{font-size:clamp(32px,5vw,52px);color:#fff}
+.cap h2{font-size:clamp(22px,2.6vw,30px);color:#fff}
+.cap p{margin:12px 0 0;color:#dfe6f0;font-size:16px}
+.cap .hint{display:inline-block;margin-top:14px;color:var(--gold);font-weight:700}
+.meter{position:absolute;right:max(4vw,16px);bottom:max(5vh,24px);display:grid;grid-template-columns:repeat(3,auto);gap:4px 22px;background:rgba(10,16,30,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 18px}
+.meter span{font-size:12px;color:var(--mut)}
+.meter b{font:600 clamp(18px,2.2vw,24px)/1.1 Unbounded,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meter .cap-v{color:var(--gold)}
+.bar{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:0}
+.note{position:absolute;left:max(5vw,16px);bottom:10px;font-size:12px;color:rgba(255,255,255,.6);max-width:60ch}
+
+/* sections */
+.band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.band h2{font-size:clamp(28px,3.6vw,44px);max-width:20ch}
+.lead{color:var(--mut);margin:14px 0 0;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-size:19px;margin:14px 0 8px}
+.card p{margin:0;color:var(--mut)}
+.ico{width:44px;height:44px}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:36px;align-items:stretch}
+.form{display:grid;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.form label{display:grid;gap:8px;font-weight:600}
+.form .row{display:flex;justify-content:space-between;gap:10px}
+.form output{color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.form input[type=number]{height:48px;border-radius:12px;border:1px solid var(--line);background:#0c1424;color:var(--ink);padding:0 14px;font-size:16px}
+.form input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+.res{border-radius:18px;padding:28px;background:linear-gradient(160deg,#1f3b2c,#132034);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.res .big{font:800 clamp(34px,5vw,56px)/1 Unbounded,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res .sub{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--mut)}
+.res .sub b{display:block;color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums}
+.split{height:12px;border-radius:99px;background:var(--gold);overflow:hidden;display:flex}
+.split i{display:block;height:100%;background:#6c7a92}
+.small{font-size:13px;color:var(--mut)}
+
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details:first-of-type{margin-top:28px;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:var(--mut);max-width:70ch}
+
+footer{border-top:1px solid var(--line);text-align:center}
+footer h2{margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;padding:0 24px;border-radius:999px;background:var(--gold);color:#1a1206;font-weight:700;text-decoration:none}
+
+/* fallback без JS */
+.no-js .story{height:auto}.no-js .stage{position:relative;height:auto;padding:90px 16px 30px}
+.no-js .stage svg,.no-js .meter,.no-js .bar{display:none}
+.no-js .caps{position:static;transform:none;width:auto;display:grid;gap:14px}
+.no-js .cap{position:static;opacity:1;transform:none}
+
+@media (max-width:760px){
+  .grid,.calc{grid-template-columns:minmax(0,1fr)}
+  .caps{top:76px;transform:none}
+  .cap{transform:translateY(18px)}.cap.on{transform:none}
+  .meter{left:16px;right:16px;bottom:48px;gap:2px 12px;padding:12px 14px}
+  .meter b{font-size:16px}
+  .note{bottom:8px;right:16px;font-size:11px}
+}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cap{transition:none}.bob{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#" data-i18n="brand">Капитал без суеты</a>
+  <nav class="lang" aria-label="Язык">
+    <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </nav>
+</header>
+
+<main>
+<section class="story" id="story">
+  <div class="stage">
+    <svg id="scene" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0"/><stop id="s2" offset="1"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#fff6d6" stop-opacity=".9"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="coinG" cx=".35" cy=".3"><stop offset="0" stop-color="#fff0b8"/><stop offset=".55" stop-color="#f2b544"/><stop offset="1" stop-color="#b9781b"/></radialGradient>
+        <linearGradient id="bark" x1="0" x2="1"><stop offset="0" stop-color="#3b2516"/><stop offset=".6" stop-color="#6a4328"/><stop offset="1" stop-color="#4a2e1b"/></linearGradient>
+      </defs>
+      <rect width="1000" height="700" fill="url(#sky)"/>
+      <g id="stars" fill="#fff"></g>
+      <circle id="sunGlow" r="160" fill="url(#glow)"/>
+      <circle id="sun" r="38" fill="#fff3c4"/>
+      <path id="h1" d="M0 470 C150 400 260 430 380 410 S640 360 760 400 920 380 1000 400 V700 H0Z"/>
+      <path id="h2" d="M0 520 C120 480 260 500 400 480 S700 450 820 490 940 470 1000 480 V700 H0Z"/>
+      <path id="h3" d="M0 560 C200 545 380 555 500 552 S820 548 1000 558 V700 H0Z"/>
+      <path d="M0 585 C220 578 420 590 600 582 S860 578 1000 586 V700 H0Z" fill="#2a1b12" opacity=".55"/>
+      <g id="tree"></g>
+      <g id="leaves"></g>
+      <g id="fruits"></g>
+      <g id="coin"><g class="bob"><circle r="22" fill="url(#coinG)" stroke="#8a5a14" stroke-width="2"/><circle r="15" fill="none" stroke="#a86d16" stroke-width="1.5" opacity=".7"/></g></g>
+    </svg>
+
+    <div class="caps">
+      <div class="cap on" data-from="0" data-to=".07">
+        <h1 data-i18n="c0t">Капитал без суеты</h1>
+        <p data-i18n="c0s">Десять лет за одну прокрутку. Смотри, как растёт капитал, если не торопиться.</p>
+        <span class="hint" data-i18n="hint">Листай вниз ↓</span>
+      </div>
+      <div class="cap" data-from=".07" data-to=".22"><h2 data-i18n="c1t">Всё начинается с одной монеты</h2><p data-i18n="c1s">300 000 сум в месяц. Никакого героизма — просто регулярно.</p></div>
+      <div class="cap" data-from=".22" data-to=".4"><h2 data-i18n="c2t">Первые месяцы кажется, что ничего не происходит</h2><p data-i18n="c2s">Но именно сейчас растут корни. Большинство бросает как раз здесь.</p></div>
+      <div class="cap" data-from=".4" data-to=".6"><h2 data-i18n="c3t">Год за годом ствол крепнет</h2><p data-i18n="c3s">Процент начисляется уже не только на твои взносы, но и на прошлый процент.</p></div>
+      <div class="cap" data-from=".6" data-to=".8"><h2 data-i18n="c4t">Сложный процент работает на тебя</h2><p data-i18n="c4s">Самый быстрый рост — в последние годы. Поэтому так важно начать рано.</p></div>
+      <div class="cap" data-from=".8" data-to="1.01"><h2 data-i18n="c5t">Год 10: дерево приносит плоды само</h2><p data-i18n="c5s">Вложено 36 млн сум, а капитал — около 61 млн. Ещё 25 млн сверху заработал процент.</p></div>
+    </div>
+
+    <div class="meter" aria-live="off">
+      <span data-i18n="lYear">Год</span><span data-i18n="lIn">Вложено</span><span data-i18n="lCap">Капитал</span>
+      <b id="mYear">0</b><b id="mIn">0</b><b id="mCap" class="cap-v">0</b>
+    </div>
+    <p class="note" data-i18n="note">Пример: 300 000 сум в месяц, условно 10% годовых. Не инвестиционная рекомендация.</p>
+    <div class="bar" id="bar"></div>
+  </div>
+</section>
+
+<section class="band" id="habits">
+  <div class="wrap">
+    <h2 data-i18n="hH">Три привычки, которые растят капитал</h2>
+    <p class="lead" data-i18n="hL">Не нужно много денег, чтобы начать. Нужна система, которая работает без силы воли.</p>
+    <div class="grid">
+      <article class="card">
+        <svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#1f3b2c"/><path d="M22 8a14 14 0 1 0 14 14H22z" fill="#3fae6b"/><path d="M24 6v14h14A14 14 0 0 0 24 6z" fill="#f2b544"/></svg>
+        <h3 data-i18n="h1t">Сначала заплати себе</h3>
+        <p data-i18n="h1s">Откладывай в день стипендии или зарплаты, а не «что останется в конце месяца».</p>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#1f3b2c"/><path d="M22 9l11 5v8c0 7-5 11-11 13-6-2-11-6-11-13v-8z" fill="#3fae6b"/><path d="M17 22l4 4 7-8" stroke="#f2b544" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <h3 data-i18n="h2t">Подушка безопасности</h3>
+        <p data-i18n="h2s">3–6 месяцев расходов на отдельном счёте. Тогда случайность не заставит продавать вложения.</p>
+      </article>
+      <article class="card">
+        <svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#1f3b2c"/><rect x="11" y="24" width="5" height="9" rx="1" fill="#3fae6b"/><rect x="19.5" y="18" width="5" height="15" rx="1" fill="#3fae6b"/><rect x="28" y="11" width="5" height="22" rx="1" fill="#f2b544"/></svg>
+        <h3 data-i18n="h3t">Регулярность важнее суммы</h3>
+        <p data-i18n="h3s">Небольшая сумма каждый месяц обгоняет крупную сумму «когда-нибудь потом».</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calc" style="background:#0f1a2e">
+  <div class="wrap">
+    <h2 data-i18n="cH">Посчитай своё дерево</h2>
+    <p class="lead" data-i18n="cL">Подставь свои цифры. Расчёт с ежемесячными взносами и ежемесячной капитализацией.</p>
+    <div class="calc">
+      <form class="form" id="cf" novalidate>
+        <label><span data-i18n="fM">Взнос в месяц, сум</span>
+          <input id="iM" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="300000"></label>
+        <label><span class="row"><span data-i18n="fY">Срок, лет</span><output id="oY">10</output></span>
+          <input id="iY" type="range" min="1" max="40" value="10"></label>
+        <label><span class="row"><span data-i18n="fR">Доходность, % годовых</span><output id="oR">10</output></span>
+          <input id="iR" type="range" min="0" max="30" step="0.5" value="10"></label>
+        <p class="small" data-i18n="fNote">Инфляция не учтена: реальная покупательная способность будет ниже.</p>
+      </form>
+      <div class="res" aria-live="polite">
+        <span class="small" data-i18n="rCap">Капитал через срок</span>
+        <div class="big" id="rCap">—</div>
+        <div class="split" aria-hidden="true"><i id="rBar"></i></div>
+        <div class="sub">
+          <div><span data-i18n="rIn">Твои взносы</span><b id="rIn">—</b></div>
+          <div><span data-i18n="rGr">Заработал процент</span><b id="rGr">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2 data-i18n="qH">Частые вопросы</h2>
+    <details><summary data-i18n="q1">Сколько нужно, чтобы начать?</summary><p data-i18n="a1">Хоть 50 000 сум в месяц. Важна регулярность, а не размер первого взноса.</p></details>
+    <details><summary data-i18n="q2">Откуда 10% годовых?</summary><p data-i18n="a2">Это условная цифра для наглядности. Реальная доходность зависит от инструмента, бывает выше и ниже, а часть роста съедает инфляция.</p></details>
+    <details><summary data-i18n="q3">Это инвестиционный совет?</summary><p data-i18n="a3">Нет. Это учебный материал о том, как работает сложный процент. Решения о вложениях принимай сам и проверяй условия банка или брокера.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <h2 data-i18n="fH">Начни с одной монеты</h2>
+  <p class="lead" style="margin-inline:auto" data-i18n="fL">Больше уроков о деньгах — на основном сайте проекта.</p>
+  <a class="btn" href="https://s1zen888.github.io/Economy-Project/" data-i18n="fB">На основной сайт →</a>
+</footer>
+
+<script>
+{
+document.documentElement.classList.remove('no-js');
+
+/* ---------- i18n ---------- */
+const T={
+ru:{brand:"Капитал без суеты",c0t:"Капитал без суеты",c0s:"Десять лет за одну прокрутку. Смотри, как растёт капитал, если не торопиться.",hint:"Листай вниз ↓",
+c1t:"Всё начинается с одной монеты",c1s:"300 000 сум в месяц. Никакого героизма — просто регулярно.",
+c2t:"Первые месяцы кажется, что ничего не происходит",c2s:"Но именно сейчас растут корни. Большинство бросает как раз здесь.",
+c3t:"Год за годом ствол крепнет",c3s:"Процент начисляется уже не только на твои взносы, но и на прошлый процент.",
+c4t:"Сложный процент работает на тебя",c4s:"Самый быстрый рост — в последние годы. Поэтому так важно начать рано.",
+c5t:"Год 10: дерево приносит плоды само",c5s:"Вложено 36 млн сум, а капитал — около 61 млн. Ещё 25 млн сверху заработал процент.",
+lYear:"Год",lIn:"Вложено",lCap:"Капитал",note:"Пример: 300 000 сум в месяц, условно 10% годовых. Не инвестиционная рекомендация.",
+hH:"Три привычки, которые растят капитал",hL:"Не нужно много денег, чтобы начать. Нужна система, которая работает без силы воли.",
+h1t:"Сначала заплати себе",h1s:"Откладывай в день стипендии или зарплаты, а не «что останется в конце месяца».",
+h2t:"Подушка безопасности",h2s:"3–6 месяцев расходов на отдельном счёте. Тогда случайность не заставит продавать вложения.",
+h3t:"Регулярность важнее суммы",h3s:"Небольшая сумма каждый месяц обгоняет крупную сумму «когда-нибудь потом».",
+cH:"Посчитай своё дерево",cL:"Подставь свои цифры. Расчёт с ежемесячными взносами и ежемесячной капитализацией.",
+fM:"Взнос в месяц, сум",fY:"Срок, лет",fR:"Доходность, % годовых",fNote:"Инфляция не учтена: реальная покупательная способность будет ниже.",
+rCap:"Капитал через срок",rIn:"Твои взносы",rGr:"Заработал процент",
+qH:"Частые вопросы",q1:"Сколько нужно, чтобы начать?",a1:"Хоть 50 000 сум в месяц. Важна регулярность, а не размер первого взноса.",
+q2:"Откуда 10% годовых?",a2:"Это условная цифра для наглядности. Реальная доходность зависит от инструмента, бывает выше и ниже, а часть роста съедает инфляция.",
+q3:"Это инвестиционный совет?",a3:"Нет. Это учебный материал о том, как работает сложный процент. Решения о вложениях принимай сам и проверяй условия банка или брокера.",
+fH:"Начни с одной монеты",fL:"Больше уроков о деньгах — на основном сайте проекта.",fB:"На основной сайт →",
+M:"млн",cur:"сум",loc:"ru-RU",title:"Капитал без суеты — дерево капитала"},
+uz:{brand:"Shoshmasdan Kapital",c0t:"Shoshmasdan Kapital",c0s:"O‘n yil — bitta aylantirishda. Shoshilmasangiz, kapital qanday o‘sishini ko‘ring.",hint:"Pastga aylantiring ↓",
+c1t:"Hammasi bitta tangadan boshlanadi",c1s:"Oyiga 300 000 so‘m. Qahramonlik shart emas — faqat muntazamlik.",
+c2t:"Dastlabki oylarda hech narsa o‘zgarmayotgandek tuyuladi",c2s:"Lekin ildizlar aynan shu paytda o‘sadi. Ko‘pchilik aynan shu yerda to‘xtaydi.",
+c3t:"Yildan yilga tana mustahkamlanadi",c3s:"Foiz endi faqat badallaringizga emas, oldingi foizga ham hisoblanadi.",
+c4t:"Murakkab foiz siz uchun ishlaydi",c4s:"Eng tez o‘sish so‘nggi yillarda bo‘ladi. Shuning uchun erta boshlash muhim.",
+c5t:"10-yil: daraxt o‘zi meva beradi",c5s:"36 mln so‘m qo‘yildi, kapital esa taxminan 61 mln. Yana 25 mln ni foiz ishlab topdi.",
+lYear:"Yil",lIn:"Qo‘yildi",lCap:"Kapital",note:"Misol: oyiga 300 000 so‘m, shartli ravishda yillik 10%. Investitsiya tavsiyasi emas.",
+hH:"Kapitalni o‘stiradigan uchta odat",hL:"Boshlash uchun ko‘p pul kerak emas. Iroda kuchisiz ishlaydigan tizim kerak.",
+h1t:"Avval o‘zingizga to‘lang",h1s:"Stipendiya yoki maosh kunida chetga qo‘ying, «oy oxirida qolgani»ni emas.",
+h2t:"Xavfsizlik yostig‘i",h2s:"Alohida hisobda 3–6 oylik xarajat. Shunda kutilmagan holat sarmoyani sotishga majbur qilmaydi.",
+h3t:"Muntazamlik summadan muhimroq",h3s:"Har oy kichik summa «keyinroq»gi katta summadan o‘zib ketadi.",
+cH:"O‘z daraxtingizni hisoblang",cL:"O‘z raqamlaringizni kiriting. Oylik badal va oylik kapitallashuv bilan hisob.",
+fM:"Oylik badal, so‘m",fY:"Muddat, yil",fR:"Daromadlilik, yillik %",fNote:"Inflyatsiya hisobga olinmagan: real xarid qobiliyati pastroq bo‘ladi.",
+rCap:"Muddat oxiridagi kapital",rIn:"Sizning badallaringiz",rGr:"Foiz ishlab topdi",
+qH:"Ko‘p beriladigan savollar",q1:"Boshlash uchun qancha kerak?",a1:"Oyiga 50 000 so‘m ham yetadi. Muhimi — muntazamlik, birinchi badal hajmi emas.",
+q2:"Yillik 10% qayerdan?",a2:"Bu ko‘rgazmalilik uchun shartli raqam. Haqiqiy daromad vositaga bog‘liq, yuqori yoki past bo‘lishi mumkin, o‘sishning bir qismini inflyatsiya yeydi.",
+q3:"Bu investitsiya maslahatimi?",a3:"Yo‘q. Bu murakkab foiz qanday ishlashi haqidagi o‘quv materiali. Sarmoya qarorlarini o‘zingiz qabul qiling va bank yoki broker shartlarini tekshiring.",
+fH:"Bitta tangadan boshlang",fL:"Pul haqida ko‘proq darslar — loyihaning asosiy saytida.",fB:"Asosiy saytga →",
+M:"mln",cur:"so‘m",loc:"uz-UZ",title:"Shoshmasdan Kapital — kapital daraxti"},
+en:{brand:"Calm Capital",c0t:"Calm Capital",c0s:"Ten years in one scroll. Watch how capital grows when you don’t rush.",hint:"Scroll down ↓",
+c1t:"It all starts with a single coin",c1s:"300,000 UZS a month. No heroics — just consistency.",
+c2t:"The first months feel like nothing is happening",c2s:"But that’s when the roots grow. Most people quit right here.",
+c3t:"Year after year the trunk gets stronger",c3s:"Interest now accrues not only on your deposits but on past interest too.",
+c4t:"Compound interest works for you",c4s:"The fastest growth comes in the final years. That’s why starting early matters.",
+c5t:"Year 10: the tree bears fruit on its own",c5s:"36M UZS put in, about 61M in capital. Interest earned the other 25M.",
+lYear:"Year",lIn:"Put in",lCap:"Capital",note:"Example: 300,000 UZS a month at an assumed 10% a year. Not investment advice.",
+hH:"Three habits that grow capital",hL:"You don’t need much money to start. You need a system that works without willpower.",
+h1t:"Pay yourself first",h1s:"Save on payday, not “whatever is left at the end of the month”.",
+h2t:"Emergency fund",h2s:"3–6 months of expenses in a separate account, so a surprise never forces you to sell investments.",
+h3t:"Consistency beats size",h3s:"A small amount every month beats a big amount “someday”.",
+cH:"Calculate your tree",cL:"Plug in your numbers. Monthly deposits, compounded monthly.",
+fM:"Monthly deposit, UZS",fY:"Term, years",fR:"Return, % per year",fNote:"Inflation is not included: real purchasing power will be lower.",
+rCap:"Capital at the end",rIn:"Your deposits",rGr:"Earned by interest",
+qH:"FAQ",q1:"How much do I need to start?",a1:"Even 50,000 UZS a month. Consistency matters more than the first deposit.",
+q2:"Why 10% a year?",a2:"It’s an assumed figure for illustration. Real returns depend on the instrument, can be higher or lower, and inflation eats part of the growth.",
+q3:"Is this investment advice?",a3:"No. It’s learning material about how compound interest works. Make your own decisions and check your bank’s or broker’s terms.",
+fH:"Start with one coin",fL:"More lessons about money on the project’s main site.",fB:"Go to the main site →",
+M:"M",cur:"UZS",loc:"en-US",title:"Calm Capital — the capital tree"}};
+let lang='ru';
+try{const s=localStorage.getItem('kbs-lang');if(T[s])lang=s}catch(e){}
+
+function applyLang(l){
+  lang=l;const d=T[l];
+  document.documentElement.lang=l;document.title=d.title;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(d[k]!=null)el.textContent=d[k]});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  try{localStorage.setItem('kbs-lang',l)}catch(e){}
+  last=-1;kick();calc();
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+
+/* ---------- money ---------- */
+function fv(P,annual,months){const r=annual/12;return r===0?P*months:P*((1+r)**months-1)/r}
+function mln(v){const d=T[lang];return (v/1e6).toLocaleString(d.loc,{maximumFractionDigits:1,minimumFractionDigits:v>0&&v<1e8?1:0})+' '+d.M}
+function full(v){const d=T[lang];return Math.round(v).toLocaleString(d.loc)+' '+d.cur}
+
+/* ---------- tree generation (deterministic) ---------- */
+const NS='http://www.w3.org/2000/svg';
+let seed=20261202;
+const R=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
+const MAXD=7,branches=[],tips=[];
+function grow(x,y,ang,len,w,d,t0){
+  const x2=x+Math.cos(ang)*len,y2=y+Math.sin(ang)*len,b=(R()-.5)*len*.35;
+  const mx=(x+x2)/2+Math.cos(ang+Math.PI/2)*b,my=(y+y2)/2+Math.sin(ang+Math.PI/2)*b;
+  branches.push({d:`M${x.toFixed(1)} ${y.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`,w,t0});
+  if(d>=MAXD){tips.push({x:x2,y:y2,t:t0+1});return}
+  const n=d<2?2:(R()<.3?3:2);
+  for(let i=0;i<n;i++){
+    const sp=.32+R()*.32;
+    let a=ang+(n===2?(i?sp:-sp):(i-1)*sp)+(R()-.5)*.2;
+    a=a*.86+(-Math.PI/2)*.14;
+    grow(x2,y2,a,len*(.72+R()*.1),w*.68,d+1,t0+1);
+  }
+}
+grow(500,575,-Math.PI/2,102,24,0,0);
+const TT=MAXD+1;
+const gTree=document.getElementById('tree'),gLeaves=document.getElementById('leaves'),gFruits=document.getElementById('fruits');
+const bEls=branches.map(b=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',b.d);p.setAttribute('pathLength','1');p.setAttribute('fill','none');p.setAttribute('stroke',b.w>6?'url(#bark)':'#5a3a22');p.setAttribute('stroke-width',b.w.toFixed(2));p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-dasharray','1 1');p.setAttribute('stroke-dashoffset','1');p.style.visibility='hidden';gTree.appendChild(p);return p});
+const greens=['#2f8f57','#3fae6b','#57c07d','#2a7a4b','#6fcf8e'];
+const lEls=tips.map(t=>{const g=document.createElementNS(NS,'g');let h='';const n=3+Math.floor(R()*2);
+  for(let i=0;i<n;i++)h+=`<circle cx="${((R()-.5)*22).toFixed(1)}" cy="${((R()-.5)*18).toFixed(1)}" r="${(8+R()*8).toFixed(1)}" fill="${greens[Math.floor(R()*greens.length)]}" opacity=".92"/>`;
+  g.innerHTML=h;g.setAttribute('transform',`translate(${t.x.toFixed(1)} ${t.y.toFixed(1)}) scale(0)`);gLeaves.appendChild(g);return{g,t,dl:R()}});
+const fEls=tips.filter(()=>R()<.22).map(t=>{const g=document.createElementNS(NS,'g');
+  g.innerHTML='<circle r="8" fill="url(#coinG)" stroke="#8a5a14" stroke-width="1.2"/><circle r="5" fill="none" stroke="#a86d16" stroke-width="1" opacity=".7"/>';
+  const x=t.x+(R()-.5)*14,y=t.y+6+R()*8;g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(0)`);gFruits.appendChild(g);return{g,x,y,dl:R()}});
+const st=document.getElementById('stars');
+for(let i=0;i<60;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',(R()*1000).toFixed(0));c.setAttribute('cy',(R()*380).toFixed(0));c.setAttribute('r',(R()*1.4+.3).toFixed(2));st.appendChild(c)}
+
+/* ---------- scene update ---------- */
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+function ramp(keys,p){for(let i=1;i<keys.length;i++)if(p<=keys[i][0]){const[a,...ca]=keys[i-1],[b,...cb]=keys[i],t=ease(seg(p,a,b));return ca.map((c,j)=>mix(c,cb[j],t))}return keys[keys.length-1].slice(1)}
+const SKY=[[0,'#0d1630','#28355e','#1b2a3a','#16232f','#1d2a22'],[.3,'#f0a35e','#fde2b4','#7a6a5a','#5a5a45','#3d4a2c'],[.6,'#5fb6ee','#d8f0ff','#7fa7b9','#5f9a6a','#3f7a3c'],[1,'#e88b3f','#ffdca0','#a98a72','#8a7a4a','#5a6a2e']];
+const $=id=>document.getElementById(id);
+const s1=$('s1'),s2=$('s2'),h1=$('h1'),h2=$('h2'),h3=$('h3'),sun=$('sun'),glow=$('sunGlow'),coin=$('coin'),bar=$('bar');
+const mY=$('mYear'),mIn=$('mIn'),mCap=$('mCap'),caps=[...document.querySelectorAll('.cap')];
+const story=$('story');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let target=0,cur=0,last=-1,running=false;
+
+function render(p){
+  const c=ramp(SKY,p);
+  s1.setAttribute('stop-color',c[0]);s2.setAttribute('stop-color',c[1]);
+  h1.setAttribute('fill',c[2]);h2.setAttribute('fill',c[3]);h3.setAttribute('fill',c[4]);
+  st.setAttribute('opacity',(1-seg(p,.05,.25)).toFixed(2));
+  const sa=Math.PI*(1.05-.85*seg(p,0,1)),sx=500+Math.cos(sa)*430,sy=640-Math.sin(sa)*480*(1-.25*seg(p,.75,1));
+  sun.setAttribute('cx',sx.toFixed(1));sun.setAttribute('cy',sy.toFixed(1));glow.setAttribute('cx',sx.toFixed(1));glow.setAttribute('cy',sy.toFixed(1));
+  // coin falls p .03-.14, then sinks
+  const cf=ease(seg(p,.03,.14)),sink=seg(p,.14,.18);
+  coin.setAttribute('transform',`translate(500 ${(260+cf*315+sink*12).toFixed(1)}) scale(${(1-sink).toFixed(3)})`);
+  // tree grows p .16-.74
+  const tp=seg(p,.16,.74)*TT;
+  for(let i=0;i<branches.length;i++){const v=1-clamp(tp-branches[i].t0),e=bEls[i];e.setAttribute('stroke-dashoffset',v.toFixed(3));e.style.visibility=v>.999?'hidden':'visible'}
+  const lp=seg(p,.55,.8);
+  for(const l of lEls){const s=ease(seg(lp,l.dl*.6,l.dl*.6+.4));l.g.setAttribute('transform',`translate(${l.t.x.toFixed(1)} ${l.t.y.toFixed(1)}) scale(${s.toFixed(3)})`)}
+  const fp=seg(p,.8,.93);
+  for(const f of fEls){const s=ease(seg(fp,f.dl*.6,f.dl*.6+.4));f.g.setAttribute('transform',`translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) scale(${s.toFixed(3)})`)}
+  // counters
+  const yrs=seg(p,.1,.9)*10,m=yrs*12;
+  mY.textContent=yrs.toLocaleString(T[lang].loc,{maximumFractionDigits:1,minimumFractionDigits:1});
+  mIn.textContent=mln(300000*m);mCap.textContent=mln(fv(300000,.10,m));
+  bar.style.width=(p*100).toFixed(2)+'%';
+  for(const el of caps)el.classList.toggle('on',p>=+el.dataset.from&&p<+el.dataset.to);
+}
+function measure(){const r=story.getBoundingClientRect();target=clamp(-r.top/Math.max(1,r.height-innerHeight))}
+function tick(){
+  cur=reduce?target:cur+(target-cur)*.14;
+  if(Math.abs(target-cur)<.0004)cur=target;
+  if(cur!==last){render(cur);last=cur}
+  if(cur!==target)requestAnimationFrame(tick);else running=false;
+}
+function kick(){measure();if(!running){running=true;requestAnimationFrame(tick)}}
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
+
+/* ---------- calculator ---------- */
+const iM=$('iM'),iY=$('iY'),iR=$('iR');
+function num(el,min,max,def){const v=Number(el.value);return Number.isFinite(v)?clamp(v,min,max):def}
+function calc(){
+  const P=num(iM,0,1e8,0),Y=num(iY,1,40,10),A=num(iR,0,30,10)/100,n=Y*12;
+  const total=fv(P,A,n),put=P*n,gr=total-put;
+  $('oY').textContent=Y;$('oR').textContent=(A*100).toLocaleString(T[lang].loc)+'%';
+  $('rCap').textContent=full(total);$('rIn').textContent=full(put);$('rGr').textContent=full(gr);
+  $('rBar').style.width=(total>0?put/total*100:100).toFixed(1)+'%';
+}
+[iM,iY,iR].forEach(el=>el.addEventListener('input',calc));
+$('cf').addEventListener('submit',e=>e.preventDefault());
+
+applyLang(lang);
+}
+</script>
+</body>
+</html>
