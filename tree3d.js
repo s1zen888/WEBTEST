@@ -3,6 +3,8 @@
    Прогресс 0…1 берётся из window.treeProgress (его пишет tree.js).
    Сюжет: монета-семя падает в землю → росток → корни → ствол →
    крона (рост ускоряется, как сложный процент) → плоды-монеты.
+   Внешний вид зависит от расчёта: window.tree3d.setParams({thick, leaves, crown, fruits, glow}).
+   Вращение мышью/пальцем и приближение — если у контейнера есть data-orbit.
    ========================================================= */
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/addons/environments/RoomEnvironment.js';
@@ -13,6 +15,10 @@ const loadEl = document.getElementById('load');
 if (!box || !canvas) throw new Error('tree3d: no scene');
 
 const MOBILE = matchMedia('(max-width: 900px)').matches || Math.min(screen.width, screen.height) < 600;
+// качество графики: «auto» (по умолчанию) сам снижает нагрузку, если кадры идут медленно
+const readStore = () => { try { return JSON.parse(localStorage.getItem('kbs') || '{}') || {}; } catch (e) { return {}; } };
+let QUALITY = ['high', 'low'].includes(readStore().q3d) ? readStore().q3d : 'auto';
+const WEAK = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- рендерер ---------- */
@@ -24,7 +30,8 @@ try {
   if (loadEl) loadEl.classList.add('done');
   throw e;
 }
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, MOBILE ? 1.5 : 2));
+const pixelRatio = () => QUALITY === 'low' || (QUALITY === 'auto' && WEAK) ? 1 : Math.min(devicePixelRatio || 1, MOBILE ? 1.5 : 2);
+renderer.setPixelRatio(pixelRatio());
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
@@ -57,7 +64,7 @@ const warm = new THREE.PointLight(0xffc46b, 0, 2.2, 1.6);  // тёплая вс�
 scene.add(warm);
 
 /* ---------- утилиты ---------- */
-let seed = 777;
+let seed = 2026;                                            // форма дерева: сбалансированная пышная крона
 const R = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -446,6 +453,7 @@ for (const b of branches) {
     const L = leaves[leaves.length - 1]; L.fb = branches.indexOf(b); L.off = out.clone().multiplyScalar(0.012);
   }
 }
+leaves.forEach((l, i) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; l.k = x - Math.floor(x); });
 const lMesh = new THREE.InstancedMesh(lGeo, leafMat, leaves.length);
 lMesh.customDepthMaterial = leafDepth;
 lMesh.castShadow = true; lMesh.receiveShadow = true;
@@ -461,7 +469,7 @@ const topY = bb.max.y + 0.12;
 
 // цвет: снизу и внутри темнее, сверху и снаружи — светлее, молодые — салатовые
 {
-  const GREENS = ['#27603a', '#2f6e3e', '#367a42', '#418545', '#4d9049', '#326f4c', '#5a9649'].map(c => new THREE.Color(c));
+  const GREENS = ['#145c40', '#1a6b48', '#1f7a50', '#268a58', '#2f9a5f', '#17654a', '#3aa266'].map(c => new THREE.Color(c));   // изумрудные оттенки
   const YOUNG = new THREE.Color('#86c25e'), c = new THREE.Color();
   leaves.forEach((l, i) => {
     if (l.young) c.copy(YOUNG).offsetHSL((R() - 0.5) * 0.03, 0, (R() - 0.5) * 0.06);
@@ -515,6 +523,29 @@ const pulse = new THREE.Mesh(new THREE.RingGeometry(0.92, 1, 96), new THREE.Mesh
 pulse.rotation.x = -Math.PI / 2; pulse.renderOrder = 5;
 pulse.position.copy(coinLand).setY(coinLand.y + 0.01);
 scene.add(pulse);
+
+/* ---------- параметры из калькулятора: меняются плавно ---------- */
+const PRM = { thick: 1, leaves: 1, crown: 1, fruits: 1, glow: 0.6 };
+const PRM_T = { ...PRM };
+const PRM_LIM = { thick: [0.6, 1.4], leaves: [0.2, 1], crown: [0.8, 1.12], fruits: [0, 1], glow: [0, 1] };
+let prmDirty = true;
+function stepParams() {
+  let moved = false;
+  for (const k in PRM) {
+    const d = PRM_T[k] - PRM[k];
+    if (Math.abs(d) > 0.0005) { PRM[k] += REDUCE ? d : d * 0.07; moved = true; } else if (d) { PRM[k] = PRM_T[k]; moved = true; }
+  }
+  if (moved) prmDirty = true;
+  return moved;
+}
+
+/* ---------- мягкое свечение за кроной ---------- */
+const haloMat = new THREE.SpriteMaterial({ map: radialTex, color: 0x10b981, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+const halo = new THREE.Sprite(haloMat);
+halo.position.set(0, topY * 0.62, -0.6);
+halo.scale.set(crownR * 3.4, topY * 1.6, 1);
+halo.renderOrder = -1;
+scene.add(halo);
 
 /* ---------- частицы: пыльца в воздухе и искры у плодов ---------- */
 function pointsMat(rise, star) {
@@ -598,14 +629,16 @@ const growth = p => { const x = seg(p, 0.18, 0.8); return ((Math.exp(K * x) - 1)
 
 function updateTree(p, time) {
   const tt = growth(p);
-  if (tt !== lastTT) {
+  const pd = prmDirty; prmDirty = false;
+  treeGroup.scale.setScalar(PRM.crown);
+  if (tt !== lastTT || pd) {
     const age = clamp(tt / TT);
     for (let i = 0; i < segs.length; i++) {
       const s = segs[i], b = branches[s.bi];
       const f = clamp(clamp((tt - b.t0) / 1.0) * b.ns - s.i);
       if (f <= 0) { S.set(0, 0, 0); bMesh.setMatrixAt(i, M.compose(ZERO, QI, S)); jMesh.setMatrixAt(i, M); continue; }
       // ветви «толстеют» со временем — как капитал
-      const rr = s.r * (0.22 + 0.78 * eout(clamp((tt - b.t0) / 3.4))) * (0.45 + 0.55 * age);
+      const rr = s.r * (0.22 + 0.78 * eout(clamp((tt - b.t0) / 3.4))) * (0.45 + 0.55 * age) * (b.d <= 1 ? PRM.thick : 0.55 + 0.45 * PRM.thick);
       S.set(rr, s.len * f, rr); bMesh.setMatrixAt(i, M.compose(s.a, s.q, S));
       if (f < 1) { P.set(0, s.len * f, 0).applyQuaternion(s.q).add(s.a); S.setScalar(rr * TAPER); jMesh.setMatrixAt(i, M.compose(P, QI, S)); }
       else { S.set(rr, rr, rr); jMesh.setMatrixAt(i, M.compose(s.a, QI, S)); }
@@ -613,7 +646,9 @@ function updateTree(p, time) {
     bMesh.instanceMatrix.needsUpdate = jMesh.instanceMatrix.needsUpdate = true;
     for (let i = 0; i < leaves.length; i++) {
       const L = leaves[i];
-      const s = L.s * eout(clamp((tt - L.tA) / 0.5)) * (1 - eout(clamp((tt - L.tD) / 0.6)));
+      // густота листвы: часть постоянных листьев прячется, если взнос маленький
+      const dens = L.tD === Infinity ? eout(clamp((PRM.leaves - L.k) / 0.08 + 0.5)) : 1;
+      const s = L.s * eout(clamp((tt - L.tA) / 0.5)) * (1 - eout(clamp((tt - L.tD) / 0.6))) * dens * (0.9 + 0.1 * PRM.crown);
       S.set(s, s, s);
       let lp = L.p;
       if (L.fb !== undefined && s > 0) { const b = branches[L.fb]; lp = bez(b.p0, b.p1, b.p2, clamp((tt - b.t0) / 1.0), P).add(L.off); }
@@ -625,9 +660,10 @@ function updateTree(p, time) {
 
   // плоды
   const fp = seg(p, 0.78, 0.94);
-  if (fp !== lastFP || (fp > 0 && !REDUCE)) {
+  if (fp !== lastFP || pd || (fp > 0 && !REDUCE)) {
     for (let i = 0; i < fruits.length; i++) {
-      const f = fruits[i], g = seg(fp, f.dl * 0.55, f.dl * 0.55 + 0.45);
+      // число плодов-монет — доля дохода от процентов в итоговой сумме
+      const f = fruits[i], g = seg(fp, f.dl * 0.55, f.dl * 0.55 + 0.45) * clamp(PRM.fruits * fruits.length - i);
       const k = g < 0.7 ? eout(g / 0.7) * 1.18 : 1.18 - 0.18 * eout((g - 0.7) / 0.3);
       const sw = REDUCE ? 0 : Math.sin(time * 1.3 + f.ph) * 0.14 * g;
       const L = f.L * eout(clamp(g * 1.6));
@@ -645,8 +681,10 @@ function updateTree(p, time) {
     fMesh.instanceMatrix.needsUpdate = sMesh.instanceMatrix.needsUpdate = true;
     lastFP = fp;
   }
-  sparkMat.uniforms.uOp.value = eout(seg(p, 0.84, 0.95));
-  dustMat.uniforms.uOp.value = 0.45 + 0.55 * seg(p, 0.5, 0.85);
+  const gl = 0.35 + 0.65 * PRM.glow;
+  sparkMat.uniforms.uOp.value = eout(seg(p, 0.84, 0.95)) * gl;
+  dustMat.uniforms.uOp.value = (0.45 + 0.55 * seg(p, 0.5, 0.85)) * gl;
+  haloMat.opacity = (isDark() ? 0.34 : 0.12) * seg(p, 0.35, 0.9) * (0.4 + 0.6 * PRM.glow);
 
   // падающие листья
   const fl = REDUCE ? 0 : seg(p, 0.86, 0.96);
@@ -695,7 +733,11 @@ function updateTree(p, time) {
 
 /* ---------- камера ---------- */
 const v = { halfW: 1.3, halfH: 0.8, cy: 0.62, az: -0.5, el: 0.24 };
-const vEnd = { halfW: Math.max(crownR, GR), halfH: topY / 2 + 0.06, cy: topY / 2 - 0.06, az: 0.42, el: 0.16 };
+const HEAD = 1.08;                                          // запас под самую большую крону
+const vEnd = { halfW: Math.max(crownR * HEAD, GR), halfH: topY * HEAD / 2 + 0.06, cy: topY * HEAD / 2 - 0.06, az: 0.42, el: 0.16 };
+// вращение и приближение пользователем (только если у контейнера есть data-orbit)
+const ORBIT = box.hasAttribute('data-orbit');
+const user = { az: 0, el: 0, zoom: 1, vAz: 0, drag: false, tAz: 0, tEl: 0, tZoom: 1 };
 const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; }, { passive: true });
 
@@ -704,14 +746,17 @@ function updateCamera(p, time) {
   const halfW = lerp(v.halfW, vEnd.halfW, k), halfH = lerp(v.halfH, vEnd.halfH, k), cy = lerp(v.cy, vEnd.cy, k);
   mouse.sx += (mouse.x - mouse.sx) * 0.05; mouse.sy += (mouse.y - mouse.sy) * 0.05;
   const idle = REDUCE ? 0 : Math.sin(time * 0.12) * 0.05;
-  const az = lerp(v.az, vEnd.az, k) + idle + (REDUCE ? 0 : mouse.sx * 0.22);
-  const el = lerp(v.el, vEnd.el, k) + (REDUCE ? 0 : mouse.sy * 0.06);
+  if (!user.drag) { user.tAz += user.vAz; user.vAz *= 0.92; if (Math.abs(user.vAz) < 1e-4) user.vAz = 0; }
+  const ke = REDUCE ? 1 : 0.12;
+  user.az += (user.tAz - user.az) * ke; user.el += (user.tEl - user.el) * ke; user.zoom += (user.tZoom - user.zoom) * ke;
+  const az = lerp(v.az, vEnd.az, k) + idle + (REDUCE ? 0 : mouse.sx * 0.22) + user.az;
+  const el = clamp(lerp(v.el, vEnd.el, k) + (REDUCE ? 0 : mouse.sy * 0.06) + user.el, -0.05, 0.9);
   const vf = THREE.MathUtils.degToRad(camera.fov) / 2, hf = Math.atan(Math.tan(vf) * camera.aspect);
   const portrait = camera.aspect < 0.9;
   let dist = portrait
     ? Math.max(halfH / Math.tan(vf), (halfW * 0.72) / Math.tan(hf)) * 0.97
     : Math.max(halfH / Math.tan(vf), halfW / Math.tan(hf)) * 1.1 + halfW * 0.5;
-  dist *= window.treeFrame || 1;
+  dist *= (window.treeFrame || 1) * user.zoom;
   camera.position.set(Math.sin(az) * Math.cos(el) * dist, cy + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
   camera.lookAt(0, cy, 0);
 }
@@ -721,9 +766,11 @@ const darkQ = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => { const t = document.documentElement.dataset.theme; return t === 'dark' || (t !== 'light' && darkQ.matches); };
 function applyTheme() {
   const d = isDark();
-  hemi.intensity = d ? 0.6 : 0.85;
-  hemi.groundColor.set(d ? 0x1c2a24 : 0x3a3020);
-  rim.intensity = d ? 1.6 : 1.0;
+  hemi.intensity = d ? 0.62 : 0.85;
+  hemi.groundColor.set(d ? 0x0b241b : 0x3a3020);
+  rim.intensity = d ? 1.5 : 1.0;
+  rim.color.set(d ? 0xa6ecc8 : 0xc9ecdc);                   // в тёмной теме — мятный контровой свет
+  sun.color.set(d ? 0xffe2a8 : 0xffecd0);                   // и тёплый золотистый ключевой
   renderer.toneMappingExposure = d ? 1.08 : 1.0;
   floorMat.opacity = d ? 0.34 : 0.14;
   contactMat.opacity = d ? 0.5 : 0.22;
@@ -737,6 +784,28 @@ function applyTheme() {
 new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 darkQ.addEventListener?.('change', applyTheme);
 
+/* ---------- качество графики ---------- */
+let qSamples = 0, qSum = 0, lastFrameAt = 0;
+function applyQuality() {
+  const low = QUALITY === 'low' || (QUALITY === 'auto' && autoLow);
+  renderer.setPixelRatio(low ? 1 : pixelRatio());
+  if (renderer.shadowMap.enabled === low) {
+    renderer.shadowMap.enabled = !low;
+    scene.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.needsUpdate = true; }); });
+  }
+  box.dataset.quality = low ? 'low' : 'high';
+  resize();
+}
+let autoLow = false;
+// «авто»: если ~60 кадров подряд идут медленнее 30 кадров в секунду, упрощаем картинку
+function autoQuality() {
+  const now = performance.now(), dt = lastFrameAt ? now - lastFrameAt : 0;
+  lastFrameAt = now;
+  if (QUALITY !== 'auto' || autoLow || !dt || dt > 250 || REDUCE) return;
+  qSum += dt; qSamples++;
+  if (qSamples >= 60) { if (qSum / qSamples > 33) { autoLow = true; applyQuality(); } qSamples = 0; qSum = 0; }
+}
+
 /* ---------- размер и цикл ---------- */
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -746,8 +815,11 @@ function resize() {
   camera.updateProjectionMatrix();
   const sc = (h * renderer.getPixelRatio()) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2));
   dustMat.uniforms.uScale.value = sparkMat.uniforms.uScale.value = sc;
+  // перерисовать сразу: иначе после смены размера холст на один кадр пустой (заметно при «перелёте» из заставки)
+  if (sceneReady) { updateCamera(typeof window.treeProgress === 'number' ? window.treeProgress : 0, clock.getElapsedTime()); renderer.render(scene, camera); }
   dirty = true; loop();
 }
+let sceneReady = false;
 
 let visible = true, dirty = true, lastP = -1, raf = 0;
 const clock = new THREE.Clock();
@@ -755,14 +827,17 @@ function frame() {
   raf = 0;
   const p = typeof window.treeProgress === 'number' ? window.treeProgress : 0;
   const time = REDUCE ? 0 : clock.getElapsedTime();
-  if (!REDUCE || p !== lastP || dirty) {
+  const moving = stepParams() || Math.abs(user.tAz - user.az) > 1e-4 || Math.abs(user.tEl - user.el) > 1e-4 || Math.abs(user.tZoom - user.zoom) > 1e-4 || user.vAz !== 0;
+  if (!REDUCE || p !== lastP || dirty || moving) {
+    const t0 = performance.now();
     U.uTime.value = time;
     updateTree(p, time);
     updateCamera(p, time);
     renderer.render(scene, camera);
     lastP = p; dirty = false;
+    autoQuality(performance.now() - t0);
   }
-  if (visible && !document.hidden) loop();
+  if (visible && !document.hidden && (!REDUCE || moving || prmDirty)) loop();
 }
 let stopped = false;
 function loop() { if (!raf && !stopped) raf = requestAnimationFrame(frame); }
@@ -774,13 +849,68 @@ addEventListener('scroll', loop, { passive: true });
 
 resize();
 applyTheme();
+if (QUALITY === 'low' || WEAK) applyQuality(); else box.dataset.quality = 'high';
 updateTree(0, 0); updateCamera(0, 0);
 // шейдеры собираются параллельно и не замораживают страницу
 try { await renderer.compileAsync(scene, camera); } catch (e) { renderer.compile(scene, camera); }
 renderer.render(scene, camera);
 box.classList.add('ready');
+sceneReady = true;
 if (loadEl) loadEl.classList.add('done');
 window.tree3dReady = true;
+
+/* ---------- управление: вращение, приближение, API ---------- */
+const clampZoom = z => clamp(z, 0.62, 1.5);
+if (ORBIT) {
+  const pts = new Map();
+  let pinch0 = 0, zoom0 = 1, lx = 0, ly = 0, lt = 0;
+  canvas.style.touchAction = 'pan-y';
+  canvas.addEventListener('pointerdown', e => {
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = user.tZoom; }
+    user.drag = true; user.vAz = 0; lx = e.clientX; ly = e.clientY; lt = performance.now();
+    box.classList.add('grab');
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch0) user.tZoom = clampZoom(zoom0 * pinch0 / d);
+    } else {
+      const dx = e.clientX - lx, dy = e.clientY - ly, now = performance.now();
+      if (Math.abs(dx) > Math.abs(dy) * 0.6 || e.pointerType === 'mouse') {
+        try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
+        user.tAz -= dx * 0.006; user.tEl = clamp(user.tEl + dy * 0.003, -0.25, 0.6);
+        user.vAz = -dx * 0.006 * Math.min(1, 16 / Math.max(1, now - lt));
+      }
+      lx = e.clientX; ly = e.clientY; lt = now;
+    }
+    loop();
+  });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = 0; if (!pts.size) { user.drag = false; box.classList.remove('grab'); loop(); } };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('lostpointercapture', up);
+  // колесо прокручивает страницу; приближение — колесом с Ctrl или жестом «щипок» на тачпаде
+  canvas.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); user.tZoom = clampZoom(user.tZoom * Math.exp(e.deltaY * 0.01)); loop(); }, { passive: false });
+  canvas.addEventListener('dblclick', () => window.tree3d.resetView());
+}
+window.tree3d = {
+  setParams(o) {
+    for (const k in PRM_LIM) if (typeof o[k] === 'number' && Number.isFinite(o[k])) PRM_T[k] = clamp(o[k], PRM_LIM[k][0], PRM_LIM[k][1]);
+    if (!treeShown) Object.assign(PRM, PRM_T);
+    prmDirty = true; loop();
+  },
+  rotateBy(a) { user.tAz += a; loop(); },
+  zoomBy(f) { user.tZoom = clampZoom(user.tZoom * f); loop(); },
+  resetView() { user.tAz = user.tEl = 0; user.tZoom = 1; user.vAz = 0; loop(); },
+  setQuality(q) { QUALITY = ['high', 'low'].includes(q) ? q : 'auto'; autoLow = false; const st = readStore(); st.q3d = QUALITY; try { localStorage.setItem('kbs', JSON.stringify(st)); } catch (e) {} applyQuality(); loop(); },
+  get quality() { return QUALITY; },
+  get effectiveQuality() { return box.dataset.quality; },
+  wake() { dirty = true; loop(); }
+};
+let treeShown = false;
+requestAnimationFrame(() => { treeShown = true; });
+window.dispatchEvent(new Event('tree3d:ready'));
 // остановить и освободить видеопамять (заставка на главной закрывается)
 window.tree3dStop = () => {
   stopped = true; visible = false;

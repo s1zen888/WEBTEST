@@ -4,7 +4,9 @@
   d.className += " js";
   try {
     var s = JSON.parse(localStorage.getItem("kbs") || "{}") || {};
-    if (s.theme === "light" || s.theme === "dark") d.setAttribute("data-theme", s.theme);
+    // по умолчанию — фирменная тёмная тема; «auto» следует системе
+    var th = s.theme === "light" || s.theme === "auto" ? s.theme : "dark";
+    if (th !== "auto") d.setAttribute("data-theme", th);
     if (s.lang === "ru" || s.lang === "en" || s.lang === "uz") d.lang = s.lang;
     // страницу прячем до запуска скрипта только если выбран не русский язык — чтобы не мелькал русский текст
     if (s.lang === "en" || s.lang === "uz") d.className += " lang-wait";
@@ -13,15 +15,11 @@
     if (!rm && !location.hash && !location.search && s.intro !== false) {
       d.className += " intro";
       // 3D для заставки начинаем качать сразу, параллельно со стилями и основным скриптом
-      ["intro.js?v=7", "tree3d.js?v=7", "vendor/three.module.min.js", "vendor/addons/environments/RoomEnvironment.js"].forEach(function (u) {
+      ["intro.js?v=13", "tree3d.js?v=13", "vendor/three.module.min.js", "vendor/addons/environments/RoomEnvironment.js"].forEach(function (u) {
         var l = document.createElement("link"); l.rel = "modulepreload"; l.href = u; document.head.appendChild(l);
       });
     }
   } catch (e) {}
-  // Шрифт подключаем без блокировки отрисовки: текст сразу виден системным шрифтом, потом плавно сменяется
-  var f = document.createElement("link"); f.rel = "stylesheet";
-  f.href = "https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap";
-  document.head.appendChild(f);
   // Событие «можно установить приложение» иногда приходит раньше основного скрипта — сохраняем его
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); window.__bip = e; });
 })();

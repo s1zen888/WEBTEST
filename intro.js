@@ -14,15 +14,15 @@ function run() {
   const TXT = {
     ru: { brand: 'Капитал Без Суеты', skip: 'Пропустить', yr: 'Год', cap: 'Капитал', M: 'млн сум', loc: 'ru-RU',
       caps: ['Всё начинается с одной монеты', 'Первые годы рост почти не виден', 'Процент начинает работать на процент', 'Самый быстрый рост — в последние годы'],
-      t: 'Капитал растёт, когда не торопишься', s: '300 000 сум в месяц за 10 лет превращаются в 61,5 млн. Посмотрите, как это работает.',
+      t: 'Капитал растёт, когда не торопишься', s: '300 000 сум в месяц за 10 лет при доходности 10% в год превращаются примерно в 61,5 млн. Это пример, а не обещание. Посмотрите, как это работает.',
       go: 'Перейти на сайт', tree: 'История дерева' },
     en: { brand: 'Calm Capital', skip: 'Skip', yr: 'Year', cap: 'Capital', M: 'M UZS', loc: 'en-US',
       caps: ['It all starts with one coin', 'Early on, growth is barely visible', 'Interest starts earning interest', 'The fastest growth comes last'],
-      t: 'Capital grows when you don’t rush', s: '300,000 UZS a month for 10 years turns into 61.5M. See how it works.',
+      t: 'Capital grows when you don’t rush', s: '300,000 UZS a month for 10 years at a 10% yearly return grows to about 61.5M. An example, not a promise. See how it works.',
       go: 'Go to the site', tree: 'The tree story' },
     uz: { brand: 'Shoshmasdan Kapital', skip: 'O‘tkazib yuborish', yr: 'Yil', cap: 'Kapital', M: 'mln so‘m', loc: 'uz-UZ',
       caps: ['Hammasi bitta tangadan boshlanadi', 'Dastlabki yillarda o‘sish deyarli sezilmaydi', 'Foiz foizga ishlay boshlaydi', 'Eng tez o‘sish — oxirgi yillarda'],
-      t: 'Shoshilmasangiz, kapital o‘sadi', s: 'Oyiga 300 000 so‘m 10 yilda 61,5 mln ga aylanadi. Qanday ishlashini ko‘ring.',
+      t: 'Shoshilmasangiz, kapital o‘sadi', s: 'Oyiga 300 000 so‘m yillik 10% daromad bilan 10 yilda taxminan 61,5 mln ga aylanadi. Bu misol, va’da emas. Qanday ishlashini ko‘ring.',
       go: 'Saytga o‘tish', tree: 'Daraxt tarixi' },
   };
   const lang = TXT[root.lang] ? root.lang : 'ru';
@@ -87,18 +87,49 @@ function run() {
     if (closed) return;
     closed = true;
     clearTimeout(endTimer);
-    box.classList.add('out');
     behind.forEach(el => el.removeAttribute('inert'));
     document.querySelector('a.skip')?.removeAttribute('tabindex');
-    setTimeout(() => {
-      root.classList.remove('intro');
-      window.dispatchEvent(new Event('kbs:intro-done'));
-      try { window.tree3dStop?.(); } catch (e) {}
-      box.remove();
-      window.treeProgress = 0;
-    }, 750);
     removeEventListener('wheel', onWheel);
     removeEventListener('keydown', onKey);
+    // дерево не исчезает: оно «перелетает» в первый экран сайта и остаётся там
+    const stage = document.getElementById('heroStage'), sc = $('sceneBox');
+    const move = !!(stage && sc && window.tree3dReady && stage.offsetWidth);
+    if (move) fly(stage, sc, !matchMedia('(prefers-reduced-motion: reduce)').matches);
+    box.classList.add('out');
+    setTimeout(() => {
+      root.classList.remove('intro');
+      if (!move) { try { window.tree3dStop?.(); } catch (e) {} window.treeProgress = 0; }
+      box.remove();
+      window.dispatchEvent(new Event('kbs:intro-done'));
+    }, 750);
+  }
+
+  function fly(stage, sc, animate) {
+    scrollTo(0, 0);
+    const r0 = sc.getBoundingClientRect();
+    $('load')?.remove();
+    document.body.appendChild(sc);
+    sc.className = 'hs-scene flying';
+    stage.classList.add('has3d');
+    const css = (r, k, e) => r0[k] + (r[k] - r0[k]) * e + 'px';
+    Object.assign(sc.style, { position: 'fixed', zIndex: 1001, margin: 0, left: r0.left + 'px', top: r0.top + 'px', width: r0.width + 'px', height: r0.height + 'px' });
+    const f0 = window.treeFrame || 1, f1 = innerWidth < 980 ? 1.18 : 1.0, p0 = window.treeProgress || 0;
+    const D = animate ? 1150 : 0, t0 = performance.now();
+    const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+    (function step(now) {
+      const k = D ? Math.min(1, (now - t0) / D) : 1, e = ease(k), r1 = stage.getBoundingClientRect();
+      sc.style.left = css(r1, 'left', e); sc.style.top = css(r1, 'top', e);
+      sc.style.width = css(r1, 'width', e); sc.style.height = css(r1, 'height', e);
+      window.treeFrame = f0 + (f1 - f0) * e;
+      window.treeProgress = p0 + (1 - p0) * Math.min(1, k * 1.4);
+      window.tree3d?.wake();
+      if (k < 1) { requestAnimationFrame(step); return; }
+      stage.appendChild(sc);
+      sc.removeAttribute('style');
+      sc.className = 'hs-scene';
+      stage.classList.add('has3d');
+      window.tree3d?.wake();
+    })(performance.now());
   }
 
   const onWheel = e => { if (Math.abs(e.deltaY) > 4) close(); };
@@ -115,7 +146,7 @@ function run() {
 
   // 3D грузим только для заставки; если не вышло за 7 секунд — просто открываем сайт
   const fail = setTimeout(close, 9000);
-  import('./tree3d.js?v=7').then(() => {
+  import('./tree3d.js?v=13').then(() => {
     const wait = () => { if (window.tree3dReady) { clearTimeout(fail); start(); } else if (!closed) setTimeout(wait, 50); };
     wait();
   }).catch(() => { clearTimeout(fail); close(); });

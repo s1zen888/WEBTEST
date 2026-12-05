@@ -1,8 +1,12 @@
 /* Офлайн-режим «Капитал Без Суеты».
    Файлы сайта берутся из сети, а если интернета нет — из сохранённой копии.
    После крупных изменений сайта можно увеличить номер версии ниже. */
-const CACHE = "kbs-v6";
-const CORE = ["./", "index.html", "style.css?v=7", "script.js?v=7", "init.js?v=7", "intro.js?v=7", "tree.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const CACHE = "kbs-v13";
+const CORE = ["./", "index.html", "style.css?v=13", "finance.js?v=13", "script.js?v=13", "init.js?v=13", "intro.js?v=13", "tree.html", "tree-init.js?v=13", "tree.js?v=13", "tree3d.js?v=13", "motion.js?v=13", "motion.css?v=13",
+  "vendor/gsap/gsap.min.js", "vendor/gsap/ScrollTrigger.min.js", "vendor/gsap/ScrambleTextPlugin.min.js", "vendor/lenis/lenis.min.js", "vendor/tempus/tempus.mjs",
+  "fonts/onest-cyrillic-wght-normal.woff2", "fonts/onest-latin-wght-normal.woff2", "fonts/onest-latin-ext-wght-normal.woff2",
+  "fonts/unbounded-cyrillic-wght-normal.woff2", "fonts/unbounded-latin-wght-normal.woff2",
+  "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
@@ -27,7 +31,9 @@ self.addEventListener("fetch", e => {
   if (url.origin === self.location.origin) {
     // Сначала сеть (чтобы обновления сайта приходили сразу), без сети — копия
     e.respondWith(
-      fetch(req).then(res => {
+      // cache: "no-cache" — не берём страницу из HTTP-кэша браузера (GitHub Pages держит его 10 минут),
+      // поэтому после публикации обновление видно сразу
+      fetch(req, { cache: "no-cache" }).then(res => {
         if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
         return res;
       }).catch(() => caches.match(req, { ignoreSearch: true }).then(m => m || (req.mode === "navigate" ? caches.match("index.html") : Response.error())))
@@ -35,8 +41,4 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    // Шрифты почти не меняются — берём из копии, если она есть
-    e.respondWith(caches.match(req).then(m => m || fetch(req).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; })));
-  }
 });

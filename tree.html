@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Капитал Без Суеты — дерево капитала</title>
 <meta name="description" content="Десять лет за одну прокрутку: как 300 000 сум в месяц превращаются в капитал. Сложный процент — наглядно.">
 <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10161c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#06120F" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://s1zen888.github.io/Economy-Project/tree.html">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -19,14 +19,15 @@
 <meta property="og:url" content="https://s1zen888.github.io/Economy-Project/tree.html">
 <meta property="og:image" content="https://s1zen888.github.io/Economy-Project/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="modulepreload" href="tree3d.js?v=7">
+<link rel="modulepreload" href="tree3d.js?v=13">
 <link rel="modulepreload" href="vendor/three.module.min.js">
 <link rel="modulepreload" href="vendor/addons/environments/RoomEnvironment.js">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="tree-init.js?v=7"></script>
+<script src="tree-init.js?v=13"></script>
 <style>
+@font-face{font-family:Onest;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/onest-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/onest-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Onest;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/onest-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 /* ===== Токены (как на основном сайте) ===== */
 :root{
   --bg:#F7F6F2;--card:#fff;--line:rgba(15,23,42,.08);--line2:rgba(15,23,42,.15);
@@ -42,24 +43,24 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --bg:#10161c;--card:#171f27;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.17);
-  --ink:#e9edf0;--mut:#9aa6b1;--em:#5fb597;--em2:#1b2d28;--am:#d6a363;--am2:#2c241a;--on-em:#0d1418;
-  --glow:rgba(95,181,151,.12);--glow2:rgba(214,163,99,.1);--grid:rgba(255,255,255,.04);--spot:rgba(95,181,151,.08);
-  --hdr:rgba(16,22,28,.84);--em-b:rgba(95,181,151,.38);--am-b:rgba(214,163,99,.45);
+  --bg:#06120F;--card:#0B1D17;--line:rgba(241,245,242,.08);--line2:rgba(241,245,242,.16);
+  --ink:#F1F5F2;--mut:#97AAA1;--em:#72F0B0;--em2:rgba(16,185,129,.14);--am:#D6B66A;--am2:rgba(214,182,106,.12);--on-em:#03140D;
+  --glow:rgba(16,185,129,.2);--glow2:rgba(214,182,106,.12);--grid:rgba(255,255,255,.04);--spot:rgba(95,181,151,.08);
+  --hdr:rgba(8,22,17,.7);--em-b:rgba(114,240,176,.36);--am-b:rgba(214,182,106,.42);
   --sh:0 16px 36px -18px rgba(0,0,0,.6);--sh2:0 30px 60px -30px rgba(0,0,0,.7);
   --soil:#141b21;--soil2:#18212833;--strata:rgba(214,163,99,.07);--root:#8a6f55;
-  --bark:#8f7862;--bark2:#a48c74;--l1:#2d6b57;--l2:#3f8f74;--l3:#5fb597;--l4:#93d1b8;
-  --halo:rgba(95,181,151,.16);--ghost:rgba(233,237,240,.08);--curve:#5fb597;--area:rgba(214,163,99,.14);--inv:rgba(233,237,240,.35);
+  --bark:#8f7862;--bark2:#a48c74;--l1:#2d6b57;--l2:#3f8f74;--l3:#10B981;--l4:#93d1b8;
+  --halo:rgba(95,181,151,.16);--ghost:rgba(233,237,240,.08);--curve:#72F0B0;--area:rgba(214,163,99,.14);--inv:rgba(233,237,240,.35);
   color-scheme:dark}}
 :root[data-theme=dark]{
-  --bg:#10161c;--card:#171f27;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.17);
-  --ink:#e9edf0;--mut:#9aa6b1;--em:#5fb597;--em2:#1b2d28;--am:#d6a363;--am2:#2c241a;--on-em:#0d1418;
-  --glow:rgba(95,181,151,.12);--glow2:rgba(214,163,99,.1);--grid:rgba(255,255,255,.04);--spot:rgba(95,181,151,.08);
-  --hdr:rgba(16,22,28,.84);--em-b:rgba(95,181,151,.38);--am-b:rgba(214,163,99,.45);
+  --bg:#06120F;--card:#0B1D17;--line:rgba(241,245,242,.08);--line2:rgba(241,245,242,.16);
+  --ink:#F1F5F2;--mut:#97AAA1;--em:#72F0B0;--em2:rgba(16,185,129,.14);--am:#D6B66A;--am2:rgba(214,182,106,.12);--on-em:#03140D;
+  --glow:rgba(16,185,129,.2);--glow2:rgba(214,182,106,.12);--grid:rgba(255,255,255,.04);--spot:rgba(95,181,151,.08);
+  --hdr:rgba(8,22,17,.7);--em-b:rgba(114,240,176,.36);--am-b:rgba(214,182,106,.42);
   --sh:0 16px 36px -18px rgba(0,0,0,.6);--sh2:0 30px 60px -30px rgba(0,0,0,.7);
   --soil:#141b21;--soil2:#18212833;--strata:rgba(214,163,99,.07);--root:#8a6f55;
-  --bark:#8f7862;--bark2:#a48c74;--l1:#2d6b57;--l2:#3f8f74;--l3:#5fb597;--l4:#93d1b8;
-  --halo:rgba(95,181,151,.16);--ghost:rgba(233,237,240,.08);--curve:#5fb597;--area:rgba(214,163,99,.14);--inv:rgba(233,237,240,.35);
+  --bark:#8f7862;--bark2:#a48c74;--l1:#2d6b57;--l2:#3f8f74;--l3:#10B981;--l4:#93d1b8;
+  --halo:rgba(95,181,151,.16);--ghost:rgba(233,237,240,.08);--curve:#72F0B0;--area:rgba(214,163,99,.14);--inv:rgba(233,237,240,.35);
   color-scheme:dark}
 
 /* ===== База ===== */
@@ -265,6 +266,52 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .rv.in{opacity:1;transform:none}
 .no-js .rv{opacity:1;transform:none}
 
+
+/* ===== Этапы, «Ваше дерево», управление сценой ===== */
+.scene canvas{cursor:grab}.scene.grab canvas{cursor:grabbing}
+.tline{position:absolute;z-index:5;left:50%;bottom:44px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:18px;background:var(--hdr);border:1px solid var(--line2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--sh);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.tline::-webkit-scrollbar{display:none}
+.tline button{all:unset;flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 13px;border-radius:13px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer;transition:background-color .3s,color .3s}
+.tline button small{font-size:10.5px;font-weight:500;opacity:.75}
+.tline button:hover{color:var(--ink)}
+.tline button.done{color:var(--ink)}
+.tline button.on{background:var(--ink);color:var(--bg)}
+.tline button:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+.tparams{position:absolute;z-index:6;max-height:calc(100svh - var(--hh) - 40px);overflow:auto;right:max(3vw,16px);top:calc(var(--hh) + 18px);width:290px;border-radius:20px;background:var(--hdr);border:1px solid var(--line2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--sh)}
+.tparams summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:14px 44px 14px 18px;font-weight:600;font-size:14.5px}
+.tparams summary::-webkit-details-marker{display:none}
+.tparams summary small{font-size:12px;color:var(--em);font-weight:500}
+.tparams summary::after{content:"";position:absolute;right:18px;top:20px;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .3s}
+.tparams[open] summary::after{transform:rotate(-135deg);top:24px}
+.tp-body{padding:0 18px 16px;display:grid;gap:12px}
+.tp{display:grid;gap:6px;font-size:13px;color:var(--mut)}
+.tp > span{display:flex;justify-content:space-between;gap:10px}
+.tp b{color:var(--ink);font-weight:600;white-space:nowrap}
+.tp-map{margin:4px 0 0;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:12px}
+.tp-map div{display:flex;justify-content:space-between;gap:10px}
+.tp-map dt{color:var(--mut)}.tp-map dd{margin:0;font-weight:600;text-align:right}
+.tp-reset{all:unset;cursor:pointer;font-size:12.5px;color:var(--em);font-weight:600;padding:4px 0}
+.tp-reset:hover{text-decoration:underline}.tp-reset:focus-visible{outline:2px solid var(--em);outline-offset:2px;border-radius:4px}
+.ttools{position:absolute;z-index:4;right:max(3vw,16px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.ttools button{all:unset;box-sizing:border-box;min-width:40px;height:40px;padding:0 10px;display:grid;place-items:center;border-radius:12px;background:var(--hdr);border:1px solid var(--line2);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .3s,transform .25s}
+.ttools button:hover{border-color:var(--em)}.ttools button:active{transform:scale(.94)}
+.ttools button:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+.ttools .ic{width:16px;height:16px}
+.thint{position:absolute;z-index:4;left:max(5vw,20px);bottom:16px;margin:0;font-size:12px;color:var(--mut)}
+.scene.ready ~ .thint{opacity:1}
+@media (max-width:1180px){.tline{bottom:auto;top:calc(var(--hh) + 10px);left:auto;right:max(3vw,16px);transform:none}.tparams{top:calc(var(--hh) + 76px)}}
+@media (max-width:900px){
+  .tline{top:auto;bottom:calc(172px + 46px);left:12px;right:12px;transform:none;max-width:none}
+  .tline button{padding:6px 10px;font-size:12px}
+  .tparams{top:auto;bottom:calc(172px + 104px);right:12px;width:min(300px,calc(100vw - 24px))}
+  .tparams:not([open]){width:auto}
+  .tparams summary small{display:none}
+  .ttools #tZin,.ttools #tZout,.ttools .tq,.thint{display:none}
+  .ttools{bottom:auto;top:calc(var(--hh) + 8px);right:12px;transform:none}
+  .tparams[open]{max-height:calc(100svh - var(--hh) - 300px)}
+}
+@media (pointer:coarse){.thint{display:none}}
+
 /* ===== Адаптив ===== */
 @media (max-width:980px){
   .hlink span{display:none}
@@ -373,11 +420,43 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       </div>
     </div>
 
-    <div class="scene" id="sceneBox">
+    <div class="scene" id="sceneBox" data-orbit>
       <canvas id="gl" aria-hidden="true"></canvas>
       <div class="load" id="load" aria-live="polite"><span class="spin" aria-hidden="true"></span><span data-i18n="loading">3D-дерево загружается</span></div>
     </div>
     <p class="note" data-i18n="note"></p>
+    <nav class="tline" id="tline" data-i18n-aria="tlA">
+      <button type="button" data-p=".14"><span data-i18n="tl1">Росток</span><small data-i18n="tl1y">0 лет</small></button>
+      <button type="button" data-p=".29"><span data-i18n="tl2">Корни</span><small data-i18n="tl2y">1–2 года</small></button>
+      <button type="button" data-p=".45"><span data-i18n="tl3">Ствол</span><small data-i18n="tl3y">3–4 года</small></button>
+      <button type="button" data-p=".57"><span data-i18n="tl4">Ветви</span><small data-i18n="tl4y">5–6 лет</small></button>
+      <button type="button" data-p=".7"><span data-i18n="tl5">Крона</span><small data-i18n="tl5y">7–8 лет</small></button>
+      <button type="button" data-p=".95"><span data-i18n="tl6">Капитал</span><small data-i18n="tl6y">10 лет</small></button>
+    </nav>
+    <details class="tparams" id="tparams">
+      <summary><span data-i18n="tpT">Ваше дерево</span><small data-i18n="tpSub">меняется вместе с расчётом</small></summary>
+      <div class="tp-body">
+        <label class="tp"><span><span data-i18n="cS">Стартовая сумма</span><b id="tpSv"></b></span><input type="range" id="tpS" min="0" max="100000000" step="500000"></label>
+        <label class="tp"><span><span data-i18n="cM">Взнос в месяц</span><b id="tpMv"></b></span><input type="range" id="tpM" min="0" max="10000000" step="100000"></label>
+        <label class="tp"><span><span data-i18n="cR">Доходность</span><b id="tpRv"></b></span><input type="range" id="tpR" min="0" max="30" step="0.5"></label>
+        <label class="tp"><span><span data-i18n="cY">Срок</span><b id="tpYv"></b></span><input type="range" id="tpY" min="1" max="40" step="1"></label>
+        <dl class="tp-map">
+          <div><dt data-i18n="mp1">Толщина ствола</dt><dd data-i18n="mp1v">стартовая сумма</dd></div>
+          <div><dt data-i18n="mp2">Густота листвы</dt><dd data-i18n="mp2v">взнос в месяц</dd></div>
+          <div><dt data-i18n="mp3">Размер кроны</dt><dd data-i18n="mp3v">итоговый капитал</dd></div>
+          <div><dt data-i18n="mp4">Плоды-монеты</dt><dd data-i18n="mp4v">доля процентов в итоге</dd></div>
+          <div><dt data-i18n="mp5">Свечение</dt><dd data-i18n="mp5v">ставка</dd></div>
+        </dl>
+        <button type="button" class="tp-reset" id="tpReset" data-i18n="tpR0">Вернуть пример (300 000 в месяц, 10%)</button>
+      </div>
+    </details>
+    <div class="ttools" role="group" data-i18n-aria="ttA">
+      <button type="button" id="tZin" data-i18n-aria="tZin">+</button>
+      <button type="button" id="tZout" data-i18n-aria="tZout">−</button>
+      <button type="button" id="tRst" data-i18n-aria="tRst"><svg class="ic"><use href="#i-repeat"/></svg></button>
+      <button type="button" id="tQ" class="tq"></button>
+    </div>
+    <p class="thint" data-i18n="thint">Тяните, чтобы вращать · Ctrl + колесо — приблизить</p>
   </div>
 </section>
 
@@ -471,7 +550,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
 <footer><div class="wrap"><span>© Капитал Без Суеты</span><span data-i18n="foot"></span></div></footer>
 
-<script src="tree.js?v=7"></script>
-<script type="module" src="tree3d.js?v=7"></script>
+<script src="finance.js?v=13"></script>
+<script src="tree.js?v=13"></script>
+<script type="module" src="tree3d.js?v=13"></script>
 </body>
 </html>

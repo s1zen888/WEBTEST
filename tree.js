@@ -2,7 +2,11 @@
 {
 /* ================= i18n ================= */
 const T={
-ru:{loading:"3D-дерево загружается",brand:"Капитал Без Суеты",hdrLink:"Основной сайт",
+ru:{loading:"3D-дерево загружается",
+heroSf:(m,s)=>`Листайте — и смотрите, как ${m} в месяц${s?` и стартовые ${s}`:''} превращаются в капитал, если не торопиться.`,c1sf:m=>`${m} в месяц. Не героизм, а привычка: отложить в день стипендии или зарплаты.`,c5tf:y=>`Год ${y}: дерево плодоносит само`,c5sf:(i,c,d)=>`Вложено ${i}, капитал — ${c}. Ещё ${d} вырастил процент.`,notef:(m,r,s)=>`Пример: ${s?`${s} на старте и `:''}${m} в месяц, ${r}% годовых (условно), без инфляции и налогов.`,
+tlA:"Этапы роста дерева",tl1:"Росток",tl1y:"старт",tl2:"Корни",tl2y:"1–2 года",tl3:"Ствол",tl3y:"3–4 года",tl4:"Ветви",tl4y:"5–6 лет",tl5:"Крона",tl5y:"7–8 лет",tl6:"Капитал",tl6y:"10 лет",
+tpT:"Ваше дерево",tpSub:"меняется вместе с расчётом",mp1:"Толщина ствола",mp1v:"стартовая сумма",mp2:"Густота листвы",mp2v:"взнос в месяц",mp3:"Размер кроны",mp3v:"итоговый капитал",mp4:"Плоды-монеты",mp4v:"доля процентов в итоге",mp5:"Свечение",mp5v:"ставка",tpR0:"Вернуть пример (300 000 в месяц, 10%)",
+ttA:"Управление 3D-сценой",tZin:"Приблизить",tZout:"Отдалить",tRst:"Вернуть вид",thint:"Тяните, чтобы вращать · Ctrl + колесо — приблизить",qA:"Качество графики",qauto:"Авто",qhigh:"HD",qlow:"Эконом",brand:"Капитал Без Суеты",hdrLink:"Основной сайт",
 heroEb:"Сложный процент — наглядно",heroT:"Десять лет за одну прокрутку",heroS:"Листайте — и смотрите, как 300 000 сум в месяц превращаются в капитал, если не торопиться.",cue:"Листайте вниз",
 c1e:"01 · Старт",c1t:"Всё начинается с одной монеты",c1s:"300 000 сум в месяц. Не героизм, а привычка: отложить в день стипендии или зарплаты.",
 c2e:"02 · Корни",c2t:"Первые годы рост почти не виден",c2s:"Зато крепнут корни: подушка, дисциплина, понимание. Большинство бросает именно здесь.",
@@ -28,7 +32,11 @@ q4:"Это инвестиционный совет?",a4:"Нет. Это учеб
 ctT:"Посадите первую монету сегодня",ctS:"Калькуляторы, уроки и квиз о деньгах — на основном сайте «Капитал Без Суеты».",ctB:"Перейти на сайт",
 foot:"Материалы созданы для обучения и не являются инвестиционной рекомендацией.",
 cur:"сум",yrs:"лет",M:"млн",loc:"ru-RU",title:"Капитал Без Суеты — дерево капитала"},
-uz:{loading:"3D daraxt yuklanmoqda",brand:"Shoshmasdan Kapital",hdrLink:"Asosiy sayt",
+uz:{loading:"3D daraxt yuklanmoqda",
+heroSf:(m,s)=>`Aylantiring va ${s?`boshlang‘ich ${s} hamda `:''}oyiga ${m} shoshilmasdan qanday kapitalga aylanishini ko‘ring.`,c1sf:m=>`Oyiga ${m}. Qahramonlik emas, odat: stipendiya yoki maosh kunida chetga qo‘yish.`,c5tf:y=>`${y}-yil: daraxt o‘zi meva beradi`,c5sf:(i,c,d)=>`${i} qo‘yildi, kapital — ${c}. Yana ${d} ni foiz o‘stirdi.`,notef:(m,r,s)=>`Misol: ${s?`boshida ${s}, `:''}oyiga ${m}, shartli yillik ${r}%, inflyatsiya va soliqlarsiz.`,
+tlA:"Daraxt o‘sish bosqichlari",tl1:"Nihol",tl1y:"boshlanish",tl2:"Ildiz",tl2y:"1–2 yil",tl3:"Tana",tl3y:"3–4 yil",tl4:"Shoxlar",tl4y:"5–6 yil",tl5:"Shox-barg",tl5y:"7–8 yil",tl6:"Kapital",tl6y:"10 yil",
+tpT:"Sizning daraxtingiz",tpSub:"hisob bilan birga o‘zgaradi",mp1:"Tana yo‘g‘onligi",mp1v:"boshlang‘ich summa",mp2:"Barglar zichligi",mp2v:"oylik badal",mp3:"Shox-barg hajmi",mp3v:"yakuniy kapital",mp4:"Tanga-mevalar",mp4v:"yakunda foizlar ulushi",mp5:"Yorqinlik",mp5v:"stavka",tpR0:"Misolni qaytarish (oyiga 300 000, 10%)",
+ttA:"3D sahnani boshqarish",tZin:"Yaqinlashtirish",tZout:"Uzoqlashtirish",tRst:"Ko‘rinishni qaytarish",thint:"Aylantirish uchun torting · Ctrl + g‘ildirak — yaqinlashtirish",qA:"Grafika sifati",qauto:"Avto",qhigh:"HD",qlow:"Tejam",brand:"Shoshmasdan Kapital",hdrLink:"Asosiy sayt",
 heroEb:"Murakkab foiz — ko‘rgazmali",heroT:"O‘n yil — bitta aylantirishda",heroS:"Aylantiring va oyiga 300 000 so‘m shoshilmasdan qanday kapitalga aylanishini ko‘ring.",cue:"Pastga aylantiring",
 c1e:"01 · Boshlanish",c1t:"Hammasi bitta tangadan boshlanadi",c1s:"Oyiga 300 000 so‘m. Qahramonlik emas, odat: stipendiya yoki maosh kunida chetga qo‘yish.",
 c2e:"02 · Ildizlar",c2t:"Dastlabki yillarda o‘sish deyarli sezilmaydi",c2s:"Lekin ildizlar mustahkamlanadi: zaxira, intizom, tushunish. Ko‘pchilik aynan shu yerda to‘xtaydi.",
@@ -54,7 +62,11 @@ q4:"Bu investitsiya maslahatimi?",a4:"Yo‘q. Bu murakkab foiz haqidagi o‘quv 
 ctT:"Birinchi tangani bugun eking",ctS:"Pul haqida kalkulyatorlar, darslar va kviz — «Shoshmasdan Kapital» asosiy saytida.",ctB:"Saytga o‘tish",
 foot:"Materiallar o‘quv maqsadida yaratilgan va investitsiya tavsiyasi emas.",
 cur:"so‘m",yrs:"yil",M:"mln",loc:"uz-UZ",title:"Shoshmasdan Kapital — kapital daraxti"},
-en:{loading:"Loading the 3D tree",brand:"Calm Capital",hdrLink:"Main site",
+en:{loading:"Loading the 3D tree",
+heroSf:(m,s)=>`Scroll and watch ${m} a month${s?` plus ${s} to start`:''} grow into capital when you don’t rush it.`,c1sf:m=>`${m} a month. Not heroics, a habit: set it aside on payday.`,c5tf:y=>`Year ${y}: the tree bears fruit on its own`,c5sf:(i,c,d)=>`${i} put in, ${c} in capital. Interest grew the other ${d}.`,notef:(m,r,s)=>`Example: ${s?`${s} to start and `:''}${m} a month at an assumed ${r}% a year, before inflation and taxes.`,
+tlA:"Tree growth stages",tl1:"Sprout",tl1y:"start",tl2:"Roots",tl2y:"years 1–2",tl3:"Trunk",tl3y:"years 3–4",tl4:"Branches",tl4y:"years 5–6",tl5:"Crown",tl5y:"years 7–8",tl6:"Capital",tl6y:"year 10",
+tpT:"Your tree",tpSub:"changes with your numbers",mp1:"Trunk thickness",mp1v:"starting amount",mp2:"Leaf density",mp2v:"monthly deposit",mp3:"Crown size",mp3v:"final capital",mp4:"Coin fruits",mp4v:"interest share of the total",mp5:"Glow",mp5v:"rate",tpR0:"Back to the example (300,000 a month, 10%)",
+ttA:"3D scene controls",tZin:"Zoom in",tZout:"Zoom out",tRst:"Reset view",thint:"Drag to rotate · Ctrl + wheel to zoom",qA:"Graphics quality",qauto:"Auto",qhigh:"HD",qlow:"Lite",brand:"Calm Capital",hdrLink:"Main site",
 heroEb:"Compound interest, visualised",heroT:"Ten years in a single scroll",heroS:"Scroll and watch 300,000 UZS a month grow into capital when you don’t rush it.",cue:"Scroll down",
 c1e:"01 · Start",c1t:"It all starts with a single coin",c1s:"300,000 UZS a month. Not heroics, a habit: set it aside on payday.",
 c2e:"02 · Roots",c2t:"In the first years growth is barely visible",c2s:"But the roots get stronger: a safety net, discipline, understanding. Most people quit right here.",
@@ -95,6 +107,8 @@ function applyLang(l){
   lang=l;const d=T[l];
   document.documentElement.lang=l;document.title=d.title;
   document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n];if(v!=null)el.textContent=v});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const v=d[el.dataset.i18nAria];if(v!=null){el.setAttribute('aria-label',v);if(el.tagName==='BUTTON')el.title=v}});
+  if(typeof qLabel==='function')qLabel();
   document.querySelectorAll('[data-split]').forEach(splitWords);
   document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   writeStore('lang',l);
@@ -134,18 +148,19 @@ const caps=[...document.querySelectorAll('.cap')],steps=[...document.querySelect
 const meter=$('meter'),story=$('story');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let target=0,cur=0,last=-1,running=false;
-const VMAX=66e6;
+let VMAX=66e6,YT=10;
 
 function render(p){
   window.treeProgress=p;
-  const yrs=seg(p,.08,.92)*10,m=yrs*12,inv=300000*m,cap=fv(0,300000,.1,m);
+  const S0=vals.nS,M0=vals.nM,A0=vals.nR/100,yrs=seg(p,.08,.92)*YT,m=yrs*12,inv=S0+M0*m,cap=fv(S0,M0,A0,m);
   $('mY').textContent=yrs.toLocaleString(T[lang].loc,{minimumFractionDigits:1,maximumFractionDigits:1});
   $('mIn').textContent=mln(inv);$('mCap').textContent=mln(cap);
   const share=cap>0?(cap-inv)/cap*100:0;$('sI').style.width=(100-share).toFixed(1)+'%';$('sP').style.width=share.toFixed(1)+'%';
   // мини-график
-  const X=y=>4+(spW-8)*y/10,Y=v=>spH-3-(spH-8)*v/VMAX;
+  const X=y=>4+(spW-8)*y/YT,Y=v=>spH-3-(spH-8)*Math.min(v,VMAX)/VMAX;
   let c='',iv='',back='';const N=Math.max(1,Math.ceil(m));
-  for(let k=0;k<=N;k++){const mm=Math.min(k,m),x=X(mm/12).toFixed(1),yv=Y(fv(0,300000,.1,mm)).toFixed(1),yi=Y(300000*mm).toFixed(1);
+  const st=Math.max(1,Math.ceil(N/240));
+  for(let k=0;k<=N+st;k+=st){const mm=Math.min(k,m),x=X(mm/12).toFixed(1),yv=Y(fv(S0,M0,A0,mm)).toFixed(1),yi=Y(S0+M0*mm).toFixed(1);
     c+=(k?'L':'M')+x+' '+yv;iv+=(k?'L':'M')+x+' '+yi;back='L'+x+' '+yi+back}
   const sh=m>.01;
   $('spC').setAttribute('d',sh?c:'');$('spI').setAttribute('d',sh?iv:'');$('spA').setAttribute('d',sh?c+back+'Z':'');
@@ -153,6 +168,7 @@ function render(p){
   const d=$('spD');d.setAttribute('cx',X(yrs).toFixed(1));d.setAttribute('cy',Y(cap).toFixed(1));d.setAttribute('opacity',sh?1:0);
   for(const el of caps)el.classList.toggle('on',p>=+el.dataset.from&&p<+el.dataset.to);
   meter.classList.toggle('off',p<.06);
+  tlUpdate(p);
   steps.forEach((s,i)=>s.style.setProperty('--f',seg(p,[.075,.2,.38,.56,.78][i],[.2,.38,.56,.78,.97][i]).toFixed(3)));
 }
 function measure(){const r=story.getBoundingClientRect();target=clamp(-r.top/Math.max(1,r.height-innerHeight))}
@@ -184,7 +200,11 @@ const pairs=[['nS','rS',0,1e10],['nM','rM',0,1e9],['nY','rY',1,50],['nR','rR',0,
 const parse=s=>Number(String(s).replace(/\s| /g,'').replace(',','.'));
 const fmtIn=(v,id)=>id==='nR'?String(v).replace('.',T[lang].loc==='en-US'?'.':','):Math.round(v).toLocaleString('ru-RU');
 function paintRange(r){const p=(r.value-r.min)/(r.max-r.min)*100;r.style.setProperty('--p',clamp(p,0,100)+'%')}
-let vals={nS:0,nM:300000,nY:10,nR:10};
+const EX={nS:0,nM:300000,nY:10,nR:10};
+let vals=Object.assign({},EX);
+// если на основном сайте уже есть расчёт — дерево и калькулятор начинают с него
+{const v=readStore().v;if(v&&typeof v==='object'){const ok=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
+  if(ok(v.s))vals.nS=Math.min(v.s,1e10);if(ok(v.m))vals.nM=Math.min(v.m,1e9);if(ok(v.y)&&v.y>=1)vals.nY=Math.min(Math.round(v.y),50);if(ok(v.r))vals.nR=Math.min(v.r,100)}}
 pairs.forEach(([n,r,min,max])=>{
   const ni=$(n),ri=$(r);
   ri.addEventListener('input',()=>{vals[n]=+ri.value;ni.value=fmtIn(vals[n],n);paintRange(ri);calc()});
@@ -193,12 +213,58 @@ pairs.forEach(([n,r,min,max])=>{
   paintRange(ri);
 });
 $('cf').addEventListener('submit',e=>e.preventDefault());
+function setPair(n,v){const pr=pairs.find(p=>p[0]===n);vals[n]=clamp(v,pr[2],pr[3]);$(n).value=fmtIn(vals[n],n);const ri=$(pr[1]);ri.value=vals[n];paintRange(ri)}
+Object.keys(vals).forEach(k=>setPair(k,vals[k]));
+
+/* ================= «Ваше дерево»: параметры 3D-дерева из расчёта ================= */
+const TP=[['tpS','nS'],['tpM','nM'],['tpR','nR'],['tpY','nY']];
+const short=v=>v>=1e6?mln(v):Math.round(v).toLocaleString(T[lang].loc)+' '+T[lang].cur;
+const tpLabel={nS:short,nM:short,nR:v=>String(v).replace('.',T[lang].loc==='en-US'?'.':',')+'%',nY:v=>Math.round(v)+' '+T[lang].yrs};
+function storyText(){
+  const d=T[lang],q=k=>document.querySelector(`[data-i18n="${k}"]`),m=full(vals.nM),s=vals.nS>0?full(vals.nS):'',Yr=Math.round(vals.nY);
+  const tot=fv(vals.nS,vals.nM,vals.nR/100,Yr*12),inv=vals.nS+vals.nM*Yr*12,r=String(vals.nR).replace('.',d.loc==='en-US'?'.':',');
+  YT=Yr;VMAX=Math.max(1,tot)*1.04;
+  q('heroS').textContent=d.heroSf(m,s);q('c1s').textContent=d.c1sf(m);q('c5s').textContent=d.c5sf(mln(inv),mln(tot),mln(tot-inv));q('note').textContent=d.notef(m,r,s);
+  const h=q('c5t');h.textContent=d.c5tf(Yr);splitWords(h);last=-1;kick();
+  // подписи этапов — годы из вашего срока
+  const yw=n=>{if(lang==='en')return n===1?'year':'years';if(lang==='uz')return 'yil';const a=n%100,b=n%10;return a>10&&a<20?'лет':b===1?'год':b>1&&b<5?'года':'лет'};
+  document.querySelectorAll('#tline button').forEach((b,i)=>{const sm=b.querySelector('small');if(!i){sm.textContent=d.tl1y;return}const n=Math.max(1,Math.round(seg(+b.dataset.p,.08,.92)*Yr));sm.textContent=lang==='en'?`year ${n}`:`${n} ${yw(n)}`});
+}
+function syncTree(){
+  storyText();
+  TP.forEach(([t,n])=>{const r=$(t);r.value=Math.min(vals[n],+r.max);paintRange(r);$(t+'v').textContent=tpLabel[n](vals[n])});
+  if(window.tree3d&&window.FIN)window.tree3d.setParams(window.FIN.treeParams(vals.nS,vals.nM,Math.round(vals.nY),vals.nR));
+}
+let persistT=0;
+// изменения на этой странице видны и на основном сайте (тот же калькулятор)
+function persist(){clearTimeout(persistT);persistT=setTimeout(()=>{try{const st=readStore();st.v=Object.assign({},st.v||{},{s:vals.nS,m:vals.nM,y:Math.round(vals.nY),r:vals.nR});localStorage.setItem('kbs',JSON.stringify(st))}catch(e){}},300)}
+TP.forEach(([t,n])=>$(t).addEventListener('input',()=>{setPair(n,+$(t).value);calc();persist()}));
+$('cf').addEventListener('input',persist);
+$('tpReset').addEventListener('click',()=>{Object.keys(EX).forEach(k=>setPair(k,EX[k]));calc();persist()});
+addEventListener('tree3d:ready',()=>{syncTree();qLabel()});
+const tparams=$('tparams');
+
+/* ================= этапы роста ================= */
+const tl=[...document.querySelectorAll('#tline button')];
+tl.forEach(b=>b.addEventListener('click',()=>{
+  const p=+b.dataset.p,top=story.offsetTop+p*(story.offsetHeight-innerHeight);
+  scrollTo({top,behavior:reduce?'auto':'smooth'});
+}));
+function tlUpdate(p){let a=-1;tl.forEach((b,i)=>{if(p>=+b.dataset.p-.07)a=i});tl.forEach((b,i)=>{b.classList.toggle('on',i===a);b.classList.toggle('done',i<a);if(i===a)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
+
+/* ================= инструменты сцены ================= */
+const Q=['auto','high','low'];
+function qLabel(){const q=window.tree3d?window.tree3d.quality:'auto',d=T[lang];$('tQ').textContent=d['q'+q];$('tQ').setAttribute('aria-label',d.qA+': '+d['q'+q]);$('tQ').title=d.qA}
+$('tZin').addEventListener('click',()=>window.tree3d&&window.tree3d.zoomBy(.85));
+$('tZout').addEventListener('click',()=>window.tree3d&&window.tree3d.zoomBy(1.18));
+$('tRst').addEventListener('click',()=>window.tree3d&&window.tree3d.resetView());
+$('tQ').addEventListener('click',()=>{if(!window.tree3d)return;const q=Q[(Q.indexOf(window.tree3d.quality)+1)%Q.length];window.tree3d.setQuality(q);qLabel()});
 let calcRes=null;
 function calc(){
   const S=vals.nS,P=vals.nM,Yr=Math.round(vals.nY),A=vals.nR/100,n=Yr*12;
   const tot=fv(S,P,A,n),inv=S+P*n;
   $('oT').textContent=full(tot);$('oI').textContent=full(inv);$('oP').textContent=full(tot-inv);
-  calcRes={S,P,A,Yr};drawChart();
+  calcRes={S,P,A,Yr};drawChart();syncTree();
 }
 function nice(v){if(v<=0)return 1;const e=10**Math.floor(Math.log10(v)),f=v/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e}
 function drawChart(){

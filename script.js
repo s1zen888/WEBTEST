@@ -38,9 +38,16 @@ ru: {
   a_home: "На главную", a_nav: "Разделы сайта", a_lang: "Язык", a_theme: "Тема оформления", a_th_auto: "Как в системе", a_th_light: "Светлая тема", a_th_dark: "Тёмная тема",
   a_cur: "Валюта", a_rate: "Курс: сколько сумов стоит 1 доллар", a_chart: "График накоплений по годам. Стрелки влево и вправо — выбор года", a_search: "Поиск по глоссарию", a_down: "Листать вниз", a_top: "Наверх", a_close: "Закрыть",
   home_eyebrow: "Финансовая грамотность для молодых",
-  home_title: "Опора под ногами —<br>без жёсткой экономии и тревоги",
-  home_lead: "Платформа для студентов и молодых специалистов: простые расчёты, короткие уроки и честный разговор о деньгах. Не нужно отказываться от радостей жизни — достаточно иметь запас на непредвиденный случай.",
-  home_btn1: "Открыть калькуляторы", home_btn2: "Начать с урока", home_tree: "Дерево капитала · 3D", c1_tree: "Посмотреть, как растёт капитал, — 3D-дерево",
+  home_title: "Капитал<br>{без суеты}",
+  hc_aria: "Ваш расчёт накоплений", hc_k: (y, r) => `Через ${y} · ${r}% годовых`, hc_delta: x => `${x} — доход от процентов`, hc_edit: "Изменить расчёт", hc_own: "Ваши вложения", hc_int: "Проценты", hc_note: "Цифры из калькулятора ниже: меняйте их — карточка обновится.",
+  menu: "Меню", a_menu: "Открыть меню разделов и настроек",
+  a_ctabs: "Калькуляторы", ct_comp: "Сложный процент", ct_bud: "Бюджет", ct_gl: "Цель и кредит", st_time: "Влияние времени", st_real: "С учётом инфляции", st_total: y => `Итого через ${y}`,
+  st_cmp: "Сравните сценарии", st_cmp_h: "тот же взнос — другая ставка или старт позже", scn_you: "Ваш план", scn_low: r => `Ставка ${r}%`, scn_late: y => `Старт через ${y}`, scn_int: x => `+${x} процентов`, scn_lr: x => `−${x} из-за ставки`, scn_ld: x => `−${x} из-за ожидания`, scn_tag: "ваш",
+  tip_yr: y => y, tip_own: x => `вложено ${x}`, tip_real: x => `по ценам сегодня: ${x}`,
+  hs_free_v: "0 сум", hs_free: "бесплатно", hs_rate: r => `${r}% годовых`, hs_m: m => `+${m} / мес`, hs_x: (x, y) => `×${x} за ${y}`, hs_drag: "Потяните, чтобы повернуть дерево", hc_o: x => `Вложено ${x}`,
+  hs_calc: "калькулятора", hs_les: "уроков", hs_lang: "языка",
+  home_lead: "Посчитайте, как растут ваши деньги, — и посмотрите на это вживую в 3D. Без жёсткой экономии и тревоги.",
+  home_btn1: "Рассчитать свой капитал", home_btn2: "Начать с урока", home_tree: "Дерево капитала · 3D", c1_tree: "Посмотреть, как растёт капитал, — 3D-дерево",
   p1_t: "Подушка безопасности", p1_d: "Запас на 3–6 месяцев обязательных расходов спасает от паники, если пропал доход или случились внезапные траты.",
   p2_t: "Учёт без самокритики", p2_d: "Цифры нужны, чтобы видеть картину, а не чтобы себя ругать. Хватит пяти минут в неделю.",
   p3_t: "Сложный процент", p3_d: "Время работает на вас: если начать рано с небольших сумм, часто выйдет больше, чем если начать поздно с крупных.",
@@ -51,7 +58,8 @@ ru: {
   c1_title: "Сложный процент и накопления", c1_hint: "Например: откладывать 1 млн сум в месяц с первой зарплаты на вклад.",
   c1_s: "Стартовая сумма", c1_m: "Взнос каждый месяц", c1_y: "Срок", c1_r: "Доходность в год", c1_inf: "Инфляция в год",
   c1_out_t: "Итого", c1_out_o: "Ваши вложения", c1_out_i: "Доход от процентов",
-  c1_disc: "Проценты начисляются раз в месяц, налоги не учтены. Это учебный пример, а не обещание дохода.",
+  c1_disc: "Допущения: ставка постоянна весь срок, проценты начисляются и капитализируются раз в месяц, взнос — в конце месяца, налоги и комиссии не учтены. Это учебный пример, а не обещание дохода.",
+  goal_empty: "Укажите сумму цели, чтобы увидеть расчёт.",
   c1_huge: "Число получилось слишком большим — уменьшите срок или доходность.",
   c2_title: "Бюджет и подушка безопасности", c2_hint: "Например: стипендия и подработка или первая зарплата.",
   c2_inc: "Доход в месяц", c2_ess: "Обязательные траты (жильё, еда, проезд, связь)", c2_pct: "Откладывать на цели",
@@ -65,7 +73,7 @@ ru: {
   goal_done: "Цель уже достигнута: текущих накоплений с процентами хватит к сроку.",
   goal_msg: (p, n, t) => `Если откладывать <b>${p}</b> в месяц, через ${n} у вас будет <b>${t}</b>.`,
   goal_share: p => ` Это <b>${p}%</b> дохода из блока «Бюджет».`,
-  loan_hint: "Посчитайте платёж и переплату по кредиту или рассрочке. Долговая нагрузка считается от дохода из блока «Бюджет».",
+  loan_hint: "Посчитайте платёж и переплату по кредиту или рассрочке. Долговая нагрузка считается от дохода из блока «Бюджет». Платёж аннуитетный, ставка не меняется, комиссии и страховки не учтены.",
   l_s: "Сумма кредита", l_r: "Ставка в год",
   l_out_p: "Платёж в месяц", l_out_o: "Переплата", l_out_t: "Всего заплатите",
   loan_load: p => `Платёж — <b>${p}%</b> дохода.`,
@@ -92,6 +100,7 @@ ru: {
   q_rec: (t, tag, m) => `<b>С чего начать:</b> откройте урок «${t}» (${tag} · ${m} мин).`,
   q_go_lesson: "Открыть этот урок", q_again: "Пройти ещё раз",
   gloss_title: "Термины простыми словами", gloss_lead: "Коротко и без сложных слов.", gloss_ph: "Поиск, например: инфляция", gloss_empty: "Ничего не найдено. Попробуйте другое слово.",
+  gl_cat: { all: "Все", save: "Накопления", debt: "Кредиты и долги", grow: "Рост и инфляция", safe: "Безопасность и налоги" }, a_glcat: "Фильтр по теме",
   gloss_count: (a, b) => a === b ? `${b} терминов` : `Найдено: ${a} из ${b}`, gloss_new: "новое",
   team_eyebrow: "Команда проекта", team_title: "Создатели платформы",
   team_lead: "Люди, которые придумали, нарисовали, просчитали и собрали «Капитал Без Суеты».",
@@ -167,9 +176,16 @@ en: {
   a_home: "Back to top", a_nav: "Site sections", a_lang: "Language", a_theme: "Theme", a_th_auto: "Match system", a_th_light: "Light theme", a_th_dark: "Dark theme",
   a_cur: "Currency", a_rate: "Exchange rate: UZS per 1 US dollar", a_chart: "Savings chart by year. Use left and right arrows to pick a year", a_search: "Search the glossary", a_down: "Scroll down", a_top: "Back to top", a_close: "Close",
   home_eyebrow: "Financial literacy for young adults",
-  home_title: "Solid footing —<br>without extreme saving or stress",
-  home_lead: "A platform for students and young professionals: simple calculators, short lessons and an honest talk about money. You don't have to give up the fun things in life — you just need a safety cushion for the unexpected.",
-  home_btn1: "Open calculators", home_btn2: "Start with a lesson", home_tree: "Capital tree · 3D", c1_tree: "See how capital grows — 3D tree",
+  home_title: "Calm<br>{Capital}",
+  hc_aria: "Your savings estimate", hc_k: (y, r) => `In ${y} · ${r}% a year`, hc_delta: x => `${x} from interest`, hc_edit: "Change the numbers", hc_own: "Your deposits", hc_int: "Interest", hc_note: "Numbers come from the calculator below — change them and this card updates.",
+  menu: "Menu", a_menu: "Open sections and settings",
+  a_ctabs: "Calculators", ct_comp: "Compound interest", ct_bud: "Budget", ct_gl: "Goal & loan", st_time: "The power of time", st_real: "Adjusted for inflation", st_total: y => `Total in ${y}`,
+  st_cmp: "Compare scenarios", st_cmp_h: "same contribution — a lower rate or a later start", scn_you: "Your plan", scn_low: r => `${r}% rate`, scn_late: y => `Start ${y} later`, scn_int: x => `+${x} interest`, scn_lr: x => `−${x} from the lower rate`, scn_ld: x => `−${x} from waiting`, scn_tag: "yours",
+  tip_yr: y => y, tip_own: x => `deposited ${x}`, tip_real: x => `in today's prices: ${x}`,
+  hs_free_v: "Free", hs_free: "no sign-up", hs_rate: r => `${r}% a year`, hs_m: m => `+${m} / mo`, hs_x: (x, y) => `×${x} in ${y}`, hs_drag: "Drag to turn the tree", hc_o: x => `Deposited ${x}`,
+  hs_calc: "calculators", hs_les: "lessons", hs_lang: "languages",
+  home_lead: "See how your money grows — and watch it happen live in 3D. No extreme saving, no stress.",
+  home_btn1: "Calculate my capital", home_btn2: "Start with a lesson", home_tree: "Capital tree · 3D", c1_tree: "See how capital grows — 3D tree",
   p1_t: "Emergency Fund", p1_d: "Savings for 3–6 months of essential costs keep you calm if your income stops or a sudden expense hits.",
   p2_t: "Guilt-Free Tracking", p2_d: "Numbers are there to show you the picture, not to make you feel bad. Five minutes a week is enough.",
   p3_t: "Compound Interest", p3_d: "Time is on your side: starting early with small amounts often beats starting late with big ones.",
@@ -180,7 +196,8 @@ en: {
   c1_title: "Compound Interest & Savings", c1_hint: "Example: putting 1M UZS a month from your first paycheck into a deposit.",
   c1_s: "Starting amount", c1_m: "Monthly contribution", c1_y: "Period", c1_r: "Annual return", c1_inf: "Annual inflation",
   c1_out_t: "Total", c1_out_o: "Your contributions", c1_out_i: "Interest earned",
-  c1_disc: "Interest is added monthly; taxes are not included. This is a learning example, not a promise of returns.",
+  c1_disc: "Assumptions: the rate stays the same, interest is added and compounded monthly, contributions are made at the end of each month, taxes and fees are not included. This is a learning example, not a promise of returns.",
+  goal_empty: "Enter your goal amount to see the result.",
   c1_huge: "The number is too large — shorten the period or lower the return.",
   c2_title: "Budget & Emergency Fund", c2_hint: "Example: a stipend plus a side job, or your first salary.",
   c2_inc: "Monthly income", c2_ess: "Essential costs (housing, food, transport, phone)", c2_pct: "Save for goals",
@@ -194,7 +211,7 @@ en: {
   goal_done: "Goal already reached: your current savings plus interest will be enough in time.",
   goal_msg: (p, n, t) => `If you save <b>${p}</b> a month, in ${n} you will have <b>${t}</b>.`,
   goal_share: p => ` That is <b>${p}%</b> of the income in the Budget block.`,
-  loan_hint: "Work out the monthly payment and total interest on a loan or installment plan. Debt load is based on the income in the Budget block.",
+  loan_hint: "Work out the monthly payment and total interest on a loan or installment plan. Debt load is based on the income in the Budget block. Equal (annuity) payments, a fixed rate, no fees or insurance.",
   l_s: "Loan amount", l_r: "Annual rate",
   l_out_p: "Monthly payment", l_out_o: "Total interest", l_out_t: "Total you pay",
   loan_load: p => `The payment is <b>${p}%</b> of your income.`,
@@ -221,6 +238,7 @@ en: {
   q_rec: (t, tag, m) => `<b>Where to start:</b> open the lesson “${t}” (${tag} · ${m} min).`,
   q_go_lesson: "Open this lesson", q_again: "Take the quiz again",
   gloss_title: "Terms in plain words", gloss_lead: "Short and simple.", gloss_ph: "Search, e.g. inflation", gloss_empty: "Nothing found. Try another word.",
+  gl_cat: { all: "All", save: "Saving", debt: "Loans & debt", grow: "Growth & inflation", safe: "Safety & tax" }, a_glcat: "Filter by topic",
   gloss_count: (a, b) => a === b ? `${b} terms` : `Found ${a} of ${b}`, gloss_new: "new",
   team_eyebrow: "Project team", team_title: "Platform creators",
   team_lead: "The people who came up with, designed, calculated and built Calm Capital.",
@@ -296,9 +314,16 @@ uz: {
   a_home: "Bosh sahifa", a_nav: "Sayt bo‘limlari", a_lang: "Til", a_theme: "Mavzu", a_th_auto: "Tizimdagidek", a_th_light: "Yorug‘ mavzu", a_th_dark: "Qorong‘i mavzu",
   a_cur: "Valyuta", a_rate: "Kurs: 1 dollar necha so‘m", a_chart: "Yillar bo‘yicha jamg‘arma grafigi. Yilni tanlash uchun chap va o‘ng tugmalar", a_search: "Lug‘atdan qidirish", a_down: "Pastga", a_top: "Yuqoriga", a_close: "Yopish",
   home_eyebrow: "Yoshlar uchun moliyaviy savodxonlik",
-  home_title: "Mustahkam tayanch —<br>qattiq tejamkorlik va xavotirsiz",
-  home_lead: "Talabalar va yosh mutaxassislar uchun platforma: oddiy hisob-kitoblar, qisqa darslar va pul haqida ochiq suhbat. Hayot quvonchlaridan voz kechish shart emas — kutilmagan holatlar uchun zaxira bo‘lsa kifoya.",
-  home_btn1: "Kalkulyatorlarni ochish", home_btn2: "Darsdan boshlash", home_tree: "Kapital daraxti · 3D", c1_tree: "Kapital qanday o‘sishini ko‘ring — 3D daraxt",
+  home_title: "Shoshmasdan<br>{kapital}",
+  hc_aria: "Jamg‘armangiz hisobi", hc_k: (y, r) => `${y}dan keyin · yillik ${r}%`, hc_delta: x => `${x} — foizlardan daromad`, hc_edit: "Hisobni o‘zgartirish", hc_own: "Qo‘yganlaringiz", hc_int: "Foizlar", hc_note: "Raqamlar quyidagi kalkulyatordan olinadi — ularni o‘zgartirsangiz, karta yangilanadi.",
+  menu: "Menyu", a_menu: "Bo‘limlar va sozlamalar menyusini ochish",
+  a_ctabs: "Kalkulyatorlar", ct_comp: "Murakkab foiz", ct_bud: "Byudjet", ct_gl: "Maqsad va kredit", st_time: "Vaqtning kuchi", st_real: "Inflyatsiyani hisobga olib", st_total: y => `${y}dan keyin jami`,
+  st_cmp: "Ssenariylarni solishtiring", st_cmp_h: "badal o‘sha — stavka boshqa yoki kechroq boshlash", scn_you: "Sizning rejangiz", scn_low: r => `Stavka ${r}%`, scn_late: y => `${y} kechroq boshlash`, scn_int: x => `+${x} foiz`, scn_lr: x => `stavka tufayli −${x}`, scn_ld: x => `kutish tufayli −${x}`, scn_tag: "siz",
+  tip_yr: y => y, tip_own: x => `qo‘yildi ${x}`, tip_real: x => `bugungi narxlarda: ${x}`,
+  hs_free_v: "0 so‘m", hs_free: "bepul", hs_rate: r => `yillik ${r}%`, hs_m: m => `+${m} / oy`, hs_x: (x, y) => `${y}da ×${x}`, hs_drag: "Daraxtni aylantirish uchun torting", hc_o: x => `Qo‘yildi ${x}`,
+  hs_calc: "kalkulyator", hs_les: "dars", hs_lang: "til",
+  home_lead: "Pulingiz qanday o‘sishini hisoblang — va buni 3D’da jonli ko‘ring. Qattiq tejamkorlik va xavotirsiz.",
+  home_btn1: "Kapitalimni hisoblash", home_btn2: "Darsdan boshlash", home_tree: "Kapital daraxti · 3D", c1_tree: "Kapital qanday o‘sishini ko‘ring — 3D daraxt",
   p1_t: "Xavfsizlik yostiqchasi", p1_d: "3–6 oylik majburiy xarajatlarga yetadigan zaxira daromad to‘xtab qolganda yoki kutilmagan xarajat chiqqanda vahimadan saqlaydi.",
   p2_t: "O‘zini ayblamasdan hisob yuritish", p2_d: "Raqamlar o‘zingizni koyish uchun emas, vaziyatni ko‘rish uchun kerak. Haftasiga besh daqiqa yetarli.",
   p3_t: "Murakkab foiz", p3_d: "Vaqt siz tomonda: kichik summa bilan erta boshlash ko‘pincha katta summa bilan kech boshlashdan foydaliroq.",
@@ -309,7 +334,8 @@ uz: {
   c1_title: "Murakkab foiz va jamg‘arma", c1_hint: "Masalan: birinchi maoshdan har oy 1 mln so‘mni omonatga qo‘yish.",
   c1_s: "Boshlang‘ich summa", c1_m: "Har oylik badal", c1_y: "Muddat", c1_r: "Yillik daromadlilik", c1_inf: "Yillik inflyatsiya",
   c1_out_t: "Jami", c1_out_o: "O‘z mablag‘ingiz", c1_out_i: "Foizlardan daromad",
-  c1_disc: "Foizlar har oy qo‘shiladi, soliqlar hisobga olinmagan. Bu o‘quv misoli, daromad kafolati emas.",
+  c1_disc: "Taxminlar: stavka butun muddat o‘zgarmaydi, foizlar har oy qo‘shiladi va kapitallashtiriladi, badal oy oxirida qo‘yiladi, soliq va komissiyalar hisobga olinmagan. Bu o‘quv misoli, daromad kafolati emas.",
+  goal_empty: "Hisobni ko‘rish uchun maqsad summasini kiriting.",
   c1_huge: "Son juda katta chiqdi — muddat yoki daromadlilikni kamaytiring.",
   c2_title: "Byudjet va xavfsizlik yostiqchasi", c2_hint: "Masalan: stipendiya va qo‘shimcha ish yoki birinchi maosh.",
   c2_inc: "Oylik daromad", c2_ess: "Majburiy xarajatlar (uy-joy, ovqat, yo‘l, aloqa)", c2_pct: "Maqsadlar uchun ajratish",
@@ -323,7 +349,7 @@ uz: {
   goal_done: "Maqsadga erishilgan: hozirgi jamg‘arma foizlari bilan muddatga yetadi.",
   goal_msg: (p, n, t) => `Har oy <b>${p}</b> ajratsangiz, ${n}dan keyin sizda <b>${t}</b> bo‘ladi.`,
   goal_share: p => ` Bu «Byudjet» blokidagi daromadning <b>${p}%</b>i.`,
-  loan_hint: "Kredit yoki muddatli to‘lov bo‘yicha oylik to‘lov va ortiqcha to‘lovni hisoblang. Qarz yuki «Byudjet» blokidagi daromaddan hisoblanadi.",
+  loan_hint: "Kredit yoki muddatli to‘lov bo‘yicha oylik to‘lov va ortiqcha to‘lovni hisoblang. Qarz yuki «Byudjet» blokidagi daromaddan hisoblanadi. To‘lov annuitet, stavka o‘zgarmaydi, komissiya va sug‘urta hisobga olinmagan.",
   l_s: "Kredit summasi", l_r: "Yillik stavka",
   l_out_p: "Oylik to‘lov", l_out_o: "Ortiqcha to‘lov", l_out_t: "Jami to‘laysiz",
   loan_load: p => `To‘lov daromadingizning <b>${p}%</b>ini tashkil qiladi.`,
@@ -350,6 +376,7 @@ uz: {
   q_rec: (t, tag, m) => `<b>Nimadan boshlash kerak:</b> «${t}» darsini oching (${tag} · ${m} daq).`,
   q_go_lesson: "Darsni ochish", q_again: "Qayta topshirish",
   gloss_title: "Atamalar oddiy tilda", gloss_lead: "Qisqa va murakkab so‘zlarsiz.", gloss_ph: "Qidiruv, masalan: inflyatsiya", gloss_empty: "Hech narsa topilmadi. Boshqa so‘zni sinab ko‘ring.",
+  gl_cat: { all: "Hammasi", save: "Jamg‘arma", debt: "Kredit va qarz", grow: "O‘sish va inflyatsiya", safe: "Xavfsizlik va soliq" }, a_glcat: "Mavzu bo‘yicha filtr",
   gloss_count: (a, b) => a === b ? `${b} ta atama` : `${b} tadan ${a} tasi topildi`, gloss_new: "yangi",
   team_eyebrow: "Loyiha jamoasi", team_title: "Platforma yaratuvchilari",
   team_lead: "«Shoshmasdan Kapital»ni o‘ylab topgan, chizgan, hisoblagan va yaratgan insonlar.",
@@ -467,12 +494,13 @@ function put(el, to) {
 
 /* ===== Тема ===== */
 const THEMES = ["auto", "light", "dark"];
+const DEF_THEME = "dark"; // фирменная тёмная тема по умолчанию; «Авто» и «Светлая» — по выбору
 function isDark() { const t = root.getAttribute("data-theme"); return t === "dark" || (!t && mq("(prefers-color-scheme: dark)")); }
 function applyTheme(t) {
-  const th = THEMES.includes(t) ? t : "auto";
+  const th = THEMES.includes(t) ? t : DEF_THEME;
   if (th === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", th);
   $$("#theme button").forEach(b => { const on = b.dataset.t === th; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
-  $$('meta[name="theme-color"]').forEach(m => m.setAttribute("content", isDark() ? "#10161c" : "#F7F6F2"));
+  $$('meta[name="theme-color"]').forEach(m => m.setAttribute("content", isDark() ? "#06120F" : "#F7F6F2"));
   segThumb($("theme"));
 }
 function withVT(cls, fn, origin) {
@@ -492,7 +520,7 @@ function evOrigin(e, el) {
   const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 }
 $$("#theme button").forEach(b => b.addEventListener("click", e => {
-  const t = b.dataset.t; if ((store.theme || "auto") === t) return;
+  const t = b.dataset.t; if ((store.theme || DEF_THEME) === t) return;
   const before = isDark();
   store.theme = t; save();
   const apply = () => applyTheme(t);
@@ -500,7 +528,7 @@ $$("#theme button").forEach(b => b.addEventListener("click", e => {
   const willDark = t === "dark" || (t === "auto" && mq("(prefers-color-scheme: dark)"));
   if (willDark === before) apply(); else withVT("vt-theme", apply, evOrigin(e, b));
 }));
-if (window.matchMedia) { const m = matchMedia("(prefers-color-scheme: dark)"); const f = () => applyTheme(store.theme || "auto"); if (m.addEventListener) m.addEventListener("change", f); else if (m.addListener) m.addListener(f); }
+if (window.matchMedia) { const m = matchMedia("(prefers-color-scheme: dark)"); const f = () => applyTheme(store.theme || DEF_THEME); if (m.addEventListener) m.addEventListener("change", f); else if (m.addListener) m.addListener(f); }
 
 /* ===== Переключатели-«ползунки» в шапке ===== */
 function segThumb(seg) {
@@ -535,8 +563,13 @@ function splitHero() {
     if (li) h.appendChild(document.createElement("br"));
     // тире «приклеиваем» к предыдущему слову, чтобы оно не уезжало на отдельную строку
     const words = []; line.split(" ").forEach(w => { if (!w) return; if (/^[—–-]$/.test(w) && words.length) words[words.length - 1] += "\u00A0" + w; else words.push(w); });
+    let acc = false;
     words.forEach((w, wi) => {
-      const s = document.createElement("span"); s.className = "w"; s.style.setProperty("--i", i++);
+      const s = document.createElement("span");
+      if (w.charAt(0) === "{") { acc = true; w = w.slice(1); }
+      const endAcc = w.slice(-1) === "}"; if (endAcc) w = w.slice(0, -1);
+      s.className = "w" + (acc ? " acc" : ""); s.style.setProperty("--i", i++);
+      if (endAcc) acc = false;
       s.textContent = w; h.appendChild(s);
       if (wi < words.length - 1) h.appendChild(document.createTextNode(" "));
     });
@@ -567,7 +600,7 @@ Object.keys(FIELDS).forEach(k => { const sv = store.v && store.v[k]; V[k] = type
   Object.keys(FIELDS).forEach(k => { if (!q.has(k)) return; const x = parseFloat(q.get(k)); if (Number.isFinite(x)) V[k] = clampF(FIELDS[k], x); });
   const c = q.get("cur"); if (c === "USD" || c === "UZS") { cur = c; store.cur = c; }
   const r = parseInt(q.get("rate"), 10); if (r > 0 && r < 1e9) store.rate = String(r);
-  const tb = q.get("tab"); if (tb === "loan" || tb === "goal") store.tab = tb;
+  const tb = q.get("tab"); if (tb === "loan" || tb === "goal") { store.tab = tb; store.ctab = "gl"; }
   store.v = Object.assign({}, V);
   try { history.replaceState(null, "", location.pathname + (location.hash || "#calc")); } catch (e) {}
 })();
@@ -641,70 +674,119 @@ function bindFields() {
 
 /* ===== Калькулятор сложного процента ===== */
 let lastPts = [], selIdx = -1;
-function setChartTip(i) {
-  const p = lastPts[i]; if (!p) return;
-  $("chartTip").innerHTML = tr("chart_tip")(esc(yrStr(i + 1)), esc(fmt(p.tot)), esc(fmt(p.own)), esc(fmt(p.tot - p.own)));
-}
 function calc1() {
-  const s = V.s, m = V.m, y = V.y, r = V.r / 100 / 12, inf = V.inf / 100;
-  let b = s; const pts = [];
-  for (let i = 1; i <= y * 12; i++) { b = b * (1 + r) + m; if (i % 12 === 0) pts.push({ own: s + m * i, tot: b }); }
+  const y = V.y, R = FIN.compound(V.s, V.m, y, V.r, V.inf), pts = R.points, huge = !R.finite;
   lastPts = pts;
-  const L = pts[pts.length - 1], huge = !Number.isFinite(L.tot);
-  put("oT", L.tot); put("oO", L.own); put("oI", L.tot - L.own);
+  put("oT", R.total); put("oO", R.own); put("oI", R.interest);
+  $("oTk").textContent = tr("st_total")(yrStr(y));
+  const share = R.finite && R.total > 0 ? Math.max(0, Math.min(1, R.own / R.total)) : 1;
+  $("oSo").style.flexGrow = share.toFixed(4); $("oSi").style.flexGrow = (1 - share).toFixed(4);
+  scenariosRender();
   const rb = $("oReal");
-  if (inf > 0 && !huge) { rb.hidden = false; rb.innerHTML = tr("inf_msg")(esc(pctStr(V.inf)), esc(yrStr(y)), esc(fmt(L.tot / Math.pow(1 + inf, y)))); }
+  if (V.inf > 0 && !huge) { rb.hidden = false; rb.innerHTML = tr("inf_msg")(esc(pctStr(V.inf)), esc(yrStr(y)), esc(fmt(R.real))); }
   else rb.hidden = true;
   drawChart(pts, huge);
+  heroCard(R);
 }
+/* Карточка на главной: те же цифры, что в калькуляторе (никаких выдуманных данных) */
+function heroCard(R) {
+  const pts = R.points, n = pts.length;
+  $("hcK").textContent = tr("hc_k")(yrStr(V.y), pctStr(V.r));
+  $("hsR").textContent = tr("hs_rate")(pctStr(V.r));
+  $("hsM").textContent = tr("hs_m")(fmt(V.m));
+  if (!R.finite) { $("hcT").textContent = "∞"; $("hcI").textContent = ""; $("hcO").textContent = tr("c1_huge"); $("hcBars").textContent = ""; $("hsX").textContent = "×∞"; return; }
+  put("hcT", R.total);
+  $("hcO").textContent = tr("hc_o")(fmt(R.own));
+  $("hcI").textContent = "+" + fmt(R.interest);
+  $("hsX").textContent = tr("hs_x")(R.own > 0 ? nf(R.total / R.own, 1) : "—", yrStr(V.y));
+  // не больше 12 столбцов: при длинном сроке берём равномерную выборку лет
+  const step = Math.max(1, Math.ceil(n / 12)), idx = [];
+  for (let i = n - 1; i >= 0; i -= step) idx.unshift(i);
+  const max = Math.max(pts[n - 1].tot, 1);
+  $("hcBars").innerHTML = idx.map((i, k) => `<i style="--h:${Math.max(3, pts[i].tot / max * 100).toFixed(1)}%;--k:${k}"></i>`).join("");
+  // дерево на главной повторяет расчёт (во время заставки — пример из заставки, без подмены)
+  if (window.tree3d && !root.classList.contains("intro")) window.tree3d.setParams(FIN.treeParams(V.s, V.m, V.y, V.r));
+}
+/* График «Влияние времени»: вложения (снизу), доход от процентов (сверху), пунктир — с учётом инфляции */
+let chartGeo = null;
 function drawChart(pts, huge) {
   const svg = $("chart");
-  if (huge) { svg.innerHTML = ""; $("chartTip").textContent = tr("c1_huge"); return; }
-  const cw = Math.round(svg.getBoundingClientRect().width) || 640, W = Math.max(280, Math.min(720, cw)), H = W < 480 ? 210 : 250;
+  if (huge) { svg.innerHTML = ""; chartGeo = null; $("chartTip").textContent = tr("c1_huge"); $("chartTip").classList.add("on", "static"); return; }
+  $("chartTip").classList.remove("static");
+  const cw = Math.round(svg.getBoundingClientRect().width) || 640, W = Math.max(280, Math.min(820, cw)), H = W < 480 ? 220 : 270;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const px = W < 480 ? 54 : 62, pb = 26, pt = 14, L = pts[pts.length - 1], max = Math.max(L.tot, L.own, 1), n = pts.length, bw = (W - px - 8) / n, ch = H - pb - pt;
-  let g = "";
-  for (let k = 0; k <= 3; k++) { const yy = pt + ch * (1 - k / 3); g += `<line class="grid-l" x1="${px}" x2="${W - 4}" y1="${yy}" y2="${yy}"/><text x="${px - 8}" y="${yy + 4}" text-anchor="end">${esc(fmtAxis(max * k / 3))}</text>`; }
-  const every = n <= (W < 480 ? 10 : 15) ? 1 : n <= 40 ? 5 : 10;
-  pts.forEach((p, i) => {
-    const own = Math.max(0, p.own), intr = Math.max(0, p.tot - p.own);
-    const h1 = ch * own / max, h2 = ch * intr / max, x = px + i * bw + bw * .12, w = Math.max(1, bw * .76), yb = H - pb;
-    g += `<g class="bar-col" data-idx="${i}" style="--i:${i}"><g class="bb"><rect x="${x.toFixed(2)}" y="${(yb - h1).toFixed(2)}" width="${w.toFixed(2)}" height="${h1.toFixed(2)}" fill="var(--em)" rx="2"/><rect x="${x.toFixed(2)}" y="${(yb - h1 - h2).toFixed(2)}" width="${w.toFixed(2)}" height="${h2.toFixed(2)}" fill="var(--am)" rx="2"/></g><rect x="${(px + i * bw).toFixed(2)}" y="${pt}" width="${bw.toFixed(2)}" height="${ch}" fill="transparent"/></g>`;
-    if (i === 0 || (i + 1) % every === 0) g += `<text x="${(x + w / 2).toFixed(2)}" y="${H - 8}" text-anchor="middle">${i + 1}</text>`;
-  });
+  const px = W < 480 ? 50 : 60, pr = 12, pb = 28, pt = 14, n = pts.length, ch = H - pb - pt, cwid = W - px - pr;
+  const inf = V.inf / 100, all = [{ year: 0, own: V.s, tot: V.s }].concat(pts);
+  const max = Math.max(all[all.length - 1].tot, all[all.length - 1].own, 1);
+  const X = i => px + cwid * i / n, Y = v => pt + ch * (1 - Math.max(0, v) / max);
+  let g = `<defs><linearGradient id="cgAm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--am);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--am);stop-opacity:.04"/></linearGradient><linearGradient id="cgEm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--em);stop-opacity:.6"/><stop offset="1" style="stop-color:var(--em);stop-opacity:.05"/></linearGradient></defs>`;
+  for (let k = 0; k <= 3; k++) { const yy = pt + ch * (1 - k / 3); g += `<line class="grid-l" x1="${px}" x2="${W - pr}" y1="${yy}" y2="${yy}"/><text x="${px - 8}" y="${yy + 4}" text-anchor="end">${esc(fmtAxis(max * k / 3))}</text>`; }
+  const line = key => all.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(p[key]).toFixed(1)}`).join("");
+  const tot = line("tot"), own = line("own"), base = `L${X(n).toFixed(1)} ${Y(0).toFixed(1)}L${X(0).toFixed(1)} ${Y(0).toFixed(1)}Z`;
+  const ownBack = all.slice().reverse().map((p, j) => `L${X(n - j).toFixed(1)} ${Y(p.own).toFixed(1)}`).join("");
+  g += `<path class="ar ar-i" d="${tot}${ownBack}Z" fill="url(#cgAm)"/><path class="ar ar-o" d="${own}${base}" fill="url(#cgEm)"/>`;
+  g += `<path class="ln ln-i" d="${tot}"/><path class="ln ln-o" d="${own}"/>`;
+  if (inf > 0) g += `<path class="ln ln-r" d="${all.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(p.tot / Math.pow(1 + inf, p.year)).toFixed(1)}`).join("")}"/>`;
+  const every = n <= (W < 480 ? 8 : 12) ? 1 : n <= 40 ? 5 : 10;
+  for (let i = 0; i <= n; i++) if (i === 0 || i === n || i % every === 0) g += `<text x="${X(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === 0 ? "start" : i === n ? "end" : "middle"}">${i}</text>`;
+  g += `<g class="cross" id="cross"><line id="crossL" y1="${pt}" y2="${H - pb}"/><circle id="crossD" r="5.5"/></g><rect class="hit" x="${px}" y="${pt}" width="${cwid}" height="${ch}" fill="transparent"/>`;
   svg.innerHTML = g;
+  $$(".lg-real-w").forEach(e => { e.hidden = !(inf > 0); });
+  chartGeo = { X, Y, W, n, px, cwid };
   if (selIdx >= n) selIdx = -1;
   markBar(selIdx);
 }
 function markBar(i) {
-  const svg = $("chart");
-  $$(".bar-col.act", svg).forEach(e => e.classList.remove("act"));
-  svg.classList.toggle("sel", i >= 0);
-  if (i >= 0) { const el = svg.querySelector(`.bar-col[data-idx="${i}"]`); if (el) el.classList.add("act"); }
-  setChartTip(i >= 0 ? i : lastPts.length - 1);
+  const tip = $("chartTip"), svg = $("chart"), k = i >= 0 ? i : lastPts.length - 1, p = lastPts[k];
+  if (!chartGeo || !p) return;
+  const x = chartGeo.X(k + 1), y = chartGeo.Y(p.tot), cr = $("cross");
+  $("crossL").setAttribute("x1", x); $("crossL").setAttribute("x2", x);
+  $("crossD").setAttribute("cx", x); $("crossD").setAttribute("cy", y);
+  cr.classList.toggle("on", i >= 0 || svg.matches(":hover"));
+  const inf = V.inf / 100;
+  tip.innerHTML = `<span class="k">${esc(yrStr(k + 1))}</span><b>${esc(fmt(p.tot))}</b><span>${esc(tr("tip_own")(fmt(p.own)))}</span>${inf > 0 ? `<span>${esc(tr("tip_real")(fmt(p.tot / Math.pow(1 + inf, k + 1))))}</span>` : ""}`;
+  const bw = svg.getBoundingClientRect().width || chartGeo.W, sx = bw / chartGeo.W;
+  const left = Math.max(4, Math.min(bw - 170, x * sx + 14 - (x > chartGeo.W * .62 ? 190 : 0)));
+  tip.style.transform = `translate(${left.toFixed(0)}px, ${Math.max(0, y * sx - 70).toFixed(0)}px)`;
+  tip.classList.toggle("on", cr.classList.contains("on"));
 }
+function setChartTip(i) { markBar(i); }
 (function bindChart() {
   const svg = $("chart");
-  const idxOf = e => { const g = e.target.closest && e.target.closest(".bar-col"); return g ? +g.dataset.idx : -1; };
-  svg.addEventListener("mouseover", e => { const i = idxOf(e); if (i >= 0) setChartTip(i); });
-  svg.addEventListener("mouseleave", () => markBar(selIdx));
-  svg.addEventListener("click", e => { const i = idxOf(e); if (i >= 0) { selIdx = selIdx === i ? -1 : i; markBar(selIdx); } });
+  const idxAt = e => { if (!chartGeo) return -1; const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * chartGeo.W / r.width; return Math.max(0, Math.min(chartGeo.n - 1, Math.round((x - chartGeo.px) / chartGeo.cwid * chartGeo.n) - 1)); };
+  svg.addEventListener("pointermove", e => { if (selIdx < 0) { const i = idxAt(e); $("cross").classList.add("on"); markBar(i); $("cross").classList.add("on"); $("chartTip").classList.add("on"); } });
+  svg.addEventListener("pointerleave", () => { $("cross").classList.toggle("on", selIdx >= 0); markBar(selIdx); });
+  svg.addEventListener("click", e => { const i = idxAt(e); selIdx = selIdx === i ? -1 : i; markBar(selIdx >= 0 ? selIdx : i); });
   svg.addEventListener("keydown", e => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Home" && e.key !== "End") return;
     e.preventDefault(); const n = lastPts.length; let i = selIdx < 0 ? n - 1 : selIdx;
     i = e.key === "Home" ? 0 : e.key === "End" ? n - 1 : Math.min(n - 1, Math.max(0, i + (e.key === "ArrowRight" ? 1 : -1)));
     selIdx = i; markBar(i);
   });
+  svg.addEventListener("blur", () => { if (selIdx >= 0) { selIdx = -1; markBar(-1); } });
 })();
+/* Сравнение сценариев: ставка ниже на 6 п. п. и старт на 3 года позже — те же формулы finance.js */
+function scenariosRender() {
+  const box = $("scn"), S = FIN.scenarios(V.s, V.m, V.y, V.r), b = S.base;
+  if (!b.finite) { box.innerHTML = ""; return; }
+  const rows = [];
+  if (V.r > 0) rows.push({ n: tr("scn_low")(pctStr(S.low.rate)), v: S.low.total, d: tr("scn_lr")(fmt(b.total - S.low.total)) });
+  rows.push({ n: tr("scn_you") + " · " + pctStr(V.r) + "%", v: b.total, d: tr("scn_int")(fmt(b.interest)), on: true });
+  if (S.late) rows.push({ n: tr("scn_late")(yrStr(S.late.delay)), v: S.late.total, d: tr("scn_ld")(fmt(b.total - S.late.total)) });
+  const max = Math.max(...rows.map(r => r.v), 1);
+  box.innerHTML = rows.map(r => `<div class="scn-i${r.on ? " on" : ""}">${r.on ? `<span class="tag">${esc(tr("scn_tag"))}</span>` : ""}<span class="k">${esc(r.n)}</span><b>${esc(fmt(r.v))}</b><span class="d">${esc(r.d)}</span><span class="scn-bar"><i style="width:${(r.v / max * 100).toFixed(1)}%"></i></span></div>`).join("");
+}
 function growChart() { const c = $("chart"); if (RM) return; c.classList.add("grow"); setTimeout(() => c.classList.remove("grow"), 1600); }
 
 /* ===== Бюджет ===== */
 function calc2() {
-  const inc = V.inc, ess = V.ess, p = V.pct / 100, goal = inc * p, free = inc - ess - goal;
-  put("bE", ess); put("bG", goal); put("bF", Math.max(free, 0));
+  const B = FIN.budget(V.inc, V.ess, V.pct), inc = B.income, ess = B.essentials, goal = B.goal, free = B.free;
+  // при дефиците показываем отрицательное «Свободное», а не 0 — чтобы не скрывать проблему
+  put("bE", ess); put("bG", goal); put("bF", free);
+  $("bF").classList.toggle("neg", free < 0);
   const sh = x => inc > 0 ? Math.max(0, Math.min(100, x / inc * 100)) + "%" : "0%";
   $("a1").style.width = sh(ess); $("a2").style.width = sh(Math.min(goal, Math.max(inc - ess, 0))); $("a3").style.width = sh(Math.max(free, 0));
-  [3, 6].forEach(k => { const t = ess * k; put("c" + k, t); $("t" + k).textContent = goal > 0 ? tr("save_in")(Math.ceil(t / goal)) : tr("save_need"); });
+  [[3, B.cushion3], [6, B.cushion6]].forEach(([k, c]) => { put("c" + k, c.target); $("t" + k).textContent = c.months != null ? tr("save_in")(c.months) : tr("save_need"); });
   const n = $("bn"), cls = inc <= 0 ? "" : free < 0 ? "warn" : ess / inc > .6 ? "" : free / inc < .15 ? "" : "ok";
   const txt = inc <= 0 ? tr("b_noinc") : free < 0 ? tr("b_warn") : ess / inc > .6 ? tr("b_high") : free / inc < .15 ? tr("b_low_free") : tr("b_good");
   setNote(n, txt, cls, false);
@@ -720,13 +802,10 @@ function setNote(el, content, cls, html) {
 
 /* ===== Цель ===== */
 function calcGoal() {
-  const T = V.gT, n = V.gN, P = V.gS, i = V.gR / 100 / 12, g = i > 0 ? Math.pow(1 + i, n) : 1, fvP = P * g;
-  let pmt = 0;
-  if (fvP < T) pmt = i > 0 ? (T - fvP) * i / (g - 1) : (T - P) / n;
-  if (!Number.isFinite(pmt)) pmt = 0;
-  const own = P + pmt * n, fin = pmt > 0 ? T : fvP;
-  put("gP", pmt); put("gO", own); put("gI", Math.max(0, fin - own));
-  if (pmt <= 0) setNote($("gNote"), tr("goal_done"), "ok", false);
+  const G = FIN.goal(V.gT, V.gN, V.gS, V.gR), n = V.gN, T = V.gT, pmt = G.pmt;
+  put("gP", pmt); put("gO", G.own); put("gI", G.interest);
+  if (G.status === "empty") setNote($("gNote"), tr("goal_empty"), "", false);
+  else if (G.status === "done") setNote($("gNote"), tr("goal_done"), "ok", false);
   else {
     let t = tr("goal_msg")(esc(fmt(pmt)), esc(moStr(n)), esc(fmt(T)));
     if (V.inc > 0) t += tr("goal_share")(esc(pctStr(pmt / V.inc * 100)));
@@ -736,14 +815,11 @@ function calcGoal() {
 
 /* ===== Кредит ===== */
 function calcLoan() {
-  const S = V.lS, n = V.lN, i = V.lR / 100 / 12;
-  let A = i > 0 ? S * i / (1 - Math.pow(1 + i, -n)) : S / n;
-  if (!Number.isFinite(A)) A = 0;
-  const total = A * n, over = Math.max(0, total - S);
-  put("lP", A); put("lO", over); put("lT", total);
+  const S = V.lS, Lr = FIN.loan(S, V.lR, V.lN), A = Lr.pmt;
+  put("lP", A); put("lO", Lr.over); put("lT", Lr.total);
   const bar = $("lBar");
   if (V.inc > 0 && S > 0) {
-    const p = A / V.inc * 100, lvl = p <= 20 ? "" : p <= 30 ? "mid" : "bad";
+    const D = FIN.debtLoad(A, V.inc), p = D.pct, lvl = D.level === "ok" ? "" : D.level;
     bar.style.width = Math.min(100, p / 50 * 100) + "%"; bar.className = lvl;
     let t = tr("loan_load")(esc(pctStr(p))) + (lvl === "" ? tr("loan_ok") : lvl === "mid" ? tr("loan_mid") : tr("loan_bad"));
     if (V.lR === 0) t += tr("loan_zero");
@@ -753,6 +829,24 @@ function calcLoan() {
     setNote($("lNote"), tr("loan_noinc"), "", false);
   }
 }
+
+/* Вкладки калькуляторов */
+const CT = { comp: "cpComp", bud: "budgetCard", gl: "glCard" };
+function setCTab(t, focus) {
+  if (!CT[t]) t = "comp";
+  Object.keys(CT).forEach(k => { $(CT[k]).hidden = k !== t; });
+  $$("#calcTabs button").forEach(b => { const on = b.dataset.ct === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+  store.ctab = t; save();
+  segThumb($("calcTabs"));
+  if (t === "comp") { calc1(); growChart(); } else if (t === "gl") segThumb($("c3tabs"));
+}
+$$("#calcTabs button").forEach((b, i, all) => {
+  b.addEventListener("click", () => setCTab(b.dataset.ct));
+  b.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault(); const j = (i + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length; setCTab(all[j].dataset.ct, true);
+  });
+});
 
 /* Вкладки «Цель / Кредит» */
 function setTab(t) {
@@ -1164,13 +1258,22 @@ function hl(text, q) {
   return out + esc(text.slice(i));
 }
 let glList = [], openGl = -1;
+/* Темы терминов (по номеру в GLOSS_DATA — порядок одинаков во всех языках) */
+const GLOSS_CAT = ["grow", "grow", "save", "grow", "debt", "debt", "save", "save", "debt", "save", "save", "grow", "debt", "debt", "debt", "safe", "safe", "safe"];
+const GL_CATS = ["all", "save", "debt", "grow", "safe"];
+let glCat = "all";
+function glChips() {
+  const box = $("glCats"); if (!box) return;
+  box.innerHTML = GL_CATS.map(c => `<button type="button" aria-pressed="${c === glCat}" data-c="${c}">${esc(tr("gl_cat")[c])}</button>`).join("");
+  $$("button", box).forEach(b => b.addEventListener("click", () => { glCat = b.dataset.c; glChips(); gloss(); }));
+}
 function gloss() {
   const q = $("gs").value.trim().toLowerCase(), list = GLOSS_DATA[lang];
   const items = list.map((g, i) => ({ i, t: g[0], d: moneyPlain(g[1]), n: i >= GLOSS_NEW_FROM }));
-  const f = items.filter(g => (g.t + " " + g.d).toLowerCase().includes(q));
+  const f = items.filter(g => (glCat === "all" || GLOSS_CAT[g.i] === glCat) && (g.t + " " + g.d).toLowerCase().includes(q));
   glList = f.map(g => g.i);
-  $("gl").innerHTML = f.length ? f.map(g => `<button type="button" class="card gl-card" data-i="${g.i}"><h3>${hl(g.t, q)}${g.n ? `<span class="new">${esc(tr("gloss_new"))}</span>` : ""}</h3>${q && !g.t.toLowerCase().includes(q) ? `<span class="gl-match">${esc(tr("gloss_in_def"))}</span>` : ""}<span class="gl-hint">${esc(tr("gloss_tap"))}<svg class="ic"><use href="#i-up"/></svg></span></button>`).join("") : `<p class="hint">${esc(tr("gloss_empty"))}</p>`;
-  $$("#gl .gl-card").forEach(b => b.addEventListener("click", () => openGloss(+b.dataset.i)));
+  $("glGrid").innerHTML = f.length ? f.map(g => `<button type="button" class="card gl-card" data-i="${g.i}"><h3>${hl(g.t, q)}${g.n ? `<span class="new">${esc(tr("gloss_new"))}</span>` : ""}</h3>${q && !g.t.toLowerCase().includes(q) ? `<span class="gl-match">${esc(tr("gloss_in_def"))}</span>` : ""}<span class="gl-hint">${esc(tr("gloss_tap"))}<svg class="ic"><use href="#i-up"/></svg></span></button>`).join("") : `<p class="hint">${esc(tr("gloss_empty"))}</p>`;
+  $$("#glGrid .gl-card").forEach(b => b.addEventListener("click", () => openGloss(+b.dataset.i)));
   $("gCount").textContent = tr("gloss_count")(f.length, list.length);
 }
 function openGloss(i, swap) {
@@ -1300,7 +1403,8 @@ function goTo(id, smooth) {
   const el = $(id); if (!el) return;
   const head = el.querySelector(".sec-head") || el;
   const y = id === "home" ? 0 : Math.max(0, head.getBoundingClientRect().top + window.pageYOffset - hh() - 18);
-  try { window.scrollTo({ top: y, behavior: smooth && !RM ? "smooth" : "auto" }); } catch (e) { window.scrollTo(0, y); }
+  if (window.kbsScrollTo) window.kbsScrollTo(y, smooth && !RM); // плавная прокрутка Lenis (motion.js)
+  else try { window.scrollTo({ top: y, behavior: smooth && !RM ? "smooth" : "auto" }); } catch (e) { window.scrollTo(0, y); }
   setHash(id); replayHead(id);
 }
 function replayHead(id) {
@@ -1321,6 +1425,7 @@ function moveInd() {
 const decs = $$(".dec");
 let scRaf = 0;
 function onScroll() {
+  if (!RM && scrollY < innerHeight * 1.2) { const hs = $("heroStage"); if (hs) hs.style.setProperty("--par", (scrollY * -0.12).toFixed(1) + "px"); }
   scRaf = 0;
   const y = window.pageYOffset, dh = document.documentElement.scrollHeight - innerHeight;
   $("prog").style.transform = `scaleX(${dh > 0 ? Math.min(1, y / dh) : 0})`;
@@ -1343,7 +1448,30 @@ let rzT = 0;
 let lastW = innerWidth;
 window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { root.style.setProperty("--hh", hh() + "px"); moveInd(); allSegs(); onScroll(); if (innerWidth !== lastW) { lastW = innerWidth; calc1(); } buildVine(); }, 120); }, { passive: true });
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (SECS.includes(h)) goTo(h, true); });
-$$("#nav button").forEach(b => b.addEventListener("click", () => { userScrolled = true; goTo(b.dataset.v, true); }));
+$$("#nav button").forEach(b => b.addEventListener("click", () => { userScrolled = true; menu(false); goTo(b.dataset.v, true); }));
+
+/* ===== Мобильное меню ===== */
+const bar = document.querySelector("#hdr .bar"), menuBtn = $("menuBtn");
+function menu(open) {
+  if (!bar.classList.contains("open") && !open) return;
+  bar.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) { allSegs(); const b = $$("#nav button.on")[0] || $$("#nav button")[0]; if (b) b.focus({ preventScroll: true }); }
+}
+menuBtn.addEventListener("click", () => menu(!bar.classList.contains("open")));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && bar.classList.contains("open")) { menu(false); menuBtn.focus(); } });
+document.addEventListener("click", e => { if (bar.classList.contains("open") && !bar.contains(e.target)) menu(false); });
+addEventListener("resize", () => { if (innerWidth > 900) menu(false); }, { passive: true });
+
+/* ===== «Магнитные» кнопки и параллакс первого экрана (только мышь, без reduced-motion) ===== */
+if (FINE && !RM) {
+  $$(".mag").forEach(el => {
+    el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); el.style.translate = `${((e.clientX - r.left) / r.width - .5) * 10}px ${((e.clientY - r.top) / r.height - .5) * 8}px`; });
+    el.addEventListener("pointerleave", () => { el.style.translate = ""; });
+  });
+  const hs = $("heroStage");
+  if (hs) $("home").addEventListener("pointermove", e => { hs.style.setProperty("--mx2", (e.clientX / innerWidth - .5).toFixed(3)); hs.style.setProperty("--my2", (e.clientY / innerHeight - .5).toFixed(3)); }, { passive: true });
+}
 $$("[data-go]").forEach(b => b.addEventListener("click", () => { userScrolled = true; goTo(b.dataset.go, true); }));
 $("logoBtn").addEventListener("click", () => goTo("home", true));
 $("toTop").addEventListener("click", () => goTo("home", true));
@@ -1440,6 +1568,7 @@ function openLessonAt(i) { goTo("learn", true); setTimeout(() => openL(i), RM ? 
 function runTool(tool) {
   if (tool === "quiz") { goTo("quiz", true); return; }
   if (tool === "loan" || tool === "goal") setTab(tool);
+  setCTab(tool === "budget" ? "bud" : "gl");
   goTo("calc", true);
   setTimeout(() => flashEl($(tool === "budget" ? "budgetCard" : "glCard")), RM ? 0 : 700);
 }
@@ -1462,7 +1591,14 @@ function startRender() {
 
 /* ===== Приложение (PWA) ===== */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-  window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+  window.addEventListener("load", () => {
+    // updateViaCache: "none" — браузер всегда проверяет свежий sw.js, а не копию из кэша
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
+  });
+  // Новая версия сайта установилась — один раз перезагружаем страницу, чтобы сразу показать обновление
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
 }
 /* Кнопка «Установить приложение» на главной: видна всегда (кроме уже установленного приложения).
    Если браузер умеет ставить в один клик — открывается системное окно, иначе — подсказка для этого браузера. */
@@ -1547,7 +1683,8 @@ function openSources() {
   setTimeout(() => {
     const d = $("sources"); d.open = true;
     const y = d.getBoundingClientRect().top + window.pageYOffset - hh() - 16;
-    try { window.scrollTo({ top: y, behavior: RM ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, y); }
+    if (window.kbsScrollTo) window.kbsScrollTo(y, !RM);
+    else try { window.scrollTo({ top: y, behavior: RM ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, y); }
     flashEl(d);
   }, RM ? 0 : 240);
 }
@@ -1555,16 +1692,12 @@ function openSources() {
 /* ===== «Мой финансовый план»: сводка на одной странице, сохраняется в PDF через печать ===== */
 function planHTML() {
   const e = x => esc(x), f = x => esc(fmt(x));
-  const inc = V.inc, ess = V.ess, goal = inc * V.pct / 100, free = inc - ess - goal;
-  // накопления
-  const r = V.r / 100 / 12; let b = V.s; for (let i = 0; i < V.y * 12; i++) b = b * (1 + r) + V.m;
-  const real = V.inf > 0 ? b / Math.pow(1 + V.inf / 100, V.y) : null;
-  // цель
-  const gi = V.gR / 100 / 12, gg = gi > 0 ? Math.pow(1 + gi, V.gN) : 1, fvP = V.gS * gg;
-  let gp = 0; if (fvP < V.gT) gp = gi > 0 ? (V.gT - fvP) * gi / (gg - 1) : (V.gT - V.gS) / V.gN; if (!Number.isFinite(gp)) gp = 0;
-  // кредит
-  const li = V.lR / 100 / 12; let lp = li > 0 ? V.lS * li / (1 - Math.pow(1 + li, -V.lN)) : V.lS / V.lN; if (!Number.isFinite(lp)) lp = 0;
-  const load = inc > 0 ? lp / inc * 100 : null;
+  // все расчёты — из finance.js, те же, что в калькуляторах
+  const B = FIN.budget(V.inc, V.ess, V.pct), inc = B.income, ess = B.essentials, goal = B.goal, free = B.free;
+  const C = FIN.compound(V.s, V.m, V.y, V.r, V.inf), b = C.total, real = V.inf > 0 && C.finite ? C.real : null;
+  const G = FIN.goal(V.gT, V.gN, V.gS, V.gR), gp = G.pmt;
+  const LN = FIN.loan(V.lS, V.lR, V.lN), lp = LN.pmt;
+  const load = inc > 0 ? FIN.debtLoad(lp, inc).pct : null;
   // рекомендации (до трёх)
   const recs = [];
   if (inc > 0 && free < 0) recs.push(tr("rec_over")); else if (inc > 0 && ess / inc > .6) recs.push(tr("rec_ess"));
@@ -1578,11 +1711,11 @@ function planHTML() {
   return `<div class="plan">
     <div class="pl-head"><svg class="pl-logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7"/><path d="M9 11v12h14"/><path d="M13 19l4-4 3 3 4-5"/></svg><div><h2>${e(tr("plan_title"))}</h2><p class="hint">${e(tr("plan_date")(date))}</p></div></div>
     <div class="pl-grid">
-      <section><h3>${e(tr("plan_s_budget"))}</h3>${row(tr("plan_income"), f(inc))}${row(tr("plan_ess"), f(ess) + pct(ess))}${row(tr("plan_goals"), f(goal) + pct(goal))}${row(tr("plan_free"), f(Math.max(free, 0)) + pct(Math.max(free, 0)), free < 0 ? "bad" : "")}</section>
-      <section><h3>${e(tr("plan_s_cushion"))}</h3>${row(tr("plan_c3"), f(ess * 3))}${row(tr("plan_c6"), f(ess * 6))}<p class="pl-sub">${e(goal > 0 ? tr("plan_c_time")(Math.ceil(ess * 3 / goal)) : tr("plan_c_none"))}</p></section>
+      <section><h3>${e(tr("plan_s_budget"))}</h3>${row(tr("plan_income"), f(inc))}${row(tr("plan_ess"), f(ess) + pct(ess))}${row(tr("plan_goals"), f(goal) + pct(goal))}${row(tr("plan_free"), f(free) + pct(free), free < 0 ? "bad" : "")}</section>
+      <section><h3>${e(tr("plan_s_cushion"))}</h3>${row(tr("plan_c3"), f(B.cushion3.target))}${row(tr("plan_c6"), f(B.cushion6.target))}<p class="pl-sub">${e(B.cushion3.months != null ? tr("plan_c_time")(B.cushion3.months) : tr("plan_c_none"))}</p></section>
       <section><h3>${e(tr("plan_s_save"))}</h3><p class="pl-sub">${e(tr("plan_save_line")(fmt(V.m), yrStr(V.y), pctStr(V.r)))}</p>${row(tr("plan_total"), f(b), "hl")}${real !== null ? row(tr("plan_real"), f(real)) : ""}</section>
-      <section><h3>${e(tr("plan_s_goal"))}</h3><p class="pl-sub">${e(tr("plan_goal_line")(fmt(V.gT), moStr(V.gN)))}</p>${gp > 0 ? row(tr("plan_goal_pm"), f(gp), "hl") + (inc > 0 ? `<p class="pl-sub">${tr("goal_share")(e(pctStr(gp / inc * 100)))}</p>` : "") : `<p class="pl-sub">${e(tr("plan_goal_done"))}</p>`}</section>
-      ${V.lS > 0 ? `<section><h3>${e(tr("plan_s_loan"))}</h3><p class="pl-sub">${e(tr("plan_loan_line")(fmt(V.lS), pctStr(V.lR), moStr(V.lN)))}</p>${row(tr("plan_pay"), f(lp), "hl")}${row(tr("plan_over"), f(Math.max(0, lp * V.lN - V.lS)))}${load !== null ? row(tr("plan_load"), e(pctStr(load)) + "%", load > 30 ? "bad" : "") : ""}</section>` : ""}
+      <section><h3>${e(tr("plan_s_goal"))}</h3><p class="pl-sub">${e(tr("plan_goal_line")(fmt(V.gT), moStr(V.gN)))}</p>${gp > 0 ? row(tr("plan_goal_pm"), f(gp), "hl") + (inc > 0 ? `<p class="pl-sub">${tr("goal_share")(e(pctStr(gp / inc * 100)))}</p>` : "") : `<p class="pl-sub">${e(G.status === "empty" ? tr("goal_empty") : tr("plan_goal_done"))}</p>`}</section>
+      ${V.lS > 0 ? `<section><h3>${e(tr("plan_s_loan"))}</h3><p class="pl-sub">${e(tr("plan_loan_line")(fmt(V.lS), pctStr(V.lR), moStr(V.lN)))}</p>${row(tr("plan_pay"), f(lp), "hl")}${row(tr("plan_over"), f(LN.over))}${load !== null ? row(tr("plan_load"), e(pctStr(load)) + "%", load > 30 ? "bad" : "") : ""}</section>` : ""}
     </div>
     <section class="pl-recs"><h3>${e(tr("plan_s_recs"))}</h3><ol>${recs.slice(0, 3).map(x => `<li>${e(x)}</li>`).join("")}</ol></section>
     <p class="pl-foot">${e(tr("plan_note"))} · s1zen888.github.io/Economy-Project</p>
@@ -1605,9 +1738,40 @@ function printPlan() {
 $("planBtn").addEventListener("click", openPlan);
 dlg.addEventListener("close", () => dlg.classList.remove("wide-dlg"));
 
+/* ===== 3D-дерево в первом экране =====
+   С заставкой: дерево «перелетает» из неё (intro.js). Без заставки — загружается само, когда первый экран виден.
+   На слабых устройствах, при экономии трафика и без WebGL остаётся лёгкая CSS-иллюстрация. */
+const HERO3D = (() => {
+  const st = $("heroStage");
+  const capable = () => {
+    if (navigator.connection && navigator.connection.saveData) return false;
+    if (navigator.deviceMemory && navigator.deviceMemory <= 2) return false;
+    try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; }
+  };
+  const frame = () => { window.treeFrame = innerWidth < 980 ? 1.18 : 1.0; };
+  function mount() {
+    if (!st || document.getElementById("sceneBox") || !capable()) return;
+    const box = document.createElement("div"), c = document.createElement("canvas");
+    box.className = "hs-scene"; box.id = "sceneBox"; box.setAttribute("data-orbit", "");
+    c.id = "gl"; c.setAttribute("aria-hidden", "true"); box.appendChild(c); st.appendChild(box);
+    window.treeProgress = 1; frame();
+    import("./tree3d.js?v=13").catch(() => box.remove());
+  }
+  addEventListener("tree3d:ready", () => { if (!root.classList.contains("intro")) { st.classList.add("has3d"); calc1(); } });
+  addEventListener("kbs:intro-done", () => { calc1(); if (!document.getElementById("sceneBox")) later(mount); });
+  addEventListener("resize", () => { if (st && st.contains(document.getElementById("sceneBox"))) frame(); }, { passive: true });
+  function auto() {
+    if (root.classList.contains("intro") || !st) return;
+    if (!("IntersectionObserver" in window)) { mount(); return; }
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); if (window.requestIdleCallback) requestIdleCallback(mount, { timeout: 800 }); else setTimeout(mount, 200); } });
+    io.observe(st);
+  }
+  return { auto };
+})();
+
 /* ===== Общая перерисовка ===== */
 function renderMoney() { refreshFields(); calc1(); calc2(); calcGoal(); calcLoan(); quiz(false); gloss(); if (openIdx >= 0 && dlg.open) openL(openIdx); else if (openGl >= 0 && dlg.open) openGloss(openGl); }
-function renderAll() {
+function renderAll() { glChips();
   $$("#cur button").forEach(x => { const on = x.dataset.c === cur; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
   renderMoney(); lessons(); rvRender(); updChars(); startRender(); achRender(); renderSources();
   requestAnimationFrame(() => { allSegs(); moveInd(); buildVine(); });
@@ -1621,10 +1785,12 @@ $$("#cur button").forEach(b => b.addEventListener("click", () => {
 /* ===== Запуск =====
    Работа разбита на короткие шаги, чтобы браузер успевал отрисовать страницу и не «подвисал» на слабых телефонах. */
 const later = f => setTimeout(f, 0);
-applyTheme(store.theme || "auto");
+if (document.readyState === "complete") HERO3D.auto(); else addEventListener("load", () => HERO3D.auto(), { once: true });
+applyTheme(store.theme || DEF_THEME);
 bindFields();
 applyLang();
 setTab(store.tab);
+setCTab(store.ctab);
 $$("#cur button").forEach(x => { const on = x.dataset.c === cur; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
 root.style.setProperty("--hh", hh() + "px");
 root.classList.add("ready");
@@ -1632,7 +1798,7 @@ onScroll();
 later(() => {
   refreshFields(); calc1(); calc2(); calcGoal(); calcLoan(); startRender(); achRender();
   later(() => {
-    lessons(); gloss(); quiz(false); rvRender(); updChars(); renderSources();
+    lessons(); glChips(); gloss(); quiz(false); rvRender(); updChars(); renderSources();
     initing = false;
     later(() => {
       setupReveal(); onScroll();
